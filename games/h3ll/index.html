@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H3ll</title>
+    <meta name="description" content="H3ll - 3D high-difficulty avoidance action game">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Noto+Sans+JP:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen">
+            <button id="title-settings-btn" class="ui-btn settings-btn">Settings</button>
+            <h1 class="title">H3ll</h1>
+            <p class="instruction">CLICK TO START</p>
+            <button id="ranking-btn" class="ui-btn ranking-btn">Ranking</button>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div id="timer">0.00</div>
+        </div>
+
+        <!-- Death Screen -->
+        <div id="death-screen" class="screen hidden">
+            <button id="death-settings-btn" class="ui-btn settings-btn">Settings</button>
+            <h1 id="death-title" class="death-title">YOU DIED</h1>
+            <div class="score-row">
+                <p id="survival-time" class="survival-time"></p>
+                <button id="death-ranking-btn" class="ui-btn hidden">Ranking</button>
+                <button id="register-btn" class="ui-btn register-btn">Register for the Ranking</button>
+            </div>
+            <div id="register-form" class="register-form hidden">
+                <input id="username-input" type="text" placeholder="User name" maxlength="16" class="username-input" />
+                <button id="submit-register-btn" class="ui-btn submit-btn">Register</button>
+            </div>
+            <p class="restart-instruction">CLICK TO RETRY</p>
+        </div>
+
+        <!-- Ranking Screen -->
+        <div id="ranking-screen" class="screen hidden">
+            <h2 class="ranking-title">RANKING</h2>
+            <div class="ranking-container">
+                <div id="player-ranking-info" class="player-ranking-column">
+                    <div class="column-label">YOUR STATUS</div>
+                    <div id="player-status-content"></div>
+                </div>
+                <div id="ranking-list" class="ranking-list"></div>
+                <div class="close-btn-column">
+                    <button id="ranking-close-btn" class="ui-btn ranking-close-btn">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen hidden">
+            <h2 class="settings-title">SETTINGS</h2>
+            <div class="settings-container">
+                <div id="settings-content" class="settings-content"></div>
+                <div class="settings-actions">
+                    <button id="settings-reset-btn" class="ui-btn settings-reset-btn">Reset to Default</button>
+                    <button id="settings-save-btn" class="ui-btn settings-save-btn">Save & Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+            "firebase/app": "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js",
+            "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js",
+            "firebase/analytics": "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

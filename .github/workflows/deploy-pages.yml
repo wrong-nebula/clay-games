@@ -30,14 +30,24 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build 3D Maze Game
+        working-directory: games/3d-maze-game
+        run: |
+          npm ci
+          npm run build
+
       - name: Assemble Pages site
         run: |
-          mkdir -p _site/prison-break-roguelite _site/little-fin _site/lantern-shallows
+          mkdir -p _site/prison-break-roguelite _site/little-fin _site/lantern-shallows _site/hakoniwa-city _site/3d-maze-game _site/h3ll
           cp index.html _site/index.html
           touch _site/.nojekyll
           cp -R games/prison-break-roguelite/dist/* _site/prison-break-roguelite/
           cp games/little-fin/index.html _site/little-fin/index.html
           cp games/lantern-shallows/index.html _site/lantern-shallows/index.html
+          cp games/hakoniwa-city/index.html _site/hakoniwa-city/index.html
+          cp -R games/3d-maze-game/dist/* _site/3d-maze-game/
+          cp games/h3ll/index.html games/h3ll/styles.css _site/h3ll/
+          cp -R games/h3ll/js _site/h3ll/js
 
       - uses: actions/upload-pages-artifact@v3
         with:

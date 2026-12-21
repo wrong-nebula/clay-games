@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cloudflare/
+.DS_Store
+*.log
+.vite/
+tsconfig.tsbuildinfo
+.playwright-mcp/
