@@ -1,0 +1,285 @@
+/* Intro View - Cinematic story introduction */
+.intro-view {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.intro-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.prison-atmosphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at 50% 100%, rgba(60, 30, 10, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 0%, rgba(20, 20, 40, 0.5) 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 50%, rgba(40, 20, 20, 0.3) 0%, transparent 50%);
+  animation: atmosphereShift 10s ease-in-out infinite;
+}
+
+@keyframes atmosphereShift {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.alarm-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 0%, rgba(200, 50, 50, 0.15) 0%, transparent 50%);
+  animation: alarmPulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes alarmPulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.intro-content {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px;
+}
+
+/* Story narration */
+.story-container {
+  text-align: center;
+  margin-bottom: 18px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.story-line {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: #888;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+}
+
+.story-line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-line.location {
+  font-size: 2rem;
+  color: #e0c040;
+  text-shadow: 0 0 20px rgba(224, 192, 64, 0.3);
+}
+
+.story-line.dramatic {
+  font-size: 2.15rem;
+  color: #f0f0f0;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.story-line.narration {
+  font-size: 1.15rem;
+  color: #a0a0a0;
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+}
+
+/* Character introduction */
+.character-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.character-portrait-large {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #e0c040;
+  box-shadow: 
+    0 0 30px rgba(224, 192, 64, 0.3),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+  background: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.character-portrait-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait-placeholder {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: #e0c040;
+}
+
+.character-story {
+  text-align: center;
+  max-width: 600px;
+}
+
+.char-intro-line {
+  font-size: 0.98rem;
+  color: #c0c0c0;
+  margin: 7px 0;
+  line-height: 1.35;
+  opacity: 0;
+  animation: fadeInLine 0.6s ease-out forwards;
+}
+
+.char-intro-line:first-child {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: #e0c040;
+  letter-spacing: 0.1em;
+}
+
+@keyframes fadeInLine {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.begin-button {
+  margin-top: 12px;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(224, 192, 64, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(224, 192, 64, 0.5);
+  }
+}
+
+/* Skip button */
+.skip-button {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #666;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.skip-button:hover {
+  color: #999;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .story-line {
+    font-size: 1.5rem;
+  }
+  
+  .story-line.location {
+    font-size: 1.8rem;
+  }
+  
+  .story-line.dramatic {
+    font-size: 2rem;
+  }
+  
+  .story-line.narration {
+    font-size: 1.2rem;
+  }
+  
+  .character-portrait-large {
+    width: 84px;
+    height: 84px;
+  }
+  
+  .char-intro-line {
+    font-size: 1rem;
+  }
+  
+  .char-intro-line:first-child {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-height: 760px) {
+  .story-container {
+    min-height: 140px;
+    gap: 6px;
+  }
+
+  .story-line.location,
+  .story-line.dramatic {
+    font-size: 1.45rem;
+  }
+
+  .story-line.narration {
+    font-size: 0.92rem;
+  }
+
+  .character-portrait-large {
+    width: 76px;
+    height: 76px;
+  }
+
+  .char-intro-line:nth-child(2),
+  .char-intro-line:nth-child(3) {
+    display: none;
+  }
+}

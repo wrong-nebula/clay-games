@@ -1,0 +1,434 @@
+.run-path-map {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(238, 199, 95, 0.2), transparent 35%),
+    radial-gradient(circle at 18% 32%, rgba(116, 79, 40, 0.24), transparent 28%),
+    linear-gradient(180deg, rgba(35, 28, 22, 0.99), rgba(8, 7, 6, 0.99));
+  border: 2px solid rgba(196, 150, 72, 0.42);
+  border-radius: 22px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+  color: #f0ead8;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: min(760px, 86vh);
+  overflow: auto;
+  padding: 22px;
+  position: relative;
+  width: min(980px, 94vw);
+}
+
+.run-path-map::before {
+  border: 1px solid rgba(255, 231, 157, 0.08);
+  border-radius: 18px;
+  content: '';
+  inset: 8px;
+  pointer-events: none;
+  position: absolute;
+}
+
+.run-map-header {
+  align-items: flex-start;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.run-map-header h2 {
+  color: #ffe18c;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  letter-spacing: 0.08em;
+  margin: 4px 0 0;
+  text-transform: uppercase;
+}
+
+.run-map-header p {
+  color: #a7a08d;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 360px;
+  text-align: right;
+}
+
+.run-map-track {
+  display: grid;
+  gap: 0;
+}
+
+.run-map-graph {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 50% 48%, rgba(255, 220, 124, 0.06), transparent 52%);
+  background-size: 20% 100%, 100% 18%, auto;
+  border: 1px solid rgba(255, 220, 124, 0.08);
+  border-radius: 18px;
+  display: grid;
+  gap: 0;
+  justify-items: center;
+  padding: 18px 16px 20px;
+  position: relative;
+}
+
+.run-map-graph-row {
+  align-items: center;
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(5, minmax(54px, 1fr));
+  justify-items: center;
+  min-height: 76px;
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+.run-map-graph-row::after {
+  display: none;
+}
+
+.run-map-graph-row:last-child::after {
+  display: none;
+}
+
+.run-map-graph-node {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.12), transparent 58%),
+    linear-gradient(180deg, rgba(49, 38, 29, 0.94), rgba(14, 12, 10, 0.96));
+  border: 2px solid rgba(255, 231, 157, 0.18);
+  border-radius: 999px;
+  display: grid;
+  height: 50px;
+  justify-items: center;
+  opacity: 0.42;
+  position: relative;
+  width: 50px;
+}
+
+.run-map-graph-node.available {
+  border-color: rgba(255, 211, 92, 0.88);
+  box-shadow:
+    0 0 26px rgba(255, 211, 92, 0.2),
+    inset 0 1px 0 rgba(255, 246, 201, 0.22);
+  opacity: 1;
+}
+
+.run-map-graph-node.completed {
+  background: radial-gradient(circle, #4a7c59, #102416);
+  border-color: rgba(170, 230, 180, 0.7);
+  opacity: 0.9;
+}
+
+.run-map-graph-node.mystery {
+  background: radial-gradient(circle, #555, #141414);
+}
+
+.run-map-graph-node img {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 230, 160, 0.16);
+  border-radius: 50%;
+  height: 30px;
+  object-fit: cover;
+  padding: 3px;
+  width: 30px;
+}
+
+.run-map-connection-layer {
+  inset: 28px 16px 32px;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.run-map-connection {
+  stroke: rgba(123, 100, 72, 0.52);
+  stroke-dasharray: 2.2 2.4;
+  stroke-linecap: round;
+  stroke-width: 0.72;
+  vector-effect: non-scaling-stroke;
+}
+
+.run-map-connection.completed {
+  stroke: rgba(173, 231, 157, 0.74);
+  stroke-dasharray: none;
+  stroke-width: 1.2;
+}
+
+.run-map-connection.reachable {
+  filter: drop-shadow(0 0 5px rgba(255, 212, 92, 0.72));
+  stroke: rgba(255, 211, 92, 0.88);
+  stroke-dasharray: none;
+  stroke-width: 1.35;
+}
+
+.run-map-connection.future {
+  opacity: 0.44;
+}
+
+.run-map-graph-node strong {
+  color: #f4d86f;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.run-map-graph-node.battle {
+  background: radial-gradient(circle, #8f2727, #2b0909);
+}
+
+.run-map-graph-node.elite {
+  background: radial-gradient(circle, #ff8a40, #4c1305);
+}
+
+.run-map-graph-node.event {
+  background: radial-gradient(circle, #6d5ab8, #1b1733);
+}
+
+.run-map-graph-node.shop {
+  background: radial-gradient(circle, #4a7c59, #102416);
+}
+
+.run-map-graph-node.rest {
+  background: radial-gradient(circle, #2a7fff, #0a2144);
+}
+
+.run-map-graph-node.treasure {
+  background: radial-gradient(circle, #b7792c, #3d2108);
+}
+
+.run-map-graph-node.boss {
+  background: radial-gradient(circle, #d13438, #3f0507);
+}
+
+.run-map-node-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+}
+
+.run-map-node-card {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  padding: 12px 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.run-map-node-wrap.completed .run-map-node-card {
+  border-color: rgba(74, 124, 89, 0.5);
+  opacity: 0.75;
+}
+
+.run-map-node-wrap.current .run-map-node-card {
+  background: linear-gradient(90deg, rgba(224, 192, 64, 0.16), rgba(255, 255, 255, 0.055));
+  border-color: rgba(224, 192, 64, 0.75);
+  box-shadow: 0 0 28px rgba(224, 192, 64, 0.16);
+}
+
+.run-map-node-wrap.mystery .run-map-node-card {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.18)),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03) 8px, transparent 8px, transparent 16px);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.run-map-node {
+  align-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  display: grid;
+  height: 48px;
+  justify-items: center;
+  position: relative;
+  width: 48px;
+}
+
+.run-map-node img {
+  height: 24px;
+  object-fit: cover;
+  opacity: 0.9;
+  width: 24px;
+}
+
+.run-map-node span {
+  background: #090909;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  bottom: -8px;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 3px 5px;
+  position: absolute;
+  right: -7px;
+}
+
+.run-map-node.battle {
+  background: radial-gradient(circle, #8f2727, #2b0909);
+}
+
+.run-map-node.elite {
+  background: radial-gradient(circle, #ff8a40, #4c1305);
+  border-color: rgba(255, 215, 120, 0.85);
+}
+
+.run-map-node.event {
+  background: radial-gradient(circle, #6d5ab8, #1b1733);
+}
+
+.run-map-node.shop {
+  background: radial-gradient(circle, #4a7c59, #102416);
+}
+
+.run-map-node.rest {
+  background: radial-gradient(circle, #2a7fff, #0a2144);
+}
+
+.run-map-node.treasure {
+  background: radial-gradient(circle, #b7792c, #3d2108);
+}
+
+.run-map-node.boss {
+  background: radial-gradient(circle, #d13438, #3f0507);
+  border-color: rgba(255, 229, 120, 0.9);
+}
+
+.run-map-node.mystery {
+  background: radial-gradient(circle, #555, #141414);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.run-map-node.mystery strong {
+  color: #f4d86f;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.run-map-node-copy {
+  min-width: 0;
+}
+
+.run-map-node-copy strong {
+  color: #f8f4df;
+  display: block;
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-map-node-copy small {
+  color: #9f9887;
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.run-map-intents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.run-map-intents span {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: #d9d0b8;
+  display: flex;
+  font-size: 0.72rem;
+  font-weight: 800;
+  gap: 4px;
+  padding: 4px 7px;
+}
+
+.run-map-intents img {
+  height: 14px;
+  width: 14px;
+}
+
+.run-map-intents.mystery-intel span {
+  color: #f4d86f;
+  font-size: 0.9rem;
+  min-width: 28px;
+  justify-content: center;
+}
+
+.run-map-connector {
+  background: linear-gradient(180deg, rgba(224, 192, 64, 0.5), rgba(255, 255, 255, 0.1));
+  height: 22px;
+  margin-left: 38px;
+  width: 3px;
+  z-index: 1;
+}
+
+.run-map-legend {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #aaa28d;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.run-map-legend span {
+  align-items: center;
+  display: flex;
+  font-size: 0.78rem;
+  gap: 7px;
+  text-transform: uppercase;
+}
+
+.legend-dot {
+  border-radius: 50%;
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+}
+
+.legend-dot.current {
+  background: #e0c040;
+}
+
+.legend-dot.completed {
+  background: #4a7c59;
+}
+
+.legend-dot.future {
+  background: #777;
+}
+
+@media (max-width: 720px) {
+  .run-map-header {
+    display: block;
+  }
+
+  .run-map-header p {
+    margin-top: 8px;
+    max-width: none;
+    text-align: left;
+  }
+
+  .run-map-node-card {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .run-map-intents {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}

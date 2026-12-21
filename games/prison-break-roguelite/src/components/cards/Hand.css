@@ -1,0 +1,61 @@
+.hand-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+
+.hand {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  perspective: 1000px;
+  min-height: 200px;
+}
+
+.hand .card {
+  transform-origin: bottom center;
+  transition: transform 0.3s ease, margin 0.3s ease;
+  margin: 0 -15px;
+}
+
+.hand .card:hover {
+  transform: translateY(-30px) scale(1.1);
+  z-index: 15;
+  margin: 0 5px;
+}
+
+/* Fan out the cards in the hand */
+.hand .card:nth-child(1) {
+  transform: rotate(-15deg);
+}
+
+.hand .card:nth-child(2) {
+  transform: rotate(-10deg);
+}
+
+.hand .card:nth-child(3) {
+  transform: rotate(-5deg);
+}
+
+.hand .card:nth-child(4) {
+  transform: rotate(0deg);
+}
+
+.hand .card:nth-child(5) {
+  transform: rotate(5deg);
+}
+
+.hand .card:nth-child(6) {
+  transform: rotate(10deg);
+}
+
+.hand .card:nth-child(7) {
+  transform: rotate(15deg);
+}
+
+/* Reset rotation on hover */
+.hand .card:hover {
+  transform: translateY(-30px) scale(1.1) rotate(0deg) !important;
+} 

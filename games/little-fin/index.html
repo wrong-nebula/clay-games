@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071c2c">
+  <meta name="description" content="A tiny browser game about eating bigger fish and growing as large as you can.">
+  <title>Little Fin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23071c2c'/%3E%3Cpath d='M14 32 3 21v22zM13 32c0-10 10-18 23-18 11 0 20 8 25 18-5 10-14 18-25 18-13 0-23-8-23-18Z' fill='%235de1cc'/%3E%3Ccircle cx='47' cy='27' r='3' fill='%23071c2c'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-rounded, "SF Pro Rounded", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #04121e;
+      color: #f4fbff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      padding: clamp(10px, 2vw, 24px);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(35, 123, 150, .24), transparent 44%),
+        #04121e;
+    }
+
+    main {
+      position: relative;
+      width: min(1060px, 100%);
+      height: min(720px, calc(100dvh - clamp(20px, 4vw, 48px)));
+      min-height: 420px;
+      overflow: hidden;
+      border: 1px solid rgba(145, 221, 234, .22);
+      border-radius: clamp(18px, 3vw, 28px);
+      background: #08263a;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .42), inset 0 1px rgba(255, 255, 255, .06);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .hud {
+      position: absolute;
+      inset: 0 0 auto 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: clamp(16px, 2.8vw, 28px);
+      pointer-events: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      letter-spacing: -.05em;
+      line-height: .95;
+    }
+
+    .hint {
+      margin: 8px 0 0;
+      color: #a9c7d2;
+      font-size: clamp(.78rem, 1.5vw, .92rem);
+      line-height: 1.4;
+    }
+
+    .score {
+      min-width: 96px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      background: rgba(4, 18, 30, .62);
+      backdrop-filter: blur(10px);
+      font-size: .82rem;
+      color: #a9c7d2;
+      text-align: center;
+    }
+
+    .score strong {
+      display: inline-block;
+      margin-left: 5px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(2, 14, 24, .46);
+      backdrop-filter: blur(5px);
+      transition: opacity .2s ease;
+    }
+
+    .overlay[hidden] { display: none; }
+
+    .panel {
+      width: min(410px, 100%);
+      padding: clamp(24px, 5vw, 38px);
+      border: 1px solid rgba(139, 220, 233, .2);
+      border-radius: 24px;
+      background: rgba(5, 27, 42, .92);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, .35);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #f4c95d;
+      font-weight: 800;
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+
+    .panel p {
+      margin: 16px auto 24px;
+      max-width: 30ch;
+      color: #b7d0d9;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    button {
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 14px;
+      background: #5de1cc;
+      color: #04212d;
+      font: inherit;
+      font-weight: 850;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 9px 24px rgba(93, 225, 204, .18);
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    button:hover { background: #79edd9; transform: translateY(-1px); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 3px solid #f4c95d; outline-offset: 4px; }
+
+    .legend {
+      position: absolute;
+      right: clamp(16px, 2.8vw, 28px);
+      bottom: clamp(14px, 2vw, 22px);
+      display: flex;
+      gap: 13px;
+      color: #a9c7d2;
+      font-size: .75rem;
+      pointer-events: none;
+    }
+
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #f4c95d; }
+    .dot.danger { background: #ff6b6b; }
+
+    @media (max-width: 560px) {
+      body { padding: 0; }
+      main { width: 100%; height: 100dvh; min-height: 0; border: 0; border-radius: 0; }
+      .hint { max-width: 22ch; }
+      .legend { left: 16px; right: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Little Fin game">
+    <canvas id="game" aria-label="Ocean play area"></canvas>
+
+    <div class="hud">
+      <div>
+        <h1>Little Fin</h1>
+        <p class="hint">Move with your pointer, touch, or WASD.</p>
+      </div>
+      <div class="score">Size <strong id="score">1.0×</strong></div>
+    </div>
+
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot"></i>eat</span>
+      <span><i class="dot danger"></i>avoid</span>
+    </div>
+
+    <section class="overlay" id="overlay">
+      <div class="panel">
+        <p class="eyebrow" id="eyebrow">Small fish, big appetite</p>
+        <h2 id="message">Ready to grow?</h2>
+        <p id="details">Eat the gold-ringed fish. They’re a little bigger than you—but the red giants bite back.</p>
+        <button id="startButton" type="button">Dive in</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.querySelector('#game');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.querySelector('#score');
+    const overlay = document.querySelector('#overlay');
+    const eyebrow = document.querySelector('#eyebrow');
+    const message = document.querySelector('#message');
+    const details = document.querySelector('#details');
+    const startButton = document.querySelector('#startButton');
+
+    const keys = new Set();
+    const pointer = { x: 0, y: 0, active: false };
+    const bubbles = Array.from({ length: 34 }, () => ({
+      x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3, speed: .025 + Math.random() * .05
+    }));
+
+    let width = 0;
+    let height = 0;
+    let running = false;
+    let lastTime = 0;
+    let spawnTimer = 0;
+    let eaten = 0;
+    let player;
+    let fish = [];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      if (player) {
+        player.x = Math.min(Math.max(player.x, player.size), width - player.size);
+        player.y = Math.min(Math.max(player.y, player.size), height - player.size);
+      }
+    }
+
+    function reset() {
+      eaten = 0;
+      fish = [];
+      player = { x: width * .5, y: height * .55, size: 17, angle: 0, speed: 220 };
+      pointer.x = player.x;
+      pointer.y = player.y;
+      pointer.active = false;
+      scoreEl.textContent = '1.0×';
+      for (let i = 0; i < 5; i++) spawnFish(i < 3 ? 'food' : 'danger');
+    }
+
+    function spawnFish(kind = Math.random() < .7 ? 'food' : 'danger') {
+      if (!player) return;
+      const fromLeft = Math.random() < .5;
+      const ratio = kind === 'food' ? 1.06 + Math.random() * .22 : 1.72 + Math.random() * .65;
+      const size = Math.min(player.size * ratio, kind === 'food' ? 75 : 110);
+      const baseSpeed = kind === 'food' ? 45 + Math.random() * 45 : 58 + Math.random() * 52;
+      fish.push({
+        kind,
+        size,
+        x: fromLeft ? -size * 2 : width + size * 2,
+        y: 92 + Math.random() * Math.max(40, height - 150),
+        vx: (fromLeft ? 1 : -1) * baseSpeed,
+        bob: Math.random() * Math.PI * 2,
+        hue: kind === 'food' ? 168 + Math.random() * 25 : 350 + Math.random() * 18
+      });
+    }
+
+    function fishPath(x, y, size, direction) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, size * 1.12, size * .62, 0, 0, Math.PI * 2);
+      ctx.moveTo(x - direction * size * 1.03, y);
+      ctx.lineTo(x - direction * size * 1.72, y - size * .67);
+      ctx.lineTo(x - direction * size * 1.58, y + size * .7);
+      ctx.closePath();
+    }
+
+    function drawFish(item, isPlayer = false) {
+      const direction = isPlayer ? (Math.cos(item.angle) >= 0 ? 1 : -1) : (item.vx >= 0 ? 1 : -1);
+      ctx.save();
+      ctx.translate(item.x, item.y);
+      if (isPlayer) ctx.rotate(Math.sin(item.angle) * .05);
+      ctx.translate(-item.x, -item.y);
+
+      if (!isPlayer) {
+        fishPath(item.x, item.y, item.size + 4, direction);
+        ctx.fillStyle = item.kind === 'food' ? 'rgba(244, 201, 93, .19)' : 'rgba(255, 107, 107, .15)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = item.kind === 'food' ? '#f4c95d' : '#ff6b6b';
+        ctx.stroke();
+      }
+
+      fishPath(item.x, item.y, item.size, direction);
+      ctx.fillStyle = isPlayer ? '#5de1cc' : `hsl(${item.hue} 58% ${item.kind === 'food' ? 53 : 58}%)`;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(item.x + direction * item.size * .62, item.y - item.size * .16, Math.max(2, item.size * .1), 0, Math.PI * 2);
+      ctx.fillStyle = '#062033';
+      ctx.fill();
+
+      if (isPlayer) {
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, item.size * .72, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,.27)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function update(dt) {
+      let dx = 0;
+      let dy = 0;
+      if (keys.has('w') || keys.has('arrowup')) dy -= 1;
+      if (keys.has('s') || keys.has('arrowdown')) dy += 1;
+      if (keys.has('a') || keys.has('arrowleft')) dx -= 1;
+      if (keys.has('d') || keys.has('arrowright')) dx += 1;
+
+      if (dx || dy) {
+        const length = Math.hypot(dx, dy) || 1;
+        dx /= length;
+        dy /= length;
+        pointer.active = false;
+      } else if (pointer.active) {
+        const targetDx = pointer.x - player.x;
+        const targetDy = pointer.y - player.y;
+        const distance = Math.hypot(targetDx, targetDy);
+        if (distance > 5) {
+          dx = targetDx / distance;
+          dy = targetDy / distance;
+        }
+      }
+
+      if (dx || dy) player.angle = Math.atan2(dy, dx);
+      const sizePenalty = Math.max(.58, 1 - (player.size - 17) / 120);
+      player.x += dx * player.speed * sizePenalty * dt;
+      player.y += dy * player.speed * sizePenalty * dt;
+      player.x = Math.max(player.size * 1.7, Math.min(width - player.size * 1.7, player.x));
+      player.y = Math.max(86 + player.size, Math.min(height - player.size, player.y));
+
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnFish();
+        spawnTimer = Math.max(.42, 1.05 - eaten * .018);
+      }
+
+      for (const item of fish) {
+        item.x += item.vx * dt;
+        item.bob += dt * 2.2;
+        item.y += Math.sin(item.bob) * 8 * dt;
+      }
+
+      for (let i = fish.length - 1; i >= 0; i--) {
+        const item = fish[i];
+        const distance = Math.hypot(item.x - player.x, item.y - player.y);
+        if (distance < (item.size + player.size) * .68) {
+          if (item.kind === 'food') {
+            fish.splice(i, 1);
+            eaten++;
+            player.size = Math.min(68, player.size * 1.055 + .35);
+            scoreEl.textContent = `${(player.size / 17).toFixed(1)}×`;
+            spawnFish('food');
+          } else {
+            endGame();
+            return;
+          }
+        } else if (item.x < -item.size * 4 || item.x > width + item.size * 4) {
+          fish.splice(i, 1);
+        }
+      }
+    }
+
+    function drawBackground(time) {
+      const gradient = ctx.createLinearGradient(0, 0, 0, height);
+      gradient.addColorStop(0, '#0c4b64');
+      gradient.addColorStop(.52, '#082f48');
+      gradient.addColorStop(1, '#061d30');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = 'rgba(140, 224, 232, .15)';
+      for (const bubble of bubbles) {
+        const y = ((bubble.y - time * bubble.speed / 1000) % 1 + 1) % 1 * height;
+        ctx.beginPath();
+        ctx.arc(bubble.x * width, y, bubble.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = 'rgba(2, 17, 29, .38)';
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      for (let x = 0; x <= width + 40; x += 40) {
+        ctx.lineTo(x, height - 14 - Math.sin(x * .035) * 8);
+      }
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function draw(time) {
+      drawBackground(time);
+      for (const item of fish) drawFish(item);
+      if (player) drawFish(player, true);
+    }
+
+    function loop(time) {
+      const dt = Math.min((time - lastTime) / 1000, .033) || 0;
+      lastTime = time;
+      if (running) update(dt);
+      draw(time);
+      requestAnimationFrame(loop);
+    }
+
+    function startGame() {
+      reset();
+      running = true;
+      overlay.hidden = true;
+      lastTime = performance.now();
+      canvas.focus();
+    }
+
+    function endGame() {
+      running = false;
+      eyebrow.textContent = `${eaten} fish eaten`;
+      message.textContent = 'The giant got you.';
+      details.textContent = `You reached ${(player.size / 17).toFixed(1)}× your starting size. One more dive?`;
+      startButton.textContent = 'Try again';
+      overlay.hidden = false;
+    }
+
+    function setPointer(event) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.active = true;
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('keydown', (event) => {
+      const key = event.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
+        event.preventDefault();
+        keys.add(key);
+      }
+    });
+    window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
+    canvas.addEventListener('pointerdown', setPointer);
+    canvas.addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse' || event.buttons) setPointer(event); });
+    startButton.addEventListener('click', startGame);
+
+    resize();
+    reset();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

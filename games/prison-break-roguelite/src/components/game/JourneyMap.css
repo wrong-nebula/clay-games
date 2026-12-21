@@ -1,0 +1,29 @@
+.journey-map-container {
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.journey-map-canvas {
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  margin: 10px 0;
+  display: block;
+  max-width: 100%;
+}
+
+.journey-map-help {
+  font-size: 14px;
+  color: #aaaaaa;
+  margin-top: 10px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .journey-map-canvas {
+    width: 100%;
+    height: auto;
+  }
+} 

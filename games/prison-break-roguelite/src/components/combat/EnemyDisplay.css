@@ -1,0 +1,175 @@
+.enemy-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  background: linear-gradient(180deg, rgba(38, 26, 28, 0.9), rgba(12, 10, 12, 0.92));
+  border: 1px solid rgba(226, 74, 74, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+  width: 200px;
+  position: relative;
+}
+
+.enemy-portrait {
+  width: 132px;
+  height: 132px;
+  border-radius: 14px;
+  background-color: #151515;
+  margin-bottom: 15px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(226, 74, 74, 0.45);
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(226, 74, 74, 0.12);
+}
+
+.enemy-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+}
+
+.enemy-placeholder {
+  font-size: 48px;
+  font-weight: bold;
+  color: #666;
+}
+
+.enemy-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.enemy-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #e24a4a;
+}
+
+.health-bar-container {
+  width: 100%;
+  height: 20px;
+  background-color: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.health-bar {
+  height: 100%;
+  background: linear-gradient(to right, #ff4444, #ff6666);
+  transition: width 0.3s ease;
+}
+
+.health-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+}
+
+.block-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(74, 144, 226, 0.3);
+  border-radius: 5px;
+  padding: 5px 10px;
+  margin-top: 5px;
+}
+
+.block-icon {
+  font-size: 16px;
+  margin-right: 5px;
+}
+
+.block-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #4a90e2;
+}
+
+.enemy-intent {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e24a4a;
+  box-shadow: 0 0 10px rgba(226, 74, 74, 0.5);
+  z-index: 5;
+}
+
+.intent-icon {
+  font-size: 20px;
+}
+
+.intent-value {
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.status-effects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.status-effect {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  padding: 4px;
+  min-width: 36px;
+  min-height: 44px;
+}
+
+.status-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.status-value {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-label {
+  color: #ddd;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-top: 1px;
+}

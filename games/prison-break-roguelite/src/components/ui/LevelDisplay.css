@@ -1,0 +1,94 @@
+.level-display {
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 10px;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.level-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  background-color: #ffd700;
+  border-radius: 50%;
+  margin-right: 12px;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+.level-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.level-info {
+  flex: 1;
+}
+
+.level-text {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.xp-bar-container {
+  position: relative;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.xp-bar {
+  height: 100%;
+  background-color: #3db9b1;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.xp-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  font-weight: bold;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 600px) {
+  .level-display {
+    padding: 6px 8px;
+  }
+  
+  .level-badge {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .level-number {
+    font-size: 16px;
+  }
+  
+  .level-text {
+    font-size: 12px;
+  }
+  
+  .xp-bar-container {
+    height: 10px;
+  }
+  
+  .xp-text {
+    font-size: 8px;
+  }
+} 
