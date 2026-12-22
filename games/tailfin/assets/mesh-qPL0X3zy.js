@@ -1,0 +1,1 @@
+import{Vn as e}from"./vendor-three-BoNZv9w0.js";function t(t){return t instanceof e}export{t};

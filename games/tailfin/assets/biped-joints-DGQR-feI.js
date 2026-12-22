@@ -1,0 +1,1 @@
+var e=[`Little`,`Ring`,`Middle`,`Index`,`Thumb`],t=[`Pelvis`,`Root`,`Spine`,`Chest`,`Nape`,`Helmet`,...[`L`,`R`].flatMap(t=>[`Clavicle`,`Arm`,`Elbow`,`ElbowFold`,`Forearm`,`Wrist`,`Palm`,`Hip`,`SeatFold`,`Knee`,`Kneecap`,`Ankle`,`Foot`,...e.flatMap(e=>[1,2,3].map(t=>e+t))].map(e=>e+t))];export{e as n,t};

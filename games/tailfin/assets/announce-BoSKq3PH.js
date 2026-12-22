@@ -1,0 +1,1 @@
+export{k as announce}from"./vendor-react-ngkCoHMd.js";

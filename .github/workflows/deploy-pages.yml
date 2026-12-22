@@ -38,7 +38,7 @@ jobs:
 
       - name: Assemble Pages site
         run: |
-          mkdir -p _site/prison-break-roguelite _site/little-fin _site/lantern-shallows _site/hakoniwa-city _site/3d-maze-game _site/h3ll _site/glowing-shore _site/cenote _site/hai-no-michi
+          mkdir -p _site/prison-break-roguelite _site/little-fin _site/lantern-shallows _site/hakoniwa-city _site/3d-maze-game _site/h3ll _site/glowing-shore _site/cenote _site/hai-no-michi _site/hang-glider _site/saishu-gekou _site/tailfin
           cp index.html _site/index.html
           touch _site/.nojekyll
           cp -R games/prison-break-roguelite/dist/* _site/prison-break-roguelite/
@@ -51,6 +51,9 @@ jobs:
           cp -R games/glowing-shore/* _site/glowing-shore/
           cp -R games/cenote/* _site/cenote/
           cp -R games/hai-no-michi/* _site/hai-no-michi/
+          cp -R games/hang-glider/* _site/hang-glider/
+          cp -R games/saishu-gekou/* _site/saishu-gekou/
+          cp -R games/tailfin/* _site/tailfin/
 
       - uses: actions/upload-pages-artifact@v3
         with:
