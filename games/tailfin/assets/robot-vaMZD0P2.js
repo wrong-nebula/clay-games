@@ -1,1 +1,0 @@
-import{t as e}from"./astride-cWXk0PvC.js";import{t}from"./surface-D994jE0E.js";function n(n){return t(n,[.092,.147,.184]),e(n,{seatHeight:.104,mobility:.81,headFreedom:1,inertia:.78,grasp:{fingers:[[.65,.92,.65],[.74,1.03,.82],[.8,1.088,.77],[.65,.88,.74]],thumb:[-.133,.289,.595,-.79,-.44]}})}export{n as createRider};

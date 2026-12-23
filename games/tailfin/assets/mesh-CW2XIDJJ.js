@@ -1,0 +1,1 @@
+import{Hn as e}from"./vendor-three-DLmLFFd_.js";function t(t){return t instanceof e}export{t};
