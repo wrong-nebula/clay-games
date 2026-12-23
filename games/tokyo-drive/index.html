@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1320" />
+    <meta
+      name="description"
+      content="東京都のオープンデータと PLATEAU 3D 都市モデルで 23 区を、道路交通法と東京都の条例を守って走る 3D ドライブ探索ゲーム"
+    />
+    <title>法令厳守 TOKYO OPEN DRIVE</title>
+    <!-- Tab / home-screen icons (scripts/textures/favicon.py). Vite adds the base path at build. -->
+    <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="./icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="canonical" href="https://kexi.github.io/tokyo-od-game/" />
+    <!-- Open Graph / X (Twitter) card. Absolute URLs: crawlers do not resolve relative ones. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="法令厳守 TOKYO OPEN DRIVE" />
+    <meta property="og:title" content="法令厳守 TOKYO OPEN DRIVE" />
+    <meta
+      property="og:description"
+      content="東京都のオープンデータと PLATEAU 3D 都市モデルで 23 区を、道路交通法と東京都の条例を守って走る 3D ドライブ探索ゲーム。標識・信号・規制速度は JARTIC 交通規制情報に基づきます。"
+    />
+    <meta property="og:url" content="https://kexi.github.io/tokyo-od-game/" />
+    <meta property="og:image" content="https://kexi.github.io/tokyo-od-game/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="雨の夜、運転席からフロントガラス越しに見る東京駅。法令厳守 TOKYO OPEN DRIVE の題字。"
+    />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="法令厳守 TOKYO OPEN DRIVE" />
+    <meta
+      name="twitter:description"
+      content="東京都のオープンデータと PLATEAU 3D 都市モデルで 23 区を、道路交通法と東京都の条例を守って走る 3D ドライブ探索ゲーム。標識・信号・規制速度は JARTIC 交通規制情報に基づきます。"
+    />
+    <meta name="twitter:image" content="https://kexi.github.io/tokyo-od-game/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="雨の夜、運転席からフロントガラス越しに見る東京駅。法令厳守 TOKYO OPEN DRIVE の題字。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap" />
+    <script type="module" crossorigin src="./assets/main-BAGf2Qmr.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/log-BnKUfMev.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DLm6eQBt.js">
+    <link rel="modulepreload" crossorigin href="./assets/i18n-Dg_QTVLE.js">
+    <link rel="modulepreload" crossorigin href="./assets/release-CcItnZR1.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-Da-vBouz.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="rotate-hint" aria-live="polite" data-i18n="title.rotate">📱↻ 端末を横向きにしてください</div>
+
+    <section id="loading" aria-live="polite">
+      <!-- Language (each named in itself, so anyone finds theirs) and 設定, at the top right.
+           Text with data-i18n* is translated by src/i18n (boot.ts runs before main.ts). -->
+      <div class="title-prefs">
+        <div class="panel segmented lang-picker" role="group" aria-label="言語 / Language / 语言">
+          <button type="button" data-lang="ja" lang="ja">日本語</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+          <button type="button" data-lang="zh" lang="zh-Hans" title="简体中文">中文</button>
+        </div>
+        <button type="button" id="title-settings" class="panel" data-action="settings" disabled>
+          <span aria-hidden="true">⚙</span> <span data-i18n="settings.title">設定</span>
+        </button>
+      </div>
+      <div class="loading-card">
+        <h1><em class="compliance" data-i18n="title.badge">法令厳守</em> TOKYO <span>OPEN</span> DRIVE</h1>
+        <p class="tagline" data-i18n="title.tagline">
+          東京都オープンデータ × PLATEAU 3D 都市モデルで 23 区を走る
+        </p>
+        <p id="loading-status" data-i18n="loading.data">データを読み込み中…</p>
+        <div class="bar"><div id="loading-bar"></div></div>
+        <!-- After やめる on the data notice (src/dataNotice.ts): asks again. -->
+        <button id="data-notice-reopen" type="button" hidden data-i18n="dataNotice.reopen">読み込む</button>
+        <fieldset class="options">
+          <div class="opt opt-start">
+            <label for="opt-start" data-i18n="title.startPlace">スタート地点</label>
+            <select id="opt-start" aria-describedby="opt-start-note"></select>
+            <!-- The map to pick it on (src/game/startMap.ts), once the game's data is in (main.ts). -->
+            <button type="button" id="opt-start-map" disabled data-i18n="startMap.open">🗺 地図で選ぶ</button>
+          </div>
+          <p class="sub" id="opt-start-note"></p>
+          <label class="opt opt-start">
+            <span data-i18n="title.graphics">画質</span>
+            <select id="opt-graphics" aria-describedby="opt-graphics-note"></select>
+          </label>
+          <p class="sub" id="opt-graphics-note" data-i18n="title.graphicsNote">
+            あとから設定 › 画質で細かく変えられます。描画距離などが変わるときは読み込み直します。
+          </p>
+          <label class="opt">
+            <input type="checkbox" id="opt-ai" />
+            <span data-i18n="title.aiOption"
+              >会話 AI（Google Gemma 4 E2B・約 2.0GB）をプレイしながらダウンロード</span
+            >
+          </label>
+          <p class="sub" id="opt-ai-note" data-i18n="title.aiNote">
+            端末内（WebGPU）で動き、会話は外部に送信されません。完了までは定型応答で話せます。Wi-Fi 推奨。
+          </p>
+          <label class="opt">
+            <input type="checkbox" id="opt-voice" checked />
+            <span data-i18n="title.voiceOption">歩行者の声（日本語 chibi-tts・約10MB）</span>
+          </label>
+          <label class="opt">
+            <input type="checkbox" id="opt-god-title" aria-describedby="opt-god-title-note" />
+            <span data-i18n="settings.godMode">ゴッドモード（警察に捕まらない）</span>
+          </label>
+          <p class="sub" id="opt-god-title-note" data-i18n="title.godModeNote">
+            違反しても記録されず、パトカーに追われません。あとから設定 › 遊び方で切り替えられます。
+          </p>
+        </fieldset>
+        <button id="start" type="button" disabled data-i18n="title.start">スタート</button>
+        <p class="title-links">
+          <button type="button" data-action="credits" data-i18n="title.credits">出典・ライセンス</button>
+          ｜<a
+            href="https://github.com/kexi/tokyo-od-game"
+            target="_blank"
+            rel="noopener"
+            data-i18n="title.source"
+            >ソースコード</a
+          >
+        </p>
+        <!-- The same in every language (a name), as LICENSE has it. -->
+        <p class="title-copyright">© 2026 Kei Nakayama (kexi)</p>
+        <!-- Filled from the build (src/release.ts): version, commit, release date; 更新内容 opens the notes. -->
+        <p class="title-version">
+          <span data-release></span>
+          <button type="button" class="release-notes-open" data-release-notes data-i18n="title.releaseNotes">
+            更新内容
+          </button>
+        </p>
+        <p class="keys" data-i18n="title.keys">
+          W/↑ アクセル・S/↓ ブレーキ/バック・A D/← → ハンドル・Space サイド・R 復帰
+        </p>
+      </div>
+    </section>
+
+    <div id="hud" hidden>
+      <div id="hud-location" class="panel">
+        <div class="place-head">
+          <div id="ward">—</div>
+          <button
+            id="latlon"
+            type="button"
+            hidden
+            class="sub"
+            title="現在地の緯度・経度（WGS84）。クリック・タップでコピー"
+            data-i18n-title="hud.latlonTitle"
+          >
+            —
+          </button>
+        </div>
+        <div id="town" class="sub">—</div>
+        <div id="clock" class="sub">—</div>
+        <div id="weather" class="sub">—</div>
+        <div id="transit" class="sub">—</div>
+        <div id="ai-chip" class="sub" hidden></div>
+      </div>
+
+      <!-- カーナビ: one fixed box; navGuide.ts fills the same slots in every state. -->
+      <div id="nav" class="panel" hidden aria-label="ナビ" data-i18n-aria-label="nav.aria">
+        <div class="nav-picture">
+          <canvas class="nav-view" aria-hidden="true"></canvas>
+          <div class="nav-lanes" hidden aria-label="レーン案内" data-i18n-aria-label="nav.lanesAria"></div>
+        </div>
+        <div class="nav-main">
+          <div class="nav-icon">
+            <svg class="nav-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="" /></svg>
+            <span class="nav-compass" hidden></span>
+          </div>
+          <div class="nav-text">
+            <div class="nav-line"><span class="nav-dist">—</span><span class="nav-sub sub"></span></div>
+            <div class="nav-turn" aria-live="polite"></div>
+          </div>
+        </div>
+        <ol class="nav-list" aria-label="この先の案内" data-i18n-aria-label="nav.listAria"></ol>
+        <div class="nav-road">
+          <span class="nav-limit unknown">—</span>
+          <span class="nav-road-name"></span>
+        </div>
+        <div class="nav-notice"></div>
+      </div>
+
+      <div id="hud-time" class="panel segmented">
+        <span role="group" aria-label="時間帯" data-i18n-aria-label="toolbar.time">
+          <button type="button" data-time="real" data-i18n="time.button.real">リアル</button>
+          <button type="button" data-time="morning" data-i18n="time.label.morning">朝</button>
+          <button type="button" data-time="day" data-i18n="time.label.day">昼</button>
+          <button type="button" data-time="evening" data-i18n="time.label.evening">夕方</button>
+          <button type="button" data-time="night" data-i18n="time.label.night">夜</button>
+        </span>
+        <span class="segmented-sep" aria-hidden="true"></span>
+        <span role="group" aria-label="天気" data-i18n-aria-label="toolbar.weather">
+          <button
+            type="button"
+            data-weather="real"
+            title="気象庁アメダスの実況"
+            data-i18n-title="weather.title.real"
+            data-i18n="weather.button.real"
+          >
+            実況
+          </button>
+          <button
+            type="button"
+            data-weather="auto"
+            title="晴れと雨がときどき入れ替わる"
+            data-i18n-title="weather.title.auto"
+            data-i18n="weather.label.auto"
+          >
+            おまかせ
+          </button>
+          <button type="button" data-weather="clear" data-i18n="weather.label.clear">晴れ</button>
+          <button type="button" data-weather="rain" data-i18n="weather.label.rain">雨</button>
+        </span>
+      </div>
+
+      <div id="hud-score" class="panel">
+        <div class="score"><span id="score">0</span><small>pt</small></div>
+      </div>
+
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <!-- この場所を共有, in sight under the minimap: the same warning dialog as 移動's button (#share-dialog). -->
+      <button
+        type="button"
+        id="hud-share"
+        class="panel"
+        title="この場所のリンクを共有（緯度・経度入り）"
+        data-i18n-title="hud.shareTitle"
+      >
+        🔗<span data-i18n="hud.share">共有</span>
+      </button>
+
+      <div
+        id="hud-license"
+        class="panel"
+        title="道路交通法に基づく違反点数（普通車）"
+        data-i18n-title="hud.licenseTitle"
+      >
+        <div>
+          <div id="license-points">違反点数 0 / 6</div>
+          <div id="license-fines" class="sub">反則金 0円</div>
+          <div id="reg-ahead" hidden></div>
+          <button id="review-open" type="button" class="link-button" data-i18n="hud.reviewOpen">
+            違反の記録を見る
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="hud-speed"
+        title="速度計（赤い範囲は現在地の最高速度を超える速度）"
+        data-i18n-title="hud.speedTitle"
+      ></div>
+
+      <div id="hud-mission" class="panel">
+        <div class="label" data-i18n="hud.missionLabel">ミッション</div>
+        <div id="mission-name">N キーで目的地を設定</div>
+        <div id="mission-meta" class="sub"></div>
+      </div>
+
+      <!-- Built by toolbar.ts: every action with its key; the extra ones only on wide screens. -->
+      <div id="hud-toolbar"></div>
+
+      <div id="toasts"></div>
+      <section id="notice-log" class="panel" aria-label="通知" data-i18n-aria-label="hud.notices" hidden>
+        <header><span data-i18n="hud.noticeLog">通知（最新 10 件）</span></header>
+        <ol></ol>
+      </section>
+
+      <div id="talk-hint" class="panel" hidden>E で話しかける</div>
+
+      <div id="paused" class="panel" hidden role="status">一時停止中（P で再開）</div>
+
+      <div id="replay-caption" class="panel" hidden aria-live="polite"></div>
+      <div id="replay-bar" class="panel" hidden aria-label="リプレイ" data-i18n-aria-label="toolbar.replay">
+        <button
+          id="replay-play"
+          type="button"
+          aria-label="再生・一時停止"
+          data-i18n-aria-label="replay.playPause"
+        >
+          ❚❚
+        </button>
+        <div class="replay-track">
+          <input
+            id="replay-seek"
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            aria-label="再生位置"
+            data-i18n-aria-label="replay.seek"
+          />
+          <div id="replay-marks"></div>
+        </div>
+        <span id="replay-time">0:00</span>
+        <select id="replay-speed" aria-label="再生速度" data-i18n-aria-label="replay.speed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+        <select id="replay-camera" aria-label="カメラ" data-i18n-aria-label="replay.camera"></select>
+        <button id="replay-exit" type="button" data-i18n="replay.exit">終了</button>
+      </div>
+
+      <div id="car-status" class="panel" aria-label="車の状態" data-i18n-aria-label="hud.carStatus">
+        <span id="ind-left" class="ind">◀</span>
+        <span id="light-status"></span>
+        <span id="belt-status"></span>
+        <span id="god-status" hidden data-i18n="hud.godMode" data-i18n-title="hud.godModeTitle">GOD</span>
+        <span id="ind-right" class="ind">▶</span>
+      </div>
+
+      <div id="pursuit-chip" class="panel" hidden role="status" data-i18n="hud.pursuit">
+        🚨 パトカーが追ってきています。左に寄って止まりましょう
+      </div>
+
+      <div id="autopilot-chip" class="panel" hidden>
+        <span data-i18n="hud.autopilotOn">🚘 自動運転中</span>
+        <span class="sub" id="autopilot-how">（O・運転操作で解除）</span>
+      </div>
+
+      <div id="taxi-meter" class="panel" hidden aria-live="polite">
+        <div class="taxi-meter-head">
+          <span id="taxi-flag">賃走</span> <span id="taxi-fare">500</span
+          ><small data-i18n="hud.taxiYen">円</small>
+        </div>
+        <div id="taxi-trip" class="sub"></div>
+      </div>
+
+      <div id="incident" class="panel" hidden role="alert">
+        <div class="incident-title" data-i18n="incident.title">⚠ 人身事故が発生しました</div>
+        <div id="incident-text" class="sub">
+          直ちに停車し、負傷者を救護してください。スマホ（P）で 119 番（救急）と 110
+          番（警察）に通報してください（道路交通法 第72条）。
+        </div>
+        <div id="incident-status"></div>
+        <div class="incident-calls">
+          <button type="button" class="dial emergency" data-dial="119" data-i18n="incident.call119">
+            119 に通報
+          </button>
+          <button type="button" class="dial emergency police" data-dial="110" data-i18n="incident.call110">
+            110 に通報
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="phone-button" class="panel" title="スマホ (P)">📱</button>
+
+      <div id="phone-backdrop" hidden></div>
+      <aside id="phone" hidden aria-label="スマートフォン" data-i18n-aria-label="phoneUi.phone">
+        <div class="phone-notch"></div>
+        <button
+          type="button"
+          id="phone-zoom"
+          class="phone-zoom"
+          title="スマホを拡大表示 (Shift+F)"
+          aria-label="スマホを拡大表示"
+          aria-pressed="false"
+        >
+          <svg class="zoom-in" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5V4h5.5M20 9.5V4h-5.5M4 14.5V20h5.5M20 14.5V20h-5.5" />
+          </svg>
+          <svg class="zoom-out" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.5 4v5.5H4M14.5 4v5.5H20M9.5 20v-5.5H4M14.5 20v-5.5H20" />
+          </svg>
+        </button>
+        <section id="phone-home">
+          <div class="phone-clock" id="phone-clock">--:--</div>
+          <div class="phone-loc" id="phone-loc">現在地: —</div>
+          <div class="dial-grid">
+            <button type="button" class="dial emergency" data-dial="119">
+              119<small data-i18n="phoneUi.fireAmbulance">火事・救急</small>
+            </button>
+            <button type="button" class="dial emergency police" data-dial="110">
+              110<small data-i18n="phoneUi.police">警察</small>
+            </button>
+          </div>
+          <button type="button" id="taxi-open" class="phone-app" data-i18n="phoneUi.taxiApp">
+            🚕 自動運転タクシー
+          </button>
+          <button type="button" id="social-open" class="sns-app-tile" aria-label="Y">
+            Y <span id="social-badge" hidden></span>
+          </button>
+          <p class="sub phone-note" data-i18n="phoneUi.nonUrgent">
+            緊急でない相談は #7119（救急相談センター）・#9110（警察相談専用電話）へ。
+          </p>
+          <p class="sub phone-note" data-i18n="phoneUi.simulation">
+            これはゲーム内の通報シミュレーションで、実際の 119・110
+            にはつながりません。本当の緊急時はお手持ちの電話から通報してください。いたずら通報は犯罪です（軽犯罪法
+            第1条第16号）。
+          </p>
+          <button type="button" id="phone-close" class="phone-close" data-i18n="settings.close">
+            閉じる
+          </button>
+        </section>
+        <section id="phone-social" hidden aria-label="Y">
+          <div id="social-app"></div>
+          <button
+            type="button"
+            id="social-back"
+            class="sns-home-bar"
+            title="ホーム画面に戻る"
+            aria-label="ホーム画面に戻る"
+            data-i18n-title="phoneUi.home"
+            data-i18n-aria-label="phoneUi.home"
+          ></button>
+        </section>
+        <section id="phone-taxi" hidden>
+          <div class="call-head"><span data-i18n="phoneUi.taxiApp">🚕 自動運転タクシー</span></div>
+          <p id="taxi-status" class="sub" data-i18n="phoneUi.taxiIntro">
+            レベル 4 の自動運転車が近くから迎えに来ます。
+          </p>
+          <label class="taxi-dest"
+            ><span data-i18n="phoneUi.taxiDest">行き先</span>
+            <select id="taxi-dest"></select
+          ></label>
+          <div class="row">
+            <button type="button" id="taxi-call" data-i18n="phoneUi.taxiCall">呼ぶ</button>
+            <button type="button" id="taxi-cancel" hidden data-i18n="phoneUi.taxiCancel">キャンセル</button>
+          </div>
+          <p class="sub phone-note" data-i18n="phoneUi.taxiFares">
+            運賃は東京都特別区・武三地区の普通車（2026 年 4 月 20 日から）：初乗り 1.0km 500 円、以降 232m
+            ごとに 100 円。時速 10km 以下の間は 1 分 25 秒ごとに 100 円。アプリで自動精算します。
+          </p>
+          <button type="button" id="taxi-back" class="phone-close" data-i18n="phoneUi.back">戻る</button>
+        </section>
+        <section id="phone-call" hidden>
+          <div class="call-head">
+            <span id="call-number">119</span><span id="call-timer" class="sub">00:00</span>
+          </div>
+          <div id="call-log" aria-live="polite"></div>
+          <div id="call-quick"></div>
+          <form id="call-form" autocomplete="off">
+            <input
+              id="call-input"
+              maxlength="80"
+              placeholder="話す内容を入力して Enter"
+              data-i18n-placeholder="call.placeholder"
+            />
+          </form>
+          <button type="button" id="call-hangup" class="hangup" data-i18n="call.hangUp">終話</button>
+        </section>
+      </aside>
+
+      <aside id="chat" class="panel" hidden aria-label="歩行者との会話" data-i18n-aria-label="talk.chatLabel">
+        <header>
+          <div>
+            <div id="chat-name"></div>
+            <div id="chat-sub" class="sub"></div>
+          </div>
+          <button type="button" id="chat-close" aria-label="会話を閉じる" data-i18n-aria-label="talk.close">
+            ×
+          </button>
+        </header>
+        <div id="chat-log" aria-live="polite"></div>
+        <div id="chat-quick"></div>
+        <form id="chat-form" autocomplete="off">
+          <input
+            id="chat-input"
+            maxlength="80"
+            placeholder="Enter で入力 → Enter で送信（Esc で運転に戻る）"
+            data-i18n-placeholder="talk.placeholder"
+          />
+          <button type="submit" data-i18n="talk.send">送信</button>
+        </form>
+        <div id="chat-ai" class="sub">
+          <span id="ai-status" data-i18n="talk.status.templates"
+            >会話: 定型応答（オープンデータから回答）</span
+          >
+          <button type="button" id="ai-enable" data-i18n="talk.aiEnable">会話 AI（Gemma 4）を使う</button>
+          <!-- The selected language determines the on-device speech model. -->
+          <label
+            data-i18n-title="talk.voiceToggleTitle"
+            title="選んだ言語で話します（日本語 chibi-tts、英語・中国語 sanoTTS）"
+            ><input type="checkbox" id="voice-toggle" />
+            <span data-i18n="talk.voiceToggle">音声で話す</span></label
+          >
+        </div>
+      </aside>
+
+      <!-- On the play screen only what must stay in view: GSI asks for the source while its tiles are
+           shown, and OpenStreetMap's attribution goes with the map. Everything else (PLATEAU, JARTIC,
+           Tokyo's open data, ODPT, JMA, e-Stat, the voice) is in 出典・ライセンス, also on the title. -->
+      <div id="attribution">
+        <!-- 「地理院タイル」 is the credit GSI asks for, in every language; the tooltip translates it. -->
+        <a
+          href="https://maps.gsi.go.jp/development/ichiran.html"
+          target="_blank"
+          rel="noopener"
+          lang="ja"
+          title="国土地理院の地理院タイル"
+          data-i18n-title="credits.gsiTilesTitle"
+          >地理院タイル</a
+        >
+        ｜©
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+        contributors ｜<button type="button" data-action="credits" data-i18n="title.credits">
+          出典・ライセンス
+        </button>
+        ｜<a
+          href="https://github.com/kexi/tokyo-od-game"
+          target="_blank"
+          rel="noopener"
+          data-i18n="title.source"
+          >ソースコード</a
+        >
+        ｜© 2026 Kei Nakayama
+      </div>
+
+      <div id="touch">
+        <div class="left">
+          <button type="button" data-touch="left" aria-label="左" data-i18n-aria-label="hud.touchLeft">
+            ◀
+          </button>
+          <button type="button" data-touch="right" aria-label="右" data-i18n-aria-label="hud.touchRight">
+            ▶
+          </button>
+        </div>
+        <div class="actions">
+          <button type="button" data-action="door">🚪<small data-i18n="toolbar.door">乗降</small></button>
+          <button type="button" data-action="talk">💬<small data-i18n="hud.touchTalk">話す</small></button>
+          <button type="button" data-action="mission">
+            🎯<small data-i18n="toolbar.mission">目的地</small>
+          </button>
+          <button type="button" data-action="reset">↺<small data-i18n="toolbar.reset">復帰</small></button>
+        </div>
+        <div class="right">
+          <button
+            type="button"
+            data-touch="brake"
+            aria-label="ブレーキ／後退"
+            data-i18n-aria-label="hud.touchBrake"
+          >
+            B
+          </button>
+          <button
+            type="button"
+            data-touch="gas"
+            aria-label="アクセル／前進"
+            data-i18n-aria-label="hud.touchGas"
+          >
+            A
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="stamps" aria-hidden="true"></div>
+    <section id="suspended" hidden aria-live="assertive">
+      <div class="loading-card">
+        <h1 data-i18n="sanction.suspendedTitle">免許停止</h1>
+        <p class="tagline" data-i18n="sanction.suspendedTagline">
+          違反点数が 6 点に達しました（前歴なしの場合の免許停止基準）。
+        </p>
+        <ul id="suspended-log"></ul>
+        <button id="review-from-suspension" type="button" data-i18n="sanction.reviewButton">
+          違反を振り返る
+        </button>
+        <p class="sub" data-i18n="sanction.referenceNote">
+          点数・反則金は道路交通法と警察庁の基準（普通車）に基づくゲーム内の参考値です。
+        </p>
+        <button id="retrain" type="button" data-i18n="sanction.retrainButton">講習を受けて運転を再開</button>
+      </div>
+    </section>
+
+    <dialog id="day-end" aria-labelledby="day-end-title">
+      <h2 id="day-end-title" data-i18n="dayEnd.title">今日の運転の終わり</h2>
+      <section id="day-mail">
+        <h3 data-i18n="dayEnd.mailTitle">📮 ポスト</h3>
+        <div id="day-mail-body"></div>
+      </section>
+      <section>
+        <h3 data-i18n="dayEnd.record">今日の記録</h3>
+        <dl id="day-stats"></dl>
+      </section>
+      <section id="day-sanction" hidden>
+        <h3 data-i18n="dayEnd.sanction">行政処分</h3>
+        <p id="day-sanction-body"></p>
+        <button id="day-course" type="button" hidden data-i18n="dialog.takeCourse">
+          停止処分者講習を受ける
+        </button>
+      </section>
+      <section>
+        <h3 data-i18n="dayEnd.advice">運転のアドバイス</h3>
+        <ul id="day-advice"></ul>
+      </section>
+      <button id="day-review" type="button" data-i18n="hud.reviewOpen">違反の記録を見る</button>
+      <button id="day-next" type="button" data-i18n="dayEnd.next">翌日へ</button>
+    </dialog>
+
+    <dialog id="office-dialog" aria-labelledby="office-title">
+      <h2 id="office-title"></h2>
+      <p id="office-body"></p>
+      <div id="office-actions"></div>
+    </dialog>
+
+    <dialog id="ticket-dialog" aria-labelledby="ticket-title">
+      <h2 id="ticket-title" data-i18n="ticket.title">交通違反の取り締まり</h2>
+      <p id="ticket-intro"></p>
+      <div id="ticket-form-container"></div>
+      <p id="ticket-note" class="sub"></p>
+      <button id="ticket-accept" type="button" data-i18n="ticket.accept">切符を受け取る</button>
+    </dialog>
+
+    <dialog id="violations" aria-labelledby="violations-title">
+      <h2 id="violations-title" data-i18n="review.title">違反の記録</h2>
+      <p id="violations-summary" class="sub"></p>
+      <div id="violations-list"></div>
+      <form method="dialog"><button data-i18n="settings.close">閉じる</button></form>
+    </dialog>
+
+    <dialog id="title-dialog" aria-labelledby="title-dialog-title">
+      <h2 id="title-dialog-title" data-i18n="dialog.titleQuestion">タイトルに戻りますか？</h2>
+      <p data-i18n="dialog.titleBody">
+        今日の運転はここで終わります。違反点数・反則金・行政処分の状態はリセットされます。違反の記録（リプレイ）、発見したスポット、自宅、操作の設定はこのブラウザに残ります。
+      </p>
+      <div class="dialog-actions">
+        <button type="button" id="title-confirm" data-i18n="dialog.toTitle">タイトルへ</button>
+        <form method="dialog"><button data-i18n="dialog.keepDriving">運転を続ける</button></form>
+      </div>
+    </dialog>
+
+    <!-- Before anything large is downloaded (src/dataNotice.ts, src/start.ts): the sizes, and a word
+         against metered lines. The language buttons work here too (i18n/boot.ts binds every one). -->
+    <dialog id="data-notice" aria-labelledby="data-notice-heading">
+      <div class="panel segmented lang-picker" role="group" aria-label="言語 / Language / 语言">
+        <button type="button" data-lang="ja" lang="ja">日本語</button>
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="zh" lang="zh-Hans" title="简体中文">中文</button>
+      </div>
+      <h2 id="data-notice-heading" data-i18n="dataNotice.title">通信量についてのご注意</h2>
+      <p data-i18n="dataNotice.intro">
+        このゲームは、3D
+        都市モデル（PLATEAU）・地図・航空写真などをインターネットから読み込みながら走ります。初めて起動して走り出すまでに読み込む量の目安（空のキャッシュから、23
+        区の 5 地点で実測）：
+      </p>
+      <dl class="data-sizes">
+        <dt data-i18n="dataNotice.desktopLabel">パソコン</dt>
+        <dd id="data-notice-desktop-size"></dd>
+        <dt data-i18n="dataNotice.phoneLabel">スマートフォン</dt>
+        <dd id="data-notice-phone-size"></dd>
+      </dl>
+      <p data-i18n="dataNotice.more">走って新しい場所へ行ったり、移動したりすると、さらに読み込みます。</p>
+      <p class="sub" data-i18n="dataNotice.optional">
+        会話 AI（約 2.0 GB）は、タイトル画面で選んだときだけ読み込みます。
+      </p>
+      <p class="data-advice" data-i18n="dataNotice.advice">
+        従量課金の回線（モバイルデータ通信・テザリング・通信量に上限のあるプラン）での利用はおすすめしません。Wi-Fi
+        など定額の回線でお楽しみください。
+      </p>
+      <p id="data-notice-metered" class="share-near" data-i18n="dataNotice.metered" hidden>
+        ⚠ いまの接続はモバイル回線、またはデータセーバーが有効のようです。
+      </p>
+      <label class="opt">
+        <input type="checkbox" id="data-notice-never" />
+        <span data-i18n="dataNotice.never">次回から表示しない</span>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="data-notice-ok" data-i18n="dataNotice.ok">読み込んで始める</button>
+        <button type="button" id="data-notice-cancel" data-i18n="dataNotice.cancel">やめる</button>
+      </div>
+    </dialog>
+
+    <!-- 移動 › この場所を共有: the warning before the link is handed on (src/game/placeShare.ts). -->
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <h2 id="share-title" data-i18n="share.title">この場所のリンクを共有しますか？</h2>
+      <p data-i18n="share.body">
+        リンクには、いまいる場所の実際の緯度・経度（約 1 m
+        の精度）が入ります。開いた人は地図でその場所がわかります。自宅・職場・学校など、知られたくない場所の近くでは共有しないでください。
+      </p>
+      <p id="share-near" class="share-near" data-i18n="share.near" hidden>
+        ⚠ ここは自宅、またはこのブラウザの位置から 1 km 以内です。
+      </p>
+      <p class="sub"><code id="share-url"></code></p>
+      <div class="dialog-actions">
+        <button type="button" id="share-confirm" data-i18n="share.confirm">共有する</button>
+        <form method="dialog"><button data-i18n="share.cancel">やめる</button></form>
+      </div>
+    </dialog>
+
+    <!-- The loading screen after 移動 or スタート (src/game/arrivalScreen.ts): opaque, over everything. -->
+    <dialog id="arrival" aria-labelledby="arrival-title" aria-describedby="arrival-stage">
+      <div class="arrival-card">
+        <div class="arrival-spinner" aria-hidden="true"></div>
+        <h2 id="arrival-title" data-i18n="arrival.start">出発の準備中</h2>
+        <!-- Only the stage is read out as it changes: the town's % beside it changes every frame or two. -->
+        <p class="sub arrival-stage-line">
+          <span id="arrival-stage" aria-live="polite"></span>
+          <span id="arrival-percent" aria-hidden="true"></span>
+        </p>
+        <div class="bar"><div id="arrival-bar"></div></div>
+      </div>
+    </dialog>
+
+    <!-- スタート地点を地図で選ぶ (src/game/startMap.ts): GSI's 標準地図, the 23 wards bright, a search. -->
+    <dialog id="start-map" class="map-dialog" aria-labelledby="start-map-title">
+      <div class="map-head">
+        <h2 id="start-map-title" data-i18n="startMap.title">スタート地点を地図で選ぶ</h2>
+        <form method="dialog"><button data-i18n="settings.close">閉じる</button></form>
+      </div>
+      <p class="sub map-intro" data-i18n="startMap.intro">
+        地図をタップして場所を選びます。オレンジの線の内側（東京 23
+        区と千葉市中央区）から始められます。着いたら近くの道路から走り出します。
+      </p>
+      <div class="map-search">
+        <input
+          id="start-map-query"
+          class="map-query"
+          type="search"
+          placeholder="駅・町名・スポットの名前"
+          data-i18n-placeholder="startMap.placeholder"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <ul id="start-map-results" class="map-results" hidden></ul>
+      </div>
+      <div class="map-view">
+        <canvas
+          id="start-map-canvas"
+          class="map-canvas"
+          tabindex="0"
+          data-i18n-aria-label="startMap.canvas"
+          aria-label="地図"
+        ></canvas>
+        <div class="map-zoom">
+          <button type="button" id="start-map-in" data-i18n-aria-label="startMap.zoomIn" aria-label="拡大">
+            ＋
+          </button>
+          <button type="button" id="start-map-out" data-i18n-aria-label="startMap.zoomOut" aria-label="縮小">
+            －
+          </button>
+        </div>
+        <p class="map-credit">
+          <a
+            href="https://maps.gsi.go.jp/development/ichiran.html"
+            target="_blank"
+            rel="noopener"
+            data-i18n="startMap.credit"
+            >地理院タイル（標準地図）に遊べる範囲と駅などを追記</a
+          >
+        </p>
+      </div>
+      <div class="map-foot">
+        <p id="start-map-chosen" class="map-chosen" aria-live="polite"></p>
+        <button type="button" id="start-map-go" class="map-go" data-i18n="startMap.go">
+          ここからスタート
+        </button>
+      </div>
+    </dialog>
+
+    <!-- 広域地図 (src/game/wideMap.ts): the car, its route and destination on GSI's 標準地図. -->
+    <dialog id="wide-map" class="map-dialog" aria-labelledby="wide-map-title">
+      <div class="map-head">
+        <h2 id="wide-map-title" data-i18n="wideMap.title">広域地図</h2>
+        <form method="dialog"><button data-i18n="settings.close">閉じる</button></form>
+      </div>
+      <div class="map-search">
+        <input
+          id="wide-map-query"
+          class="map-query"
+          type="search"
+          placeholder="駅・町名・スポットの名前"
+          data-i18n-placeholder="startMap.placeholder"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <ul id="wide-map-results" class="map-results" hidden></ul>
+      </div>
+      <div class="map-view">
+        <canvas
+          id="wide-map-canvas"
+          class="map-canvas"
+          tabindex="0"
+          data-i18n-aria-label="wideMap.canvas"
+          aria-label="広域地図"
+        ></canvas>
+        <div class="map-zoom">
+          <button type="button" id="wide-map-in" data-i18n-aria-label="startMap.zoomIn" aria-label="拡大">
+            ＋
+          </button>
+          <button type="button" id="wide-map-out" data-i18n-aria-label="startMap.zoomOut" aria-label="縮小">
+            －
+          </button>
+          <button
+            type="button"
+            id="wide-map-here"
+            data-i18n-aria-label="wideMap.here"
+            data-i18n-title="wideMap.here"
+            aria-label="現在地"
+            title="現在地"
+          >
+            ◎
+          </button>
+        </div>
+        <p class="map-credit">
+          <a
+            href="https://maps.gsi.go.jp/development/ichiran.html"
+            target="_blank"
+            rel="noopener"
+            data-i18n="wideMap.credit"
+            >地理院タイル（標準地図）に遊べる範囲・経路・駅などを追記</a
+          >
+        </p>
+      </div>
+      <div class="map-foot">
+        <p id="wide-map-chosen" class="map-chosen" aria-live="polite"></p>
+        <div class="map-actions">
+          <button type="button" id="wide-map-dest" class="map-go" data-i18n="wideMap.setDestination">
+            🏁 ここを目的地にする
+          </button>
+          <button type="button" id="wide-map-warp" data-i18n="wideMap.warp">ここへ移動</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="warp" aria-labelledby="warp-title">
+      <h2 id="warp-title" data-i18n="toolbar.warp">移動</h2>
+      <p class="sub" data-i18n="warp.intro">
+        行きたい場所へ車ごと移動します。着いたら近くの道路の左側から走り出します。
+      </p>
+      <div class="warp-home">
+        <button type="button" id="warp-home" data-i18n="warp.toHome">🏠 自宅へ</button>
+        <button type="button" id="warp-expressway" data-i18n="warp.toExpressway" hidden>
+          🛣️ 都市高速へ（いちばん近い所）
+        </button>
+        <button type="button" id="warp-set-home" data-i18n="warp.setHome">いまの場所を自宅にする</button>
+        <button type="button" id="warp-share" data-i18n="warp.share">🔗 この場所を共有</button>
+        <span id="warp-home-label" class="sub"></span>
+      </div>
+      <input
+        id="warp-query"
+        type="search"
+        placeholder="駅・スポット・警察署・区の名前など"
+        data-i18n-placeholder="warp.placeholder"
+        autocomplete="off"
+      />
+      <ul id="warp-results"></ul>
+      <form method="dialog"><button data-i18n="settings.close">閉じる</button></form>
+    </dialog>
+
+    <dialog id="dest" aria-labelledby="dest-title">
+      <h2 id="dest-title" data-i18n="dest.title">目的地</h2>
+      <p class="sub" data-i18n="dest.intro">行き先を選ぶと、ナビが法令どおりの道順で案内します。</p>
+      <p id="dest-current" class="dest-current" hidden></p>
+      <div class="warp-home">
+        <button type="button" id="dest-random" data-i18n="dest.random">
+          🎲 おまかせ（制限時間つきミッション）
+        </button>
+        <button type="button" id="dest-home" data-i18n="dest.home">🏠 自宅へ</button>
+        <button type="button" id="dest-appointment" hidden></button>
+        <button type="button" id="dest-clear" data-i18n="dest.clear" hidden>案内をやめる</button>
+      </div>
+      <input
+        id="dest-query"
+        type="search"
+        placeholder="駅・ランドマーク・スポット・警察署・区の名前など"
+        data-i18n-placeholder="dest.placeholder"
+        autocomplete="off"
+      />
+      <h3 id="dest-list-title" class="dest-list-title"></h3>
+      <ul id="dest-results"></ul>
+      <form method="dialog"><button data-i18n="settings.close">閉じる</button></form>
+    </dialog>
+
+    <dialog id="help">
+      <h2 data-i18n="toolbar.help">操作</h2>
+      <!-- Text either side of the button, each in its own words' order (English: "Open [Settings] to …"). -->
+      <p class="help-settings">
+        <span data-i18n="help.settingsBefore">キー配置・簡単操作・座席・ブラー・音量は</span>
+        <button type="button" data-action="settings" data-i18n="settings.title">設定</button>
+        <span data-i18n="help.settingsAfter">で変えられます。</span>
+      </p>
+      <dl id="help-keys"></dl>
+      <p data-i18n="help.spots">
+        目的地は東京都オープンデータの実在スポット（名所・文化財・駅など）から選べます。ミニマップの点が近くのスポットです。
+      </p>
+      <form method="dialog"><button data-i18n="settings.close">閉じる</button></form>
+    </dialog>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">
+        <span data-i18n="settings.title">設定</span>
+        <span class="sub in-play" data-i18n="settings.paused">一時停止中</span>
+      </h2>
+      <!-- Not translated: whoever cannot read the language in force still finds this row. -->
+      <section class="settings-group">
+        <h3 id="opt-lang-title">言語 / Language / 语言</h3>
+        <div class="control-options">
+          <select id="opt-lang" aria-labelledby="opt-lang-title">
+            <option value="ja" lang="ja">日本語</option>
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-Hans">中文（简体）</option>
+          </select>
+        </div>
+      </section>
+      <section class="settings-group">
+        <h3 data-i18n="settings.aiVoice">AI と声</h3>
+        <div class="control-options">
+          <label class="check"
+            ><input id="opt-ai-play" type="checkbox" />
+            <span data-i18n="settings.aiOption">会話 AI（Gemma 4 E2B・端末内）を使う</span></label
+          >
+          <label class="check"
+            ><input id="opt-voice-play" type="checkbox" />
+            <span data-i18n="settings.voiceOption">歩行者の声（音声合成）</span></label
+          >
+        </div>
+        <p class="sub" id="opt-ai-play-note" data-i18n="settings.aiNote">
+          オンにすると未ダウンロードなら約 2.0GB
+          をダウンロードします。オフの間は定型応答で話し、もう一度オンにするとすぐ戻ります。
+        </p>
+      </section>
+      <section class="settings-group settings-wide">
+        <h3 data-i18n="settings.controls">操作</h3>
+        <div class="control-options">
+          <label
+            ><span data-i18n="settings.layout">キー配置</span>
+            <select id="opt-layout">
+              <option value="wasd" data-i18n="settings.layoutWasd">
+                WASD（FPS 風・クリックでマウス視点）
+              </option>
+              <option value="ccd" data-i18n="settings.layoutCcd">City Car Driving（矢印キー）</option>
+            </select>
+          </label>
+          <label
+            ><span data-i18n="settings.assist">操作モード</span>
+            <select id="opt-assist">
+              <option value="easy" data-i18n="settings.assistEasy">
+                簡単（ライト・ワイパー・ウインカー・ベルト・停止保持を自動）
+              </option>
+              <option value="real" data-i18n="settings.assistReal">リアル（すべて自分で操作）</option>
+            </select>
+          </label>
+        </div>
+        <!-- Filled by game/padSettings.ts: the pad found, WebHID, the feel and the button list. -->
+        <div class="pad-settings">
+          <h3 data-i18n="settings.pad">コントローラー</h3>
+          <div id="pad-settings"></div>
+        </div>
+      </section>
+      <section class="settings-group">
+        <h3 data-i18n="settings.seat">運転席</h3>
+        <div class="control-options">
+          <label
+            ><span data-i18n="settings.seatUp">目の高さ</span> <output id="opt-seat-up-value"></output>
+            <input id="opt-seat-up" type="range" min="-0.08" max="0.16" step="0.01" />
+          </label>
+          <label
+            ><span data-i18n="settings.seatBack">前後</span> <output id="opt-seat-back-value"></output>
+            <input id="opt-seat-back" type="range" min="-0.1" max="0.12" step="0.01" />
+          </label>
+          <label
+            ><span data-i18n="settings.charm">ミラーの飾り</span>
+            <select id="opt-charm">
+              <option value="none" data-i18n="settings.charmNone">なし</option>
+              <option value="plush" data-i18n="settings.charmPlush">ぬいぐるみ</option>
+              <option value="omamori" data-i18n="settings.charmOmamori">お守り（交通安全）</option>
+              <option value="both" data-i18n="settings.charmBoth">両方</option>
+            </select>
+          </label>
+        </div>
+        <p class="sub" data-i18n="settings.charmNote">
+          飾りは小さく、ミラーより下に。視野やミラーの効用を妨げる物は違反になりえます（道路交通法第55条第2項、東京都道路交通規則第8条第8号）。
+        </p>
+      </section>
+      <section class="settings-group">
+        <h3 data-i18n="settings.play">遊び方</h3>
+        <div class="control-options">
+          <label class="check"
+            ><input id="opt-god" type="checkbox" />
+            <span data-i18n="settings.godMode">ゴッドモード（警察に捕まらない）</span></label
+          >
+        </div>
+        <p class="sub" data-i18n="settings.godModeNote">
+          違反は記録されず、点数・反則金・パトカーの追跡・オービス・駐車監視員・SNS
+          の投稿もありません。違反したことはお知らせに出ます。取り締まりの最中はオンにできません。
+        </p>
+      </section>
+      <section class="settings-group">
+        <h3 data-i18n="settings.screen">画面</h3>
+        <div class="control-options">
+          <label class="check"
+            ><input id="opt-minimap" type="checkbox" />
+            <span data-i18n="settings.minimap">小さな地図</span></label
+          >
+          <label
+            ><span data-i18n="settings.minimapNorth">小さな地図の向き（地図のクリックでも切り替え）</span>
+            <select id="opt-minimap-north">
+              <option value="heading" data-i18n="settings.minimapHeading">進行方向が上</option>
+              <option value="north" data-i18n="settings.minimapNorthUp">北が上</option>
+            </select>
+          </label>
+          <label class="check"
+            ><input id="opt-nav" type="checkbox" />
+            <span data-i18n="settings.nav">交差点の案内（ナビ）</span></label
+          >
+          <label class="check"
+            ><input id="opt-latlon" type="checkbox" />
+            <span data-i18n="settings.latlon">緯度・経度（画面とアドレスバー）</span></label
+          >
+        </div>
+      </section>
+      <section class="settings-group settings-wide">
+        <h3 data-i18n="settings.graphics">画質</h3>
+        <div class="control-options graphics-options" id="graphics-options"></div>
+      </section>
+      <section class="settings-group">
+        <h3 data-i18n="settings.sound">音</h3>
+        <div class="control-options">
+          <label
+            ><span data-i18n="settings.volume">音量</span> <output id="opt-volume-value"></output>
+            <input id="opt-volume" type="range" min="0" max="1" step="0.05" />
+          </label>
+        </div>
+      </section>
+      <p class="sub" data-i18n="settings.saved">設定はこのブラウザに保存されます。</p>
+      <form method="dialog">
+        <button>
+          <span class="in-play" data-i18n="settings.closeResume">閉じて再開</span
+          ><span class="on-title" data-i18n="settings.close">閉じる</span>
+        </button>
+      </form>
+    </dialog>
+
+    <dialog id="parking-dialog" aria-labelledby="parking-title">
+      <h2 id="parking-title" data-i18n="parking.title">放置車両確認標章が取り付けられています</h2>
+      <p data-i18n="parking.body">
+        駐車監視員が、運転者のいない車を確認して黄色の標章を貼りました。標章は運転者か使用者しか取り除けません（道路交通法
+        第51条の4）。どちらにしますか？
+      </p>
+      <p id="parking-detail" class="sub"></p>
+      <dl>
+        <dt data-i18n="parking.appearTitle">警察署に出頭する</dt>
+        <dd data-i18n="parking.appearBody">運転者として反則金を納めます。違反点数が付きます。</dd>
+        <dt data-i18n="parking.ownerTitle">出頭しない</dt>
+        <dd data-i18n="parking.ownerBody">
+          車の使用者（持ち主）に同じ額の放置違反金の納付命令が届きます。違反点数は付きません。命令を繰り返し受けると、車を使えなくなる使用制限命令の対象になり得ます（第75条の2第2項）。
+        </dd>
+      </dl>
+      <div class="row">
+        <button type="button" id="parking-appear" data-i18n="parking.appear">出頭する（反則金・点数）</button>
+        <button type="button" id="parking-owner" data-i18n="parking.owner">出頭しない（放置違反金）</button>
+      </div>
+    </dialog>
+
+    <dialog id="ai-consent">
+      <h2 data-i18n="ai.consent.title">会話 AI（Gemma 4）を有効にしますか？</h2>
+      <!-- The text round the bold words in spans of their own (data-i18n replaces child elements). -->
+      <p>
+        <span data-i18n="ai.consent.introBefore">Google の</span> <strong>Gemma 4 E2B</strong
+        ><span data-i18n="ai.consent.introAfter"
+          >（Apache License
+          2.0）を、このブラウザの中だけで動かします。会話の内容は外部に送信されません。</span
+        >
+      </p>
+      <ul>
+        <li>
+          <span data-i18n="ai.consent.downloadBefore">初回のみ Hugging Face から</span>
+          <strong data-i18n="ai.consent.size">約 2.0 GB</strong>
+          <span data-i18n="ai.consent.downloadAfter"
+            >をダウンロードします（Wi-Fi 推奨）。以後はブラウザに保存されます。</span
+          >
+        </li>
+        <li data-i18n="ai.consent.gpu">
+          WebGPU を使います。GPU メモリを約 1.8 GB 使い、描画が重くなることがあります。
+        </li>
+        <li data-i18n="ai.consent.accuracy">AI の発言は不正確なことがあります。</li>
+      </ul>
+      <p id="ai-consent-note" class="sub"></p>
+      <form method="dialog" class="row">
+        <button value="cancel" data-i18n="ai.consent.cancel">やめる（定型応答で遊ぶ）</button>
+        <button value="ok" id="ai-consent-ok" data-i18n="ai.consent.download">ダウンロードして有効化</button>
+        <button value="clear" id="ai-clear" type="submit" data-i18n="ai.consent.clear">
+          保存済みモデルを削除
+        </button>
+      </form>
+    </dialog>
+
+    <dialog id="credits">
+      <h2 data-i18n="credits.title">データ出典・クレジット</h2>
+      <p class="credits-version" data-release></p>
+      <div id="credits-body"></div>
+      <form method="dialog"><button data-i18n="settings.close">閉じる</button></form>
+    </dialog>
+
+    <!-- 更新内容: the release notes of every version (src/releaseNotesDialog.ts, release-notes/*.md). -->
+    <dialog id="release-notes">
+      <h2 data-i18n="releaseNotes.title">リリースノート</h2>
+      <p class="sub" id="release-notes-other" data-i18n="releaseNotes.other" hidden>
+        ノートが英語しかないバージョンは英語で表示しています。
+      </p>
+      <div id="release-notes-body"></div>
+      <form method="dialog"><button data-i18n="settings.close">閉じる</button></form>
+    </dialog>
+
+    <!-- Before everything: the seed of Math.random, the failure handlers, the dev log shipping (knowledge/logging.md). -->
+    <!-- The language first, as its own small script: the title is translated before the game loads. -->
+    <!-- The game: after the data notice (src/start.ts imports main.ts only once the player agrees). -->
+  </body>
+</html>
