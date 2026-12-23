@@ -54,13 +54,13 @@
     return 'wss://clay.now';
   }
 
-  function makeTagTexture(handle, color) {
+  function makeTagTexture(handle, color, sub) {
     const cv = document.createElement('canvas');
     cv.width = 256;
-    cv.height = 56;
+    cv.height = sub ? 72 : 56;
     const ctx = cv.getContext('2d');
     ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = 'rgba(10, 14, 22, 0.84)';
+    ctx.fillStyle = 'rgba(10, 14, 22, 0.86)';
     ctx.strokeStyle = color;
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -70,13 +70,19 @@
 
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.arc(24, 28, 6, 0, Math.PI * 2);
+    ctx.arc(24, sub ? 27 : 28, 6, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = '#f8fafc';
     ctx.font = '700 20px system-ui, -apple-system, sans-serif';
     ctx.textBaseline = 'middle';
-    ctx.fillText(('@' + handle).slice(0, 15), 38, 28);
+    ctx.fillText(('@' + handle).slice(0, 15), 38, sub ? 27 : 28);
+
+    if (sub) {
+      ctx.fillStyle = '#fca5a5';
+      ctx.font = '600 14px ui-monospace, SFMono-Regular, monospace';
+      ctx.fillText(sub, 38, 50);
+    }
 
     const tex = new THREE.CanvasTexture(cv);
     return tex;
@@ -89,7 +95,7 @@
     style.textContent = `
       #clay-mp-bar {
         position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 2000;
-        display: flex; align-items: center; gap: 6px;
+        display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
         padding: 5px 8px 5px 10px; border-radius: 999px;
         background: rgba(12, 16, 24, 0.86); color: #f8fafc;
         border: 1px solid rgba(255,255,255,0.18);
@@ -98,6 +104,7 @@
         box-shadow: 0 4px 18px rgba(0,0,0,0.45);
         user-select: none;
       }
+      #clay-mp-bar button[hidden] { display: none; }
       #clay-mp-bar .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
       #clay-mp-bar .dot.live { background: #34d399; box-shadow: 0 0 8px #34d399; }
       #clay-mp-bar .dot.local { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
@@ -159,8 +166,10 @@
       <span class="room-code" id="clay-mp-room">#${roomCode}</span>
       <button type="button" class="primary" id="clay-mp-invite" title="Copy Clay co-op invite link">Invite</button>
       <button type="button" id="clay-mp-new" title="Create private squad room">Private</button>
+      <button type="button" id="clay-mp-tp" hidden title="Spawn beside your squad">Join squad</button>
     `;
     bar.addEventListener('mousedown', (e) => e.stopPropagation());
+    bar.addEventListener('pointerdown', (e) => e.stopPropagation());
     bar.addEventListener('click', (e) => e.stopPropagation());
     document.body.appendChild(bar);
 
@@ -171,6 +180,12 @@
     const dotEl = bar.querySelector('#clay-mp-dot');
     const countEl = bar.querySelector('#clay-mp-count');
     const roomEl = bar.querySelector('#clay-mp-room');
+    const tpBtn = bar.querySelector('#clay-mp-tp');
+    let latestCtrl = null;
+    let autoJoined = false;
+    let elapsed = 0;
+    let prevPosX = null;
+    let prevPosZ = null;
 
     function toast(text) {
       const item = document.createElement('div');
@@ -185,7 +200,28 @@
       countEl.textContent = total === 1 ? '1 survivor' : `${total} survivors`;
       roomEl.textContent = `#${roomCode}`;
       dotEl.className = wsOpen ? 'dot live' : 'dot local';
+      tpBtn.hidden = peers.size === 0;
     }
+
+    function teleportToSquad() {
+      if (!latestCtrl) return false;
+      for (const p of peers.values()) {
+        if (!p.hasPose) continue;
+        const obj = latestCtrl.getObject();
+        const sx = p.targetX + Math.cos(p.targetYaw) * 2.4;
+        const sz = p.targetZ - Math.sin(p.targetYaw) * 2.4;
+        obj.position.set(sx, obj.position.y, sz);
+        toast(`Joined @${p.handle}'s squad`);
+        return true;
+      }
+      return false;
+    }
+
+    tpBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.currentTarget.blur();
+      teleportToSquad();
+    });
 
     async function copyInvite(msg) {
       const url = `https://clay.now/?exp=${EXP_ID}&room=${encodeURIComponent(roomCode)}`;
@@ -389,12 +425,22 @@
       if (!p || typeof st.x !== 'number' || typeof st.z !== 'number') return;
       p.targetX = st.x;
       p.targetZ = st.z;
+      p.vx = typeof st.vx === 'number' ? st.vx : 0;
+      p.vz = typeof st.vz === 'number' ? st.vz : 0;
       p.targetYaw = typeof st.yaw === 'number' ? st.yaw : p.targetYaw;
       p.targetPitch = typeof st.pitch === 'number' ? st.pitch : 0;
+      p.hp = typeof st.hp === 'number' ? st.hp : 100;
+      p.kills = typeof st.k === 'number' ? st.k : 0;
+      p.weapon = typeof st.w === 'string' ? st.w : 'rifle';
+      p.packetElapsed = elapsed;
       if (!p.hasPose) {
         p.root.position.set(p.targetX, 0, p.targetZ);
         p.root.rotation.y = p.targetYaw;
         p.hasPose = true;
+        if (!autoJoined && params.get('room') && latestCtrl) {
+          autoJoined = true;
+          teleportToSquad();
+        }
       }
       p.lastSeen = performance.now();
     }
@@ -518,32 +564,45 @@
       },
       update(sc, cam, ctrl, stateName, weaponName) {
         if (sc && activeScene !== sc) this.attachScene(sc);
+        if (ctrl) latestCtrl = ctrl;
         const now = performance.now();
         const dt = Math.min(0.1, Math.max(0.001, (now - lastUpdate) / 1000));
         lastUpdate = now;
+        elapsed += dt;
 
         if (ctrl && cam && stateName === 'playing') {
           sendAccum += dt;
           if (sendAccum >= 0.05) {
+            const sendDt = sendAccum;
             sendAccum = 0;
             const pos = ctrl.getObject().position;
+            const vx = prevPosX === null ? 0 : (pos.x - prevPosX) / sendDt;
+            const vz = prevPosZ === null ? 0 : (pos.z - prevPosZ) / sendDt;
+            prevPosX = pos.x;
+            prevPosZ = pos.z;
             cam.getWorldDirection(_dir);
             const yaw = Math.atan2(-_dir.x, -_dir.z);
             const pitch = Math.asin(Math.max(-1, Math.min(1, _dir.y)));
+            const hp = typeof playerHealth === 'number' ? Math.round(playerHealth) : 100;
+            const kills = typeof zombiesKilled === 'number' ? zombiesKilled : 0;
             sendRaw({
               t: 'state',
               state: {
                 x: Math.round(pos.x * 100) / 100,
                 z: Math.round(pos.z * 100) / 100,
+                vx: Math.round(vx * 100) / 100,
+                vz: Math.round(vz * 100) / 100,
                 yaw: Math.round(yaw * 1000) / 1000,
                 pitch: Math.round(pitch * 1000) / 1000,
                 w: weaponName || 'rifle',
+                hp,
+                k: kills,
               },
             });
           }
         }
 
-        const k = 1 - Math.exp(-dt * 12);
+        const k = 1 - Math.exp(-dt * 14);
         for (const [id, peer] of peers) {
           if (now - peer.lastSeen > 18000) {
             removePeer(id);
@@ -554,8 +613,13 @@
 
           const px = peer.root.position.x;
           const pz = peer.root.position.z;
-          peer.root.position.x += (peer.targetX - peer.root.position.x) * k;
-          peer.root.position.z += (peer.targetZ - peer.root.position.z) * k;
+          const age = Math.max(0, Math.min(0.22, elapsed - (peer.packetElapsed || 0)));
+          const predX = peer.targetX + (peer.vx || 0) * age;
+          const predZ = peer.targetZ + (peer.vz || 0) * age;
+          peer.root.position.x += (peer.vx || 0) * dt * 0.6;
+          peer.root.position.z += (peer.vz || 0) * dt * 0.6;
+          peer.root.position.x += (predX - peer.root.position.x) * k;
+          peer.root.position.z += (predZ - peer.root.position.z) * k;
 
           let dyaw = peer.targetYaw - peer.root.rotation.y;
           while (dyaw > Math.PI) dyaw -= Math.PI * 2;
@@ -575,10 +639,21 @@
 
           peer.head.rotation.x += (peer.targetPitch * 0.6 - peer.head.rotation.x) * k;
           peer.gunPivot.rotation.x += (peer.targetPitch - peer.gunPivot.rotation.x) * k;
+          peer.gunPivot.scale.z = peer.weapon === 'machinegun' ? 1.35 : 1.0;
 
           if (peer.flashTimer > 0) {
             peer.flashTimer -= dt;
             if (peer.flashTimer <= 0) peer.muzzleFlash.visible = false;
+          }
+          const sub = `${peer.hp ?? 100} HP · ${peer.kills ?? 0} kills`;
+          if (sub !== peer.lastSub) {
+            peer.lastSub = sub;
+            const nextTex = makeTagTexture(peer.handle, peer.color, sub);
+            peer.label.material.map = nextTex;
+            peer.label.material.needsUpdate = true;
+            peer.labelTex.dispose();
+            peer.labelTex = nextTex;
+            peer.label.scale.set(1.5, 0.42, 1);
           }
           peer.label.visible = !hideTags;
         }
