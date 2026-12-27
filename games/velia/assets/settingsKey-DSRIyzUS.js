@@ -1,0 +1,1 @@
+var e=`velia.settings.v1`;export{e as t};

@@ -1,0 +1,1 @@
+var e=`fireworks`,t=t=>t?.show===e,n=(e,n)=>!!n&&(e?.fireworks!==!1||t(e));function r(t=``){let n=new URLSearchParams(t);for(let e of[`day`,`hour`,`start`,`heading`,`fireworks`,`fwt`,`show`,`mode`])n.delete(e);return n.set(`mode`,`cruise`),n.set(`show`,e),`?${n.toString()}`}export{n,r as t};

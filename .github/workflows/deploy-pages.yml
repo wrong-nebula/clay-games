@@ -38,7 +38,7 @@ jobs:
 
       - name: Assemble Pages site
         run: |
-          mkdir -p _site/prison-break-roguelite _site/little-fin _site/lantern-shallows _site/hakoniwa-city _site/3d-maze-game _site/h3ll _site/glowing-shore _site/cenote _site/hai-no-michi _site/hang-glider _site/saishu-gekou _site/tailfin _site/tokyo-drive _site/ocean-fpv _site/papertrails _site/tropical-island _site/valley-ride _site/zombie-fps
+          mkdir -p _site/prison-break-roguelite _site/little-fin _site/lantern-shallows _site/hakoniwa-city _site/3d-maze-game _site/h3ll _site/glowing-shore _site/cenote _site/hai-no-michi _site/hang-glider _site/saishu-gekou _site/tailfin _site/tokyo-drive _site/ocean-fpv _site/papertrails _site/tropical-island _site/valley-ride _site/zombie-fps _site/tokyo-platform _site/rallybench _site/cdmx-eagle _site/neon-zenith _site/fjord-flight _site/spider-simulator _site/velia _site/skybreak-protocol _site/aeroflow _site/wagurai _site/karaage-yamamori
           cp index.html _site/index.html
           touch _site/.nojekyll
           cp -R games/prison-break-roguelite/dist/* _site/prison-break-roguelite/
@@ -60,6 +60,17 @@ jobs:
           cp -R games/tropical-island/* _site/tropical-island/
           cp -R games/valley-ride/* _site/valley-ride/
           cp -R games/zombie-fps/* _site/zombie-fps/
+          cp -R games/tokyo-platform/* _site/tokyo-platform/
+          cp -R games/rallybench/* _site/rallybench/
+          cp -R games/cdmx-eagle/* _site/cdmx-eagle/
+          cp -R games/neon-zenith/* _site/neon-zenith/
+          cp -R games/fjord-flight/* _site/fjord-flight/
+          cp -R games/spider-simulator/* _site/spider-simulator/
+          cp -R games/velia/* _site/velia/
+          cp -R games/skybreak-protocol/* _site/skybreak-protocol/
+          cp -R games/aeroflow/* _site/aeroflow/
+          cp -R games/wagurai/* _site/wagurai/
+          cp -R games/karaage-yamamori/* _site/karaage-yamamori/
 
       - uses: actions/upload-pages-artifact@v3
         with:

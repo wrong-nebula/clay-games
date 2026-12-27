@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1a0f08">
+<meta name="description" content="You are a real jumping spider on a very large breakfast table. Jumps are checked against published measurements.">
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/marginsystems/spider-simulator@8387a899f212654e006aeb7038509c4c70d5c152/public/data/level.json" as="fetch" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/marginsystems/spider-simulator@8387a899f212654e006aeb7038509c4c70d5c152/public/data/kitchen.glb" as="fetch" crossorigin fetchpriority="high">
+<link rel="icon" href="data:,"><title>Spider Simulator</title>
+  <script type="module" crossorigin src="./assets/index-Dek9N881.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-FZn7e6KK.css">
+</head>
+<body data-screen="loading">
+<canvas id="world" aria-label="Spider Simulator game view"></canvas>
+<div id="shade"></div>
+<div id="extras">
+  <button id="tips" aria-pressed="true" title="Show hints, field note pop-ups and jump facts" disabled><span>Tips<span> &amp; notes</span></span><i aria-hidden="true"></i></button>
+  <button id="collection" aria-label="Coats" disabled><span id="worn"></span>Coats <b id="owned"></b></button>
+</div>
+<section id="closet" aria-label="Spider coats" inert>
+  <div id="coatInfo" aria-live="polite">
+    <div id="coatHeading"><p id="coatCount"></p><h2 id="species"></h2></div>
+    <p id="latin"></p>
+    <div id="trial"><strong id="task"></strong><b id="progress"></b></div>
+    <div id="threadBar"><i></i></div>
+    <p id="tip"></p>
+  </div>
+  <div id="swatches" role="group" aria-label="Preview a coat"></div>
+  <div id="pick"><button id="choose"></button><button id="original">Original</button><button id="return">Back</button></div>
+</section>
+<div id="corner"><button id="sound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4Z" fill="currentColor"/><path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="cross" d="m16 9.5 5 5m0-5-5 5"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></svg></button></div>
+<main id="menu">
+  <h1><span id="titleA">Spider</span><em id="titleB">Simulator</em></h1>
+  <p id="story">Eight legs. One breakfast.
+Catch flies before the alarm rings.</p>
+  <dl id="results"></dl>
+  <div id="go"><div id="wait" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><p><span id="stage">Waking the spider</span><b id="percent">0%</b></p><div id="line"><i id="thread"></i><i id="bead"></i></div></div><button id="play" disabled><span id="label">Start hunting</span></button><button id="again" hidden><span>Start over</span></button><button id="open" disabled><span>Field notes</span><b id="have">0/24</b></button></div>
+  <div id="table" hidden><button id="together"><span id="togetherLabel">Play together</span></button><button id="invite" hidden><span id="inviteLabel">Invite a friend</span></button><span id="company" role="status"></span></div>
+  <div id="keys"><p class="desk"><span><kbd>WASD</kbd> Move</span><span><kbd>Mouse</kbd> Look</span><span><kbd>Shift</kbd> Stalk</span></p><p class="desk"><span><kbd>Space</kbd> Hold, let go to pounce</span><span><kbd>E</kbd> Spider vision</span></p><p class="desk"><span><kbd>Drag</kbd> Turn the spider around</span></p><p class="touch">Drag to turn the spider around. In the game, left thumb crawls, right thumb looks. Hold Pounce to crouch, let go to leap.</p></div>
+</main>
+<a id="maker" href="https://mergestorm.ai/?utm_source=spider-simulator&amp;utm_medium=game&amp;utm_campaign=built-by" target="_blank" rel="noopener"><svg viewBox="64 64 384 384" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="103.685" y="79.639" width="336.635" height="32.005"/><rect x="71.68" y="143.816" width="288.545" height="32.005"/><rect x="103.685" y="207.993" width="192.363" height="32.005"/><rect x="151.775" y="272.002" width="176.277" height="32.005"/><rect x="215.952" y="336.179" width="96.182" height="32.005"/><rect x="264.043" y="400.356" width="32.005" height="32.005"/></svg><span>Built by <b>Mergestorm</b></span></a>
+<section id="notes" inert>
+  <p id="page"></p>
+  <h2 id="figure"></h2>
+  <h3 id="fact"></h3>
+  <p id="words"></p>
+  <p id="source"></p>
+  <div id="turn"><button id="prev" aria-label="Previous note"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button><div id="marks" role="tablist" aria-label="Field notes"></div><button id="next" aria-label="Next note"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button><button id="back"><span>Back</span></button></div>
+</section>
+<section id="hud" inert>
+  <div id="tracker" role="status" hidden><span></span><div><strong></strong><small></small></div></div>
+  <div id="struck"></div>
+  <div id="score"><b id="points">0</b><span id="combo"></span><div id="nerve" class="pips" role="img" hidden></div></div>
+  <div id="clock"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle id="ring" cx="18" cy="18" r="15" pathLength="1"/></svg><b id="time">75</b></div>
+  <div id="toast" role="status"></div><div id="hint"></div>
+  <div id="reticle"></div><div id="prey"><i></i></div>
+  <div id="lab" aria-hidden="true"><p id="labTitle">Aiming</p><dl><div><dt>Gap</dt><dd id="gap"></dd></div><div><dt>Take-off</dt><dd id="speed"></dd></div><div><dt>Angle</dt><dd id="angle"></dd></div><div><dt>In the air</dt><dd id="air"></dd></div></dl><p id="path"></p><p id="why"></p></div>
+  <button id="eyes" aria-label="Hold to see through its eyes">Eyes</button>
+  <div id="stick"><i></i></div><button id="leap" aria-label="Hold to crouch, let go to pounce">Pounce</button>
+</section>
+<aside id="card" role="status"><b id="cardFigure"></b><div><strong id="cardTitle"></strong><p id="cardText"></p></div><small id="kept">Kept in your Field notes</small><button id="shut" aria-label="Close this fact"><kbd>X</kbd><span>Close</span><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg></button></aside>
+<div id="floaters"></div>
+</body></html>

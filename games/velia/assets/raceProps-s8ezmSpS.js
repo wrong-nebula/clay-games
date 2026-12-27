@@ -1,0 +1,1 @@
+export{d as COMMITTEE_RIG,t as MARK_RGBA,n as MAX_LAKE_PROPS,r as MAX_PROPS,i as MID_LOOK,a as MID_SLOTS,o as PROP_KINDS,s as RACE_PROPS_WGSL,c as buildPropMeshes,l as createRaceProps,u as rgbaOf}from"./raceProps-oOrY5waW.js";

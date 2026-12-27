@@ -1,0 +1,1 @@
+export{t as BIRDS,n as BIRD_TIERS,r as DIVE,i as FLUSH,a as ISTRIDE,o as KEEP_M,s as NAMES,c as RIDGE_HAWKS,l as SHADOW_MAX,u as SOFT_M,d as SSTRIDE,f as bayPlaces,p as createBirdSim,m as keepAway,h as placeDive,g as shelterOf,_ as snagMesh}from"./birds-_7lX9AV8.js";

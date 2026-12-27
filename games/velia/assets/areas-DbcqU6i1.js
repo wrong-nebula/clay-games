@@ -1,0 +1,1 @@
+var e=Object.freeze([Object.freeze({id:`tessieWaters`,lake:`tahoe-emerald`,x:300,z:-130,r:200,name:`Tessie's water`})]);function t(t,n=`tahoe-emerald`){return e.find(e=>e.id===t&&(!n||e.lake===n))??null}var n=(e,t,n)=>Math.hypot(t-e.x,n-e.z)-e.r,r=(e,t,r,i=0)=>n(e,t,r)<=i;export{r as i,t as n,n as r,e as t};

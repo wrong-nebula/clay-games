@@ -1,0 +1,1 @@
+var e=Object.freeze({swell:1,inward:2,churn:3});function t(e,t){let n=e.p;return e.kind===1?Math.min(n[1],n[0]*t)+n[3]*2:e.kind===2?n[0]+n[3]*2:n[0]+n[2]*t}var n=Object.freeze({base:64,fadeAt:.36,maxE:192}),r=e=>Math.min(n.maxE,Math.max(n.base,e>0?e/n.fadeAt:0));export{r as n,t as r,e as t};

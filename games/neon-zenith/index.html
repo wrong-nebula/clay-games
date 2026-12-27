@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#05050a" />
+    <title>Neon Zenith 霓虹天頂 · Fly a car over a neon Hong Kong, free in your browser</title>
+    <meta name="description" content="A free 3D driving and flying game in your browser: race the rain-soaked neon streets of a future Hong Kong, lift off, climb through the storm and land on its highest roof. Four timed runs, 31 hidden shards, a photo mode. No download." />
+    <link rel="icon" href="https://cdn.jsdelivr.net/gh/billpwchan/neon-zenith@bf7c31a8076e24d482352d4e21cb0066d864324c/public/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://zenith.billpwchan.art/" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "Neon Zenith", "alternateName": "霓虹天頂", "url": "https://zenith.billpwchan.art/", "image": "https://zenith.billpwchan.art/og.jpg", "description": "A free 3D driving and flying game in your browser: race the rain-soaked neon streets of a future Hong Kong, lift off, climb through the storm and land on its highest roof. Four timed runs, 31 hidden shards, a photo mode. No download.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "WebGL 2 or WebGPU", "gamePlatform": "Web browser", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Bill Chan", "url": "https://billpwchan.art/"}, "sameAs": "https://github.com/billpwchan/neon-zenith", "genre": ["Racing", "Flying", "Open world", "Cyberpunk"], "inLanguage": ["en", "zh-Hant"]}</script>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zenith.billpwchan.art/" />
+    <meta property="og:title" content="Drive a rainy Kowloon, then fly over it · Neon Zenith 霓虹天頂" />
+    <meta property="og:description" content="A whole city at night, in your browser: neon at street level, a storm overhead, the moon above the clouds. Free, nothing to install, open source." />
+    <meta property="og:image" content="https://zenith.billpwchan.art/og.jpg?2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>#film{z-index:5;background:#04040a;transition:opacity 1.2s;position:absolute;inset:0;overflow:hidden}#film.done{opacity:0}#film img,#film video{object-fit:cover;opacity:0;width:100%;height:100%;transition:opacity 1.2s;position:absolute;inset:0}#film img{animation:60s cubic-bezier(.2,.6,.3,1) both drift}#film .on{opacity:1}#film.driven video,#film.driven picture{transform:translate(calc(var(--steer,0) * -3%), calc(var(--lift,0) * 3%)) rotate(calc(var(--steer,0) * -1.6deg)) scale(calc(1 + var(--lean,0) * .14 + var(--push,0) * .08));transition:opacity 1.2s,transform .9s cubic-bezier(.2,.7,.2,1);position:absolute;inset:0}#film.dip video{opacity:0;transition:opacity .9s}#loader:before{content:"";background:linear-gradient(#04040a4d 0%,#04040a1f 32%,#04040a99 66%,#04040aeb 100%);position:absolute;inset:0}@keyframes drift{0%{transform:scale(1.12)}to{transform:scale(1)}}@media (prefers-reduced-motion:reduce){#film img{animation:none}}#loader.boot,#loader.boot *{font-family:ui-monospace,Menlo,PingFang TC,Microsoft JhengHei,monospace!important}</style>
+<script>
+/* billpwchan.art only: from mainland China and from Russia the way through Cloudflare's edge often opens quickly and then
+   carries almost nothing, and the straight way to the server in Tokyo is good or bad by network and by hour. A page whose
+   clock is set there uses both at once: a line takes the next file when it has room, so the quicker one brings more, and a
+   file whose line has gone quiet goes on from the same byte down the other. */
+(function () {
+  var site = /^(\w+)\.billpwchan\.art$/.exec(location.hostname), ask = window.fetch, zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+  if (!site || !window.AbortController || !window.ReadableStream || !/^(Asia\/(Shanghai|Urumqi|Chongqing|Harbin|Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Vladivostok|Magadan|Sakhalin|Kamchatka)|Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Kirov|Astrakhan|Ulyanovsk))$/.test(zone)) return;
+  var OURS = /^\/(assets|models|district|tex|basis)\//, ROOM = 6, QUIET = 5000, REST = 20000;
+  var line = function (name, host) { return { name: name, host: host, on: [], got: 0, tick: 0, flow: 0, seen: 0, rest: 0 }; };
+  var edge = line('edge', location.origin), tokyo = line('tokyo', 'https://' + site[1] + '-jp.billpwchan.art');
+  var both = [edge, tokyo], waiting = [], kept = {}, now = function () { return performance.now(); };
+  var other = function (l) { return l === edge ? tokyo : edge; }, rests = function (l) { return now() < l.rest; };
+  /* a file lies in the browser's cache under the line that brought it, so the next visit asks that line first */
+  try { kept = JSON.parse(localStorage.getItem('line')) || {}; } catch (e) {}
+
+  function next() {
+    for (var went = true; went && waiting.length;) {
+      went = false;
+      both.slice().sort(function (a, b) { return a.on.length - b.on.length; }).forEach(function (l) {
+        var o = other(l);
+        if (l.on.length >= ROOM || (rests(l) && !rests(o))) return;
+        var i = waiting.findIndex(function (job) { return job.not !== l || rests(o); });
+        if (i >= 0) { start(waiting.splice(i, 1)[0], l); went = true; }
+      });
+    }
+  }
+  function leave(job, whole) { var leg = job.leg; job.leg = null; if (leg) { leg.line.on.splice(leg.line.on.indexOf(job), 1); if (!whole) leg.cut.abort(); } }
+  function move(job) { job.not = job.leg.line; job.legs++; leave(job); waiting.unshift(job); }
+  function start(job, l) {
+    var leg = job.leg = { line: l, cut: new AbortController(), seen: now() }, skip = job.n, ranged = skip && job.plain && !job.whole;
+    var how = { signal: leg.cut.signal, credentials: l === edge ? 'same-origin' : 'omit' }, here = function () { return job.leg === leg; };
+    if (ranged) how.headers = { Range: 'bytes=' + skip + '-' };
+    if (!l.on.length) l.seen = now();
+    l.on.push(job);
+    ask(l.host + job.path, how).then(function (r) {
+      if (!here()) return;
+      if (!r.ok) throw r;
+      if (r.status === 206) skip = 0;
+      leg.seen = l.seen = now(); ranged = false;
+      if (!job.out) {
+        job.plain = !r.headers.get('content-encoding'); job.size = job.plain ? +r.headers.get('content-length') : 0;
+        job.give(new Response(new ReadableStream({ start: function (c) { job.out = c; }, cancel: function () { leave(job); next(); } }), { headers: r.headers }));
+      }
+      var from = r.body.getReader();
+      return (function pull() {
+        return from.read().then(function (x) {
+          if (!here()) return;
+          if (x.done) return finish(job, l);
+          var v = x.value, k = Math.min(skip, v.length);
+          leg.seen = l.seen = now(); l.got += v.length; l.tick += v.length; skip -= k; job.n += v.length - k;
+          if (v.length > k) job.out.enqueue(k ? v.subarray(k) : v);
+          if (job.n > job.size) job.size = 0, job.plain = false; /* longer than announced: it was sent compressed, and some browsers on phones do not say so */
+          if (job.size && job.n === job.size) finish(job, l); /* all of it, whether or not the line says so */
+          return pull();
+        });
+      })();
+    }).catch(function (e) {
+      if (!here()) return;
+      if (ranged) job.whole = true; /* an old browser may not send Range to another host: take the file from its start and drop what is here already */
+      if ((e.status >= 400 && e.status < 500 && !job.out) || ++job.bad > 5) { leave(job, true); if (job.out) job.out.error(e); else if (e.status) job.give(e); else job.no(e); next(); return; }
+      move(job); if (job.bad < 3) next(); /* after that, the next tick */
+    });
+  }
+  function finish(job, l) {
+    leave(job, true); job.out.close();
+    if (!job.legs) kept[job.path] = l.name;
+    if (!waiting.length) try { localStorage.setItem('line', JSON.stringify(kept)); } catch (e) {}
+    next();
+  }
+  setInterval(function () {
+    both.forEach(function (l) {
+      if (l.on.length) l.flow = l.flow ? l.flow * .6 + l.tick * .4 : l.tick;
+      l.tick = 0;
+      /* a server may send its files one after the other, so it is the line that has to be quiet, or one file for much longer */
+      var dead = now() - l.seen > QUIET;
+      if (l.on.length && dead) l.rest = now() + REST;
+      l.on.slice().forEach(function (job) { if (dead || now() - job.leg.seen > QUIET * 4) move(job); });
+    });
+    /* nothing left to hand out: the free line takes over what the slow one would still be busy with for a while */
+    if (!waiting.length) both.forEach(function (l) {
+      var o = other(l), left = function (job) { return job.size - job.n; };
+      l.on.filter(function (job) { return job.size && job.not !== o; }).sort(function (a, b) { return left(b) - left(a); }).forEach(function (job) {
+        var stay = l.on.reduce(function (sum, j) { return sum + Math.max(0, left(j)); }, 0) / (l.flow + 1), go = left(job) * (o.on.length + 1) / (o.flow || 1e6);
+        if (o.on.length < ROOM && !rests(o) && stay > 3 && go < stay / 2) { move(job); next(); }
+      });
+    });
+    window.__line = Math.min(edge.got, tokyo.got) * 4 > Math.max(edge.got, tokyo.got) ? 'both' : edge.got > tokyo.got ? 'edge' : 'tokyo';
+    window.__got = edge.got + tokyo.got;
+    next();
+  }, 1000);
+
+  window.fetch = function (what, how) {
+    var url = new URL(what.url || what, location.href), method = (how && how.method) || what.method || 'GET', off = (how && how.signal) || what.signal;
+    if (url.origin !== location.origin || method !== 'GET' || !OURS.test(url.pathname)) return ask(what, how);
+    return new Promise(function (give, no) {
+      var path = url.pathname + url.search, job = { path: path, n: 0, legs: 0, bad: 0, give: give, no: no, not: kept[path] === 'tokyo' ? edge : kept[path] === 'edge' ? tokyo : null };
+      if (off) {
+        if (off.aborted) return no(off.reason);
+        off.addEventListener('abort', function () { var i = waiting.indexOf(job); if (i >= 0) waiting.splice(i, 1); else if (!job.leg) return; leave(job); if (job.out) job.out.error(off.reason); else no(off.reason); next(); });
+      }
+      waiting.push(job); next();
+    });
+  };
+  /* pictures that a script loads through an image element come the same way */
+  var src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, enumerable: true, get: src.get, set: function (v) {
+    var img = this, url = new URL(v, location.href), plain = function () { src.set.call(img, v); };
+    if (url.origin !== location.origin || !OURS.test(url.pathname)) return plain();
+    window.fetch(url.href).then(function (r) { if (!r.ok) throw r; return r.blob(); }).then(function (b) {
+      var u = URL.createObjectURL(b), free = function () { URL.revokeObjectURL(u); };
+      img.addEventListener('load', free, { once: true }); src.set.call(img, u);
+    }).catch(plain);
+  } });
+})();
+</script>
+    <script>
+    /* billpwchan.art only: whether a visit reached the scene, how long that took, and how smoothly it ran. No cookie, no
+       id, no address: the server keeps a line saying "from github.com, Windows, Intel, Germany, 40 Mbps, in after 9 s, 41 fps" and nothing about who. */
+    (function () {
+      if (!/\.billpwchan\.art$/.test(location.hostname) || navigator.webdriver || !navigator.sendBeacon) return;
+      performance.setResourceTimingBufferSize(3000);
+      var err = '', sent = 0, frames = 0, from = 0, fps = '', at = function (n) { var m = performance.getEntriesByName(n)[0]; return m ? Math.round(m.startTime / 1000) : ''; };
+      var note = function (m) { m = String(m || ''); if (!err && !at('city') && m.indexOf('cloudflareinsights') < 0) err = m.slice(0, 140); };
+      /* the page that sent the visitor here, by host name only */
+      var door = (/[?&]ref=([\w.-]{1,40})/.exec(location.search) || [])[1] || (document.referrer.split('/')[2] || '').replace(/^www\./, '');
+      if (door === location.hostname) door = '';
+      var send = function (e, more) { navigator.sendBeacon('/visit?e=' + e + '&door=' + door.slice(0, 40) + (more || '')); };
+      addEventListener('error', function (e) { note(e.message || (e.target && e.target.src) || 'error'); }, true);
+      addEventListener('unhandledrejection', function (e) { var r = e.reason; note(r && (r.message || (r.target && (r.target.src || r.target.url || r.type)) || r)); });
+      send('start');
+      /* a phone may end the page without a word when it asks for too much memory: how far it came is said on the way */
+      if (matchMedia('(pointer: coarse)').matches && window.PerformanceObserver) new PerformanceObserver(function (l) {
+        l.getEntries().forEach(function (m) { if (/^(down|built|ready|warm)$/.test(m.name)) send('at', '&step=' + m.name); });
+      }).observe({ type: 'mark' });
+      /* `ready` is when they could go in, `in` when they did: into the city, or into the film of the first ride that stands in for it. `live` is
+         when the city itself was under their hands, `city` when it was there to be. Frames over ten seconds in the scene, once it has had five to settle */
+      var tick = function (t) {
+        var i = performance.getEntriesByName('live')[0];
+        if (i && !document.hidden && t > i.startTime + 5000) { if (!from) from = t; else frames++; if (t - from > 10000) { fps = Math.round(frames / (t - from) * 1000); return; } }
+        if (document.hidden) from = frames = 0;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      var gpu = function () {
+        try {
+          var c = document.querySelector('canvas'), g = c && at('city') !== '' && c.getContext('webgl2'), x = g && g.getExtension('WEBGL_debug_renderer_info');
+          var r = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '';
+          return (/swiftshader|llvmpipe|basic render|software/i.exec(r) ? 'software' : (/nvidia|radeon|amd|intel|apple|adreno|mali|powervr|xclipse|maleoon/i.exec(r) || [navigator.gpu ? 'webgpu' : ''])[0]).toLowerCase();
+        } catch (e) { return ''; }
+      };
+      /* the line's speed in Mbps, from the large files it brought: whether to serve a region from closer by is decided on this */
+      var net = function () {
+        var b = 0, s = 1e12, e = 0;
+        performance.getEntriesByType('resource').forEach(function (r) { if (r.transferSize > 2e5) { b += r.transferSize; s = Math.min(s, r.requestStart); e = Math.max(e, r.responseEnd); } });
+        return b > 4e6 ? Math.round(b * 8 / (e - s) / 1000) : '';
+      };
+      /* for a visit that left before the scene came: how much had arrived, and how long nothing more had, which tells a slow line from a slow start */
+      var short = function () {
+        var b = 0, e = 0;
+        if (at('city') !== '') return '';
+        performance.getEntriesByType('resource').forEach(function (r) { b += r.encodedBodySize; e = Math.max(e, r.responseEnd); });
+        return '&mb=' + Math.round(Math.max(b, window.__got || 0) / 1e6) + '&idle=' + Math.round((performance.now() - e) / 1000);
+      };
+      var end = function () {
+        if (sent++) return;
+        var bad = performance.getEntriesByName('failed')[0];
+        send('end', '&ready=' + at('ready') + '&in=' + at('in') + '&live=' + at('live') + '&fps=' + fps + '&down=' + at('down') + '&built=' + at('built') + '&left=' + Math.round(performance.now() / 1000) + '&go=' + at('go') + '&ms=' + (window.__ms ? window.__ms.toFixed(1) : '') + '&gpu=' + gpu() + '&via=' + (window.__line || '') + '&net=' + net() + short() + '&err=' + encodeURIComponent(bad ? String(bad.detail).slice(0, 140) : err));
+      };
+      addEventListener('visibilitychange', function () { if (document.hidden) end(); });
+      addEventListener('pagehide', end);
+    })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-DP5BESuF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-9HtKyd_A.css">
+  </head>
+  <body>
+    <canvas id="gl"></canvas>
+    <!-- Cloudflare keeps these files for hours whatever the headers say: a new picture under an old name needs a new ?number -->
+    <div id="ui"><div id="fade"></div><div id="film"><picture><source media="(orientation: portrait)" srcset="https://cdn.jsdelivr.net/gh/billpwchan/neon-zenith@bf7c31a8076e24d482352d4e21cb0066d864324c/public/still-tall.webp"><img src="https://cdn.jsdelivr.net/gh/billpwchan/neon-zenith@bf7c31a8076e24d482352d4e21cb0066d864324c/public/still-wide.webp" alt="" fetchpriority="high" onload="this.className='on'"></picture><video muted playsinline disablepictureinpicture tabindex="-1" onplaying="this.className='on'"></video></div>
+    <script>
+    /* the city takes a while to come down, so the title opens on a film of the first ride: out of Temple Street and over the clouds. The still stays for whoever saves data, asked for less motion, or cannot play it */
+    (function () {
+      var v = document.querySelector('#film video'), c = navigator.connection || {}, q = location.search;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g/.test(c.effectiveType || '') || /[?&](cam|fly)\b/.test(q)) { v.remove(); return; }
+      var f = 'https://cdn.jsdelivr.net/gh/billpwchan/neon-zenith@bf7c31a8076e24d482352d4e21cb0066d864324c/public/flight-' + (matchMedia('(orientation: portrait)').matches ? 'tall' : 'wide');
+      v.innerHTML = '<source src="' + f + '.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\'><source src="' + f + '.mp4" type="video/mp4">';
+      v.muted = true;
+      var p = v.play(); if (p) p.catch(function () {});
+    })();
+    </script><div id="loader" class="boot"><div class="lw">
+      <div class="lt"><b>NEON ZENITH</b> · 霓虹天頂</div><div class="bar"><i></i></div><div class="st">BOOTING</div>
+      <a class="src" href="https://github.com/billpwchan/neon-zenith" target="_blank" rel="noopener"><span class="zh">源碼</span>OPEN SOURCE ON GITHUB ★</a><br />
+      <a class="src more" href="https://billpwchan.art/?ref=w-zenith" target="_blank" rel="noopener"><span class="zh">其他世界</span>OTHER WORLDS</a></div></div></div>
+    <script>
+    /* Two visitors get a film of the place instead of the place. One has no graphics card at work (acceleration switched off,
+       a remote desktop, a site's checking robot), where the scene would stand still for minutes. The other holds a phone that ran
+       out of memory: its browser ends the page without a word and loads it again, over and over. So a phone keeps a note for as
+       long as the page is on its screen, and a page that finds one was ended, not left. ?live goes in all the same. */
+    (function () {
+      var live = /[?&]live\b/.test(location.search), NOTE = 'zenith.on', beat, fell = false;
+      var film = function (why) { window.__soft = why; var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/gh/billpwchan/neon-zenith@bf7c31a8076e24d482352d4e21cb0066d864324c/public/film/soft.js'; document.head.appendChild(s); };
+      var on = function () { try { localStorage.setItem(NOTE, Date.now()); } catch (e) {} }, off = function () { clearInterval(beat); try { localStorage.removeItem(NOTE); } catch (e) {} };
+      var watch = function () { off(); if (!document.hidden) { on(); beat = setInterval(on, 4000); } };
+      if (matchMedia('(pointer: coarse)').matches) {
+        try { fell = Date.now() - localStorage.getItem(NOTE) < 9e4; } catch (e) { /* private window */ }
+        off();
+        if (fell || (!live && navigator.deviceMemory <= 2)) return film(fell ? 'fell' : 'small');
+        watch();
+        document.addEventListener('visibilitychange', watch); addEventListener('pagehide', off); addEventListener('pageshow', watch);
+      }
+      if (live) return;
+      try {
+        var g = document.createElement('canvas').getContext('webgl2'), x = g.getExtension('WEBGL_debug_renderer_info');
+        if (/swiftshader|llvmpipe|basic render|software/i.test(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER))) film('card');
+        (g.getExtension('WEBGL_lose_context') || { loseContext: function () {} }).loseContext();
+      } catch (e) { /* no WebGL2 at all: the scene says so itself */ }
+    })();
+    </script>
+  </body>
+</html>

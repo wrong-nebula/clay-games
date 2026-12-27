@@ -1,0 +1,1 @@
+import{n as e}from"./dims-DYjUwsKq.js";import{t}from"./helmCamera-DMZeupS-.js";var n=new WeakMap;function r(r){let i=n.get(r);if(i)return i;let a=r.cameras??{};return i=Object.freeze({follow:Object.freeze({hull:a.follow?.hull??e(r).HULL.loa}),helm:Object.freeze({eye:Object.freeze([...a.helm?.eye??t.eye])})}),n.set(r,i),i}export{r as t};

@@ -1,0 +1,1 @@
+var e=/^[2-9A-HJKMNP-Z]{6}$/,t=()=>[...crypto.getRandomValues(new Uint32Array(6))].map(e=>`23456789ABCDEFGHJKMNPQRSTUVWXYZ`[e%31]).join(``),n=t=>{let n=(t??``).toUpperCase().replace(/[^A-Z0-9]/g,``);return e.test(n)?n:``};export{t as n,n as t};

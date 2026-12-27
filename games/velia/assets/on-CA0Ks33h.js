@@ -1,0 +1,1 @@
+var e=e=>e!==`0`&&e!==`off`;export{e as t};

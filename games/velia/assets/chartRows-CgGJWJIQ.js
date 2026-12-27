@@ -1,0 +1,1 @@
+var e=e=>Object.fromEntries(Object.entries(e).filter(([,e])=>e!=null));function t(t){return{shoreline:{...t.shoreline,piers:t.shoreline.piers.map(e)},harbour:{breakwaters:t.harbour.breakwaters.map(e),docks:t.harbour.docks.map(e),enclosure:t.harbour.enclosure,boats:[]}}}export{t};

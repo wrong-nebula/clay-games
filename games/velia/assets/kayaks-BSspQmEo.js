@@ -1,0 +1,1 @@
+export{t as createKayaksPlugin}from"./kayaks-DIpm43qw.js";

@@ -1,0 +1,1 @@
+function e(e,t,n){return Math.min(n,Math.max(t,e))}var t=e=>Math.min(1,Math.max(0,e)),n=(e,t,n)=>e<t?t:e>n?n:e,r=(e,t,n)=>e+(t-e)*n,i=(e,t,n)=>{let r=Math.min(1,Math.max(0,(n-e)/(t-e)));return r*r*(3-2*r)},a=e=>Math.atan2(Math.sin(e),Math.cos(e));export{i as a,r as i,t as n,a as o,n as r,e as t};
