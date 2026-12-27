@@ -1,0 +1,1 @@
+export const esTelefono=(o=globalThis.navigator)=>{const t=o?.userAgent||"";return/iPhone|iPad|iPod|Android/.test(t)||/Macintosh/.test(t)&&o.maxTouchPoints>1},telefono=typeof globalThis.HTMLElement=="function"&&esTelefono();

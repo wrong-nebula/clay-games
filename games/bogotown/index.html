@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es" data-version="V8.0.90"><head>
+<meta charset="utf-8">
+<script>
+(()=>{
+const CDN="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/";
+const BASE=new URL('./',location.href).href;
+const LOCAL=new Set(["juego.js","clayMp.js","uso.js","obrero.js","coupe.js","rayos.js","three.core.min.js","three.module.min.js","nivelGrafico.js","luzDelDia.js","profundidad.js","idioma.js","viaductos.js","urbana.js","desniveles.js","salto.js","accion.js","pisos.js","mirada.js","leyendas.js","rodantes.js","ambulancias.js","transito.js","subidas.js","telefono.js","turnos.js","prepararProgramas.js","metal.js","cobertura.js","ciudad.js","edificios.js","calles.js","parqueados.js","parqueaderos.js","espacio.js","aparicion.js","relieve.js","cerros.js","render.js","lente.js","tramos.js","impactos.js","vida.js","perros.js","deportistas.js","desgaste.js","ramales94.js","mapa.js","cartografia.js","viasTroncal.js","chico.js","barrio.js","arborizacion.js","cars.js","ciclovia.js","escala.js","modelosPersonas.js","protagonista.js","autosReales.js","movilidad.js","semaforos.js","rides.js","control.js","misiones.js","trabajos.js","economia.js","arsenal.js","personajes.js","armeria.js","ropero.js","ropa.js","casas.js","salud.js","multijugador.js","enemigos.js","sonidos.js","tableroBus.js","policia.js","precargaGeometria.js","planificador.js","fuentes.js","bebes.js","vendedores.js","geometria.js","indiceRayos.js","bvh.js","soltar.js","boyaca.js","tableros.js","titanVial.js","portalVial.js","bordeVial.js","crucesEspecialesDatos.js","cargaVial.js","rasantesTableros.js","estructurasTM.js","accesosViales.js","crucesZonas.js","recortes.js","jinete.js","seguimiento.js","efectos.js","chapineroVida.js","sedes.js","pasarelas.js","calle80Datos.js","hundido.js","cruces94.js","objetos.js","apoyos.js","corredores.js","medianaNorte.js","carrilTM.js","transmilenio.js","pisoTM.js","viajeTM.js","accesosTM.js","pasajerosTM.js","zonaTVida.js","sanVictorinoDatos.js","virrey.js","cierreBavaria.js","cierreCCI.js","pisosCerro.js","subidaMonserrate.js","elDoradoPlano.js","calzadaCerrada.js","urgencias.js","demarcacion.js","sentidos94.js","franjas.js","optica.js","brillo.js","extensionNorte.js","frentes85.js","estacionesTM.js","metroDatos.js","aguaDatos.js","cauces.js","parqueo93.js","jardines.js","parque.js","parques.js","sueloPintado.js","eje93.js","separadores.js","metro.js","crucesEspeciales.js","patioLiceo.js","revision100.js","obras.js","despejeTM.js","canchas.js","arbolesLibres.js","paseosPeatonales.js","autoCentro.js","autoNorte.js","autoSur.js","frentesAuto.js","obraQuince.js","clinicaCountry.js","estacion69.js","detalleNorte.js","torres.js","fachadasNorte.js","patina.js","cupos.js","dieciseis.js","sur17.js","carriles.js","perfilUrbano.js","lejosIndice.js","arbolesIndice.js","lejosColores.js","torresLejanas.js","lejania.js","ortoAerea.js","fachadasLejanas.js","torresReales.js","topografia.js","nubes.js","atmosfera.js","sombraCerros.js","cielo.js","solGradual.js","reflejos.js","sombras.js","sombraLejana.js","contacto.js","encuadre.js","film.js","reconstruir.js","trazoReducido.js","iluminacion.js","vegetacion.js","suelos.js","muroCortina.js","texturasAparte.js","calle/indice.js","jardines14a.js","explanada93.js","frente93Amarilla.js","frenteActividad.js","detalleSur.js","aceraSur.js","esquinaSur.js","avenida.js","occidente.js","norte.js","frentes.js","casasBarrios.js","semaforosDatos.js","glorieta63.js","loteTM.js","rotulosBus.js","cicloviaHorario.js","BufferGeometryUtils.js","carrera.js","armasReales.js","interiorAuto.js","choques.js","figurasSala.js","paisajeSonoro.js","sonidosTM.js","sonidoTerminal.js","persecucion.js","parquesDatos.js","plazasVirrey.js","plazasMercadoDatos.js","centrosRevisadosGente.js","sanVictorinoGente.js","calle19Gente.js","calle34Gente.js","norteOrientalGente.js","iglesiasPueblosDatos.js","justiciaDatos.js","sanAndresitosAnden.js","centrosRestantesGente.js","avenidaBoyacaPasarelas.js","desnivelesDatos.js","cruces26.js","cruces30.js","cruces68.js","crucesEsperanza.js","crucesCiudad.js","autopistaSurPasarelas.js","caliDatos.js","cicloviaPoses.js","chapineroTreceAnden.js","calle63Anden.js","calle53Anden.js","calle45Anden.js","chapineroTrece.js","figurasTM.js","cerramientosIndice.js","lotesParqueoIndice.js","casasIndice.js","huellasFoto.js","perfilPasarela.js","pasarelasDatos.js","puenteTM.js","corredoresDatos.js","redTM.js","operacionTM.js","recorridosTM.js","avenidaJimenezDatos.js","articulado.js","estacionTM.js","flotaTM.js","sombraBus.js","plantaTM.js","interiorArticulado.js","afueraTM.js","pasosTM.js","zonaTPlano.js","carrera13Plano.js","tercerMilenioGente.js","monserrateLineasDatos.js","monserrateSendero.js","monserrateLineas.js","monserrateEstaciones.js","monserrateMonte.js","metroCalzadas.js","obrasDatos.js","metroObras.js","canchasDatos.js","paseosPeatonalesDatos.js","norteDatos.js","torresAltasDatos.js","santuariosLejanos.js","ortoIndice.js","fachadasIndice.js","torresIndice.js","nubesPlanas.js","camaraEspejo.js","moviles.js","planos.js","entorno.js","penumbra.js","soloProfundidad.js","respuestaCamara.js","propio.js","temporal.js","posproceso.js","casasBase.js","casasPlana.js","casasLadera.js","casasObrero.js","casasMedia.js","casasAntiguas.js","casasConjuntos.js","casasNorte.js","zonaTMusica.js","avisosTM.js","corabastosGente.js","fichasChapinero.js","detalleCentro.js","chapineroTreceDatos.js","chapineroTreceInterior.js","chapineroTreceMarcas.js","zonaTMarcas.js","casasPiezas.js","casasPieles.js","prendasTM.js","calle26Vial.js","laCaleraPaso.js","ruedaArticulado.js","rotulosArticulado.js","marchaTM.js","caminosTM.js","tercerMilenioDatos.js","monserrateSenderoDatos.js","monserrateComun.js","metroObrasDatos.js","calle13Datos.js","santuarioMonserrate.js","monserrateCasas.js","santuarioGuadalupe.js","guadalupeDatos.js","loteEspejo.js","gemelas.js","index.html","accion.css","atlas.css","datos.html"]);
+const norm=(p)=>{const a=[];for(const s of String(p||'').split('/')){if(!s||s==='.')continue;if(s==='..')a.pop();else a.push(s)}return a.join('/')};
+const toCdn=(u)=>{
+ if(u==null)return u;
+ const s=String(u);
+ if(!s||s.startsWith('data:')||s.startsWith('blob:')||s.startsWith('ws://')||s.startsWith('wss://')||s.startsWith('#'))return s;
+ let abs;
+ try{abs=new URL(s,BASE)}catch{return s}
+ if(!abs.href.startsWith(BASE))return s;
+ const rel=norm(abs.href.slice(BASE.length).split(/[?#]/)[0]);
+ if(!rel||LOCAL.has(rel))return s;
+ return CDN+rel+abs.search;
+};
+const origFetch=window.fetch.bind(window);
+window.fetch=(input,init)=>{
+ if(typeof input==='string'||input instanceof URL){
+  const r=toCdn(input instanceof URL?input.href:input);
+  return origFetch(r,init);
+ }
+ if(input&&typeof input==='object'&&typeof input.url==='string'){
+  const r=toCdn(input.url);
+  if(r!==input.url)return origFetch(new Request(r,input),init);
+ }
+ return origFetch(input,init);
+};
+const origOpen=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u,...rest){return origOpen.call(this,m,toCdn(u),...rest)};
+const patchSrc=(Proto)=>{
+ const d=Object.getOwnPropertyDescriptor(Proto,'src');
+ if(!d||!d.set)return;
+ Object.defineProperty(Proto,'src',{
+  get:d.get,
+  set(v){const r=toCdn(v);if(r!==v&&!this.crossOrigin)this.crossOrigin='anonymous';d.set.call(this,r)},
+  configurable:true,enumerable:true
+ });
+ const origSetAttr=Proto.setAttribute;
+ Proto.setAttribute=function(k,v){
+  if(String(k).toLowerCase()==='src'){const r=toCdn(v);if(r!==v&&!this.crossOrigin)this.crossOrigin='anonymous';return origSetAttr.call(this,k,r)}
+  return origSetAttr.call(this,k,v);
+ };
+};
+patchSrc(HTMLImageElement.prototype);
+patchSrc(HTMLMediaElement.prototype);
+const blobCache=new Map(),modCache=new Map();
+const resolveFrom=(fromRel,spec)=>{
+ const dir=fromRel.includes('/')?fromRel.slice(0,fromRel.lastIndexOf('/')+1):'';
+ return norm(dir+spec);
+};
+async function loadRemoteUrl(rel){
+ if(LOCAL.has(rel))return new URL('./'+rel,BASE).href;
+ if(blobCache.has(rel))return blobCache.get(rel);
+ const p=(async()=>{
+  const res=await origFetch(CDN+rel);
+  if(!res.ok)throw new Error('Failed to load module '+rel+' ('+res.status+')');
+  let code=await res.text();
+  code=code.replace(/\bimport\.meta\.url\b/g,JSON.stringify(CDN+rel));
+  const staticRe=/((?:^|[;\n\r{}])\s*(?:import|export)\s+(?:(?:[^"'\`]*?\s+from\s+)?))(['"])(\.[^'"]+\.js)\2/g;
+  const specs=[];
+  for(const m of code.matchAll(staticRe)){specs.push(m[3])}
+  const resolved=new Map();
+  await Promise.all([...new Set(specs)].map(async(sp)=>{
+   const dep=resolveFrom(rel,sp);
+   resolved.set(sp,await loadRemoteUrl(dep));
+  }));
+  code=code.replace(staticRe,(all,pre,q,sp)=>pre+JSON.stringify(resolved.get(sp)||sp));
+  code=code.replace(/\bimport\s*\(\s*(['"])(\.[^'"]+\.js)\1\s*\)/g,(all,q,sp)=>{
+   const dep=resolveFrom(rel,sp);
+   return 'globalThis.__clayImport('+JSON.stringify('./'+dep)+')';
+  });
+  return URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ })();
+ blobCache.set(rel,p);
+ return p;
+}
+globalThis.__clayImport=(spec)=>{
+ const rel=norm(spec);
+ if(LOCAL.has(rel))return import(new URL('./'+rel,BASE).href);
+ if(!modCache.has(rel))modCache.set(rel,loadRemoteUrl(rel).then((u)=>import(u)));
+ return modCache.get(rel);
+};
+})();
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="application-name" content="Bogotown">
+<meta name="apple-mobile-web-app-title" content="Bogotown">
+<meta name="description" content="Explora Bogotá en 3D a pie, en carro o en TransMilenio. Juega gratis, solo o con amigos, desde el navegador y sin instalar nada.">
+<link rel="canonical" href="https://bogo.town/">
+<link rel="alternate" hreflang="es" href="https://bogo.town/"><link rel="alternate" hreflang="en" href="https://bogo.town/en"><link rel="alternate" hreflang="x-default" href="https://bogo.town/">
+<meta property="og:title" content="Bogotown: el juego de Bogotá en 3D">
+<meta property="og:site_name" content="Bogotown">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:description" content="Explora Bogotá en 3D a pie, en carro o en TransMilenio. Juega gratis, solo o con amigos, desde el navegador y sin instalar nada.">
+<meta property="og:url" content="https://bogo.town/">
+<meta property="og:image" content="https://bogo.town/portada-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Letrero de Bogotown sobre el centro de Bogotá, con los cerros detrás">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/portada.webp?v=1" fetchpriority="high">
+<link rel="icon" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/favicon.ico" sizes="48x48"><link rel="icon" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/favicon.svg" type="image/svg+xml"><meta name="theme-color"  content="#111818"><link rel="apple-touch-icon" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/icono.png?v=2"><title>Bogotown: el juego de Bogotá en 3D</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bogo.town/#sitio","name":"Bogotown","alternateName":["Bogo Town","bogo.town"],"url":"https://bogo.town/"},{"@type":["VideoGame","WebApplication"],"name":"Bogotown","url":"https://bogo.town/","description":"Explora Bogotá en 3D a pie, en carro o en TransMilenio. Juega gratis, solo o con amigos, desde el navegador y sin instalar nada.","image":"https://bogo.town/portada-og.jpg","inLanguage":["es","en"],"genre":["Mundo abierto","Simulación"],"gamePlatform":"Navegador web","applicationCategory":"GameApplication","operatingSystem":"Cualquiera con un navegador compatible con WebGL 2","playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"COP"}}]}</script>
+<link rel="modulepreload" href="./juego.js">
+<link rel="modulepreload" href="./render.js">
+<link rel="modulepreload" href="./escala.js">
+<link rel="modulepreload" href="./temporal.js">
+<link rel="modulepreload" href="./film.js">
+<link rel="modulepreload" href="./reflejos.js">
+<link rel="modulepreload" href="./rayos.js">
+<link rel="modulepreload" href="./optica.js">
+<link rel="modulepreload" href="./loteEspejo.js">
+<link rel="modulepreload" href="./three.module.min.js">
+<link rel="modulepreload" href="./three.core.min.js">
+<link rel="modulepreload" href="./barrio.js">
+<link rel="modulepreload" href="./ciudad.js">
+<link rel="modulepreload" href="./edificios.js">
+<link rel="modulepreload" href="./torres.js">
+<link rel="modulepreload" href="./sedes.js">
+<link rel="modulepreload" href="./parque.js">
+<link rel="modulepreload" href="./avenida.js">
+<link rel="modulepreload" href="./norte.js">
+<link rel="modulepreload" href="./dieciseis.js">
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/barrio.json" as="fetch" crossorigin>
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/ciudad/relieve.bin" as="fetch" crossorigin>
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/ciudad/nucleo.json" as="fetch" crossorigin>
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/vias.json" as="fetch" crossorigin>
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/concrete_floor_02.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/asphalt_02.webp?v=2" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/asphalt_02N.webp?v=2" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/concrete_pavement_02.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/concrete_pavement_02N.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/ao.png" as="image" crossorigin fetchpriority="low">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{color-scheme:dark;--lime:#ffdb61;--mx:max(25px,env(safe-area-inset-left));--top:max(24px,env(safe-area-inset-top));--bot:max(24px,env(safe-area-inset-bottom))}
+body,html{margin:0;width:100%;height:100%;overflow:hidden;background:#111812;color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;touch-action:none}
+#game,#shade,#loading,#hud,#help{position:fixed;inset:0;width:100%;height:100%}#game{display:block;cursor:crosshair}#game.relativo{cursor:none}#shade{pointer-events:none;background:linear-gradient(#0b141862,transparent 20%,transparent 69%,#08111559),radial-gradient(ellipse at center,transparent 54%,#18140924)}
+#hud{pointer-events:none;display:none}#hud>*{position:absolute}button,a,#panel{pointer-events:auto;cursor:pointer;color:inherit}button{font:inherit;border:0}
+#place{left:var(--mx);top:var(--top);text-shadow:0 2px 6px #000a}
+.micro{font:bold 12px/1.3 Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.micro:before{content:'';width:21px;height:3px;background:var(--lime)}
+#cota{margin-top:5px;letter-spacing:.04em;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 5px #000,0 1px 3px #0009;font-variant-numeric:tabular-nums}#road{font-size:clamp(23px,2.4vw,32px);letter-spacing:-.045em;font-weight:650;margin-top:3px}
+#tools{right:max(22px,env(safe-area-inset-right));top:var(--top);display:flex;gap:10px}
+.round,.touch button{border-radius:100%;border:1px solid #fff4;background:#111a1ac4;display:grid;place-items:center;width:44px;height:44px}
+:where(body:not(.mando)) button:hover{background-color:#394447}button:active,.held{filter:brightness(1.5)}svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#mini{bottom:var(--bot);left:var(--mx);width:clamp(148px,15vw,216px);aspect-ratio:1;border-radius:50%;border:2px solid #ffffff96;box-shadow:0 3px 13px #0005;background:#101b1ed6;overflow:hidden}
+#mini canvas,#mini svg{width:100%;height:100%;display:block;pointer-events:none}
+#mini svg{position:absolute;inset:0;stroke:none}
+#norteMini{font:bold 27px Arial;fill:#fff}
+#dock{bottom:var(--bot);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;display:flex;align-items:center;gap:16px;flex-direction:column}
+#action{display:flex;align-items:center;gap:9px;background:var(--lime);color:#1c211e;border-radius:28px;padding:10px 19px 10px 12px;font-size:16px;font-weight:650;box-shadow:0 2px 14px #0003}
+kbd{font:bold 13px Arial,sans-serif;min-width:25px;display:inline-block;border:1px solid #ffffff5e;padding:4px;border-radius:6px;letter-spacing:.05em;text-align:center}
+#action kbd{background:#1b2325;color:var(--lime)}
+#hint{display:flex;align-items:center;gap:10px;background:#101818d6;border-radius:32px;padding:9px 17px;font-size:14px;font-weight:500}
+#hint span{margin-right:6px}
+#speed{cursor:pointer;bottom:var(--bot);right:var(--mx);font-size:60px;font-weight:700;letter-spacing:-.066em;text-shadow:0 2px 9px #000a;font-variant-numeric:tabular-nums}
+#speed small{font-size:14px;letter-spacing:.15em;margin-left:8px}
+#toast{left:50%;top:18%;transform:translateX(-50%);padding:11px 18px;background:#091315d9;border-radius:25px;opacity:0;transition:opacity .3s;text-align:center;width:max-content;max-width:90vw}
+#loading{background:#1b3a52;overflow:hidden;z-index:3}
+/* La ciudad, el letrero y las torres que lo tapan comparten un cuadro de 16:9 que cubre la pantalla. */
+#portada{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);aspect-ratio:16/9;margin:0;transform:translate(-50%,-50%);animation:acercar 40s cubic-bezier(.2,.6,.3,1) both}
+#portada img{position:absolute;display:block}#portada .ciudad{inset:0;width:100%;height:100%}#portada .torres{left:0;top:50%;width:100%}
+#letrero{position:absolute;inset:0 0 28%;margin:0;overflow:hidden}
+#letrero img{left:50%;bottom:17%;width:min(62%,92vw,118vh);transform:translateX(-50%);animation:levantar 1.5s .15s cubic-bezier(.16,.84,.3,1) both}
+@media(max-aspect-ratio:1/1){#portada{transform:translate(-46.5%,-50%)}#letrero img{left:46.5%;bottom:20%}}
+@keyframes levantar{from{transform:translate(-50%,82%)}}
+@keyframes acercar{from{scale:1}to{scale:1.07}}
+#loading.visto #letrero img{animation:none}
+#cargando{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:130px max(4vw,env(safe-area-inset-right)) max(30px,4vh,env(safe-area-inset-bottom)) max(4vw,env(safe-area-inset-left));background:linear-gradient(transparent,#0a1a28b8 45%,#0a1a28f2)}
+#avance{flex:0 1 560px;min-width:min(100%,280px)}
+#status{line-height:1.45;font-size:17px;font-weight:600;text-shadow:0 1px 3px #0009}
+#fuentes{flex:1 1 calc(100% - 420px);margin:0;font-size:12px;line-height:1.4;color:#e4ebe9;text-shadow:0 1px 3px #000,0 0 6px #0009}
+/* Quién lo hizo y dónde ayudar: en la carga, a la derecha de las fuentes; en la pausa, debajo del pie. */
+.autor{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;font-size:13px;line-height:1.4}.autor a{display:flex;align-items:center;gap:7px;color:#e4ebe9;text-decoration:none}
+.autor svg{flex:none;width:15px;height:15px;fill:currentColor;stroke:none}:where(body:not(.mando)) .autor a:hover{color:var(--lime)}
+#cargando .autor{order:1;text-shadow:0 1px 3px #000,0 0 6px #0009}#panel .autor{justify-content:space-between;margin-top:14px;color:#b9c4c2}#panel .autor a{color:inherit}
+@media(max-width:700px){#cargando{row-gap:14px}#cargando .autor{order:0;flex:1 0 100%}#fuentes{flex-basis:100%}}
+/* El articulado va por la calzada; --avance, de 0 a 1, dice por dónde. */
+#track{--avance:0;position:relative;height:38px;margin-top:8px;overflow:hidden;border-bottom:4px solid #ffffff40}
+#bus{position:absolute;inset:0;transform:translateX(calc((var(--avance)*.82 - .82)*100%));transition:transform .5s cubic-bezier(.3,.7,.4,1)}
+#bus svg{position:absolute;right:0;bottom:-1px;height:31px;width:auto;stroke:none;filter:drop-shadow(0 1px 2px #0008)}
+#track[hidden]{display:none}
+@media(max-height:480px){#cargando{padding-top:60px;background:linear-gradient(transparent,#0a1a28e0)}#cargando .idiomas{margin-bottom:-4px}#avance{flex-basis:46vw}}
+@media(prefers-reduced-motion:reduce){#portada,#letrero img{animation:none}#bus{transition:none}}
+#help{display:grid;align-items:center;justify-items:start;padding-left:clamp(14px,4vw,74px);background:linear-gradient(90deg,#07111494,transparent 85%);z-index:2}
+#panel{background:#152021f7;max-width:435px;width:calc(100vw - 28px);max-height:90dvh;overflow:auto;touch-action:pan-y;padding:25px;border:1px solid #ffffff2e;border-radius:24px;cursor:default}
+.idiomas{display:flex;gap:6px;font-size:13px}.idiomas button{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:18px;background:#ffffff14;color:#d5dedb;cursor:pointer}
+.idiomas button[aria-pressed=true]{background:#ffffff2b;color:#fff;box-shadow:inset 0 0 0 1.5px var(--lime)}.idiomas svg{width:21px;height:14px;border-radius:2.5px;display:block}
+#panel .marca{display:block;width:132px;margin:-2px 0 14px}#panel .idiomas{float:right;margin:-3px -4px 0 0}@media(max-width:400px){#panel .idiomas{float:none;margin:0 0 14px}}
+#panel .micro{color:var(--lime);font-size:11px;margin-bottom:6px}
+#panel #close{background:var(--lime);color:#172322;display:flex;justify-content:center;align-items:center;gap:12px;margin:14px 0 18px}
+#close kbd{border:1px solid #15202159;color:inherit;font-size:12px;padding:1px 5px;background:transparent}
+#panel summary{display:flex;justify-content:space-between;cursor:pointer;padding:15px 0;font-weight:600;list-style:none}
+#panel summary::-webkit-details-marker{display:none}
+#panel summary:after{content:"+";color:#c0cdca;font-size:20px;line-height:18px}
+#panel details{border-top:1px solid #ffffff25}
+#panel details[open]{padding-bottom:16px}
+#panel details[open] summary:after{content:"−";color:var(--lime)}
+:where(body:not(.mando)) #panel summary:hover,:where(body:not(.mando)) #panel button.wide:hover{filter:brightness(1.12)}
+:where(body:not(.mando)) #panel summary:hover{color:var(--lime)}
+#reloj{margin:22px 0 2px;font-size:15px;font-weight:600}
+#horaTexto{float:right;font-variant-numeric:tabular-nums;color:var(--lime)}
+#hora{display:block;width:100%;height:33px;cursor:pointer;margin:4px 0 0;accent-color:var(--lime);touch-action:none}
+#reloj div{display:flex;justify-content:space-between;color:#becdc8;font-size:12px}
+@media(min-width:780px){body:has(#help:not([hidden])) #hud{visibility:hidden}}
+@media(max-width:779px){#help{justify-items:center;padding:0}#panel{padding:18px}}
+h2{font-size:31px;margin:0;letter-spacing:-.04em}p{margin:13px 0;line-height:1.45;color:#cfdbda}
+#panel section{line-height:1.95;font-size:15px}#panel section b{float:right}
+#panel button.wide{width:100%;padding:13px 16px;background:#33403e;border-radius:26px;font-weight:600;margin-top:13px}
+#panel small{display:block;line-height:1.45;color:#b9c4c2;margin-top:16px}
+#alPie{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff25;padding-top:15px;font-size:13px;color:#b9c4c2}
+#alPie button{padding:0;background:none;text-decoration:underline}:where(body:not(.mando)) #alPie :is(a,button):hover{color:var(--lime);background:none}
+.opciones{border:0;margin:0;padding:0;min-width:0}.opciones+.opciones{margin-top:18px}
+.opciones legend{padding:0;margin-bottom:8px;font-size:14px;color:#cfdbda}
+.opciones div{display:flex;padding:3px;border-radius:13px;background:#0b1517}
+.opciones label{flex:1 1 auto;position:relative;cursor:pointer}
+.opciones input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opciones span{display:block;padding:11px 7px;border-radius:10px;text-align:center;font-size:14px;font-weight:600;color:#c3cfcc}
+:where(body:not(.mando)) .opciones label:hover span{color:#fff}.opciones input:checked+span{background:var(--lime);color:#172322}
+.opciones input:focus-visible+span{outline:2px solid #fff;outline-offset:1px}
+#panel .opciones small{margin-top:8px;font-size:13px}
+.touch{display:none}
+@media(pointer:coarse){#close kbd,#panel section{display:none}}
+[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:730px){
+:root{--mx:max(15px,env(safe-area-inset-left));--top:max(14px,env(safe-area-inset-top));--bot:max(18px,env(safe-area-inset-bottom))}
+#tools{gap:6px;right:max(14px,env(safe-area-inset-right))}.round{width:41px;height:41px}
+#mini{width:112px;bottom:auto;top:calc(var(--top) + 48px)}
+.micro{font-size:10px}
+.touch{display:flex}#pad{left:calc(var(--mx) + 8px);bottom:var(--bot);width:122px;height:122px;border-radius:50%;background:#14222465;border:1.5px solid #ffffff69;pointer-events:auto;align-items:center;justify-content:center}
+#stick{box-shadow:0 2px 10px #0003;background:#fffc;border:1px solid white;border-radius:100%;width:48px;height:48px}
+#pedals{bottom:var(--bot);right:max(22px,env(safe-area-inset-right));gap:10px;align-items:flex-end}
+#pedals button{width:61px;height:78px;border-radius:29px;font-weight:700;font-size:14px}#pedals #go{height:100px;background:#ffdb61ec;color:#191f1f}
+#speed{font-size:36px;bottom:calc(var(--bot) + 104px)}#speed small{font-size:11px}
+#hint,#action kbd{display:none}#action{padding:13px 18px;font-size:15px}
+#dock{bottom:calc(var(--bot) + 7px)}#toast{font-size:14px;top:32%}
+}
+@media(max-width:610px){#dock{left:auto;transform:none;right:21px;bottom:calc(var(--bot) + 7px)}.driving #dock{bottom:calc(var(--bot) + 163px)}}
+@media(max-height:480px){#mini{width:84px}#pad{width:96px;height:96px}#stick{width:41px;height:41px}}
+#mini{padding:0;pointer-events:auto}
+#mini>span{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-weight:650;font-size:12px;width:max-content;padding:4px 9px;border-radius:20px;background:#122026db}
+#mini>span.arriba{top:6%;bottom:auto}
+:where(body:not(.mando)) #mini:hover{border-color:var(--lime)}
+#barrio{position:fixed;inset:0;background:#0b1419ab;display:grid;place-items:center;backdrop-filter:blur(9px);z-index:10;padding:14px}
+#barrio[hidden]{display:none}
+#atlas{position:relative;display:flex;width:min(920px,100%);max-height:94dvh;overflow:auto;touch-action:pan-y;background:#122022;border:1px solid #fff3;border-radius:24px;box-shadow:0 22px 80px #0005}
+#columna{padding:22px;width:51%;margin:auto}
+#vistaMapa{position:relative;aspect-ratio:256/308;background:#2c3938 center/cover;border-radius:11px;isolation:isolate}
+#vistaMapa:before{content:'';inset:0;position:absolute;background:#0a1b2030;border-radius:inherit}
+#itinerario{padding:29px 32px 23px 12px;flex:1}
+#itinerario h2{font-size:30px;letter-spacing:-1px;margin:8px 0 14px}
+#paradas button{width:100%;display:flex;align-items:center;gap:10px;padding:8px 2px;background:transparent;border-bottom:1px solid #ffffff15;text-align:left;font-size:14px}
+:where(body:not(.mando)) #paradas button:hover,#paradas button:focus-visible{color:var(--lime)}
+#paradas small{margin-left:auto;font-size:12px;color:#bdc9c8}
+#paradas span,.pin,#aqui{color:#112225;background:#78ebd3;border-radius:50%;font-size:12px;font-weight:750;display:grid;place-items:center;width:23px;height:23px}
+.pin,#aqui{position:absolute;transform:translate(-50%,-50%);height:31px;width:31px;box-shadow:0 1px 9px #0008;border:2px solid #121d1c}
+:where(body:not(.mando)) .pin:hover,.pin.foco{background:white;z-index:2;scale:1.13}
+#aqui{background:#3899ff;border:3px solid white;width:17px;height:17px;z-index:1;pointer-events:none;box-shadow:0 0 0 9px #338fff55}
+#cerrarMapa{position:absolute;right:16px;top:15px;width:36px;height:36px;font-size:24px}
+#luz{margin-top:17px;padding:10px 16px;border-radius:25px;font-weight:600;font-size:14px;background:#314044}
+:where(body:not(.mando)) #luz:hover{background:#405759}
+.pie{color:#a8b9ba;font-size:11px;margin-top:9px}
+@media(max-width:710px){#atlas{display:block}#columna{width:min(85%,300px);padding:14px 0}#itinerario{padding:12px 18px 24px}#itinerario h2{font-size:25px}#paradas small{font-size:10px}#mini>span{font-size:10px}#cerrarMapa{top:6px;right:6px}}
+/* Mando: body.mando mientras sea lo último usado (mando.js). */
+body:not(.mando) .solo-mando,body.mando .solo-teclas,body.mando .touch{display:none!important}
+body.mando,body.mando *{cursor:none!important}
+/* La barra de ayuda de los menús ocupa el sitio de la del juego. */
+body.mando:has(#leyenda:not([hidden])) #dock{visibility:hidden}
+#tecladoMando{position:fixed;left:12px;bottom:56px;z-index:58;width:min(500px,calc(100vw - 24px));padding:10px;border-radius:18px;background:#101a1cfa;border:1px solid #fff4;box-shadow:0 8px 30px #0008}
+#tecladoMando.derecha{left:auto;right:12px}#tecladoMando.arriba{bottom:auto;top:12px}
+#tecladoMando div{display:flex;gap:4px;margin-top:4px}#tecladoMando button{flex:1;min-width:0;height:38px;padding:0 4px;border-radius:9px;background:#2b3a3c;font-size:16px;font-weight:600;white-space:nowrap}
+#tecladoMando div:last-child button{font-size:13px}
+#creditos{position:fixed;inset:4vh 5vw 58px;z-index:57;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:#101a1cfa;border:1px solid #fff4}
+#creditos div{display:flex;gap:8px;flex-wrap:wrap}#creditos button{padding:9px 16px;border-radius:20px;background:#2b3a3c;font-weight:600}
+#creditos iframe{flex:1;border:0;border-radius:10px;background:#fff}
+#accionesMando label{flex:1 1 100%;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}#accionesMando input{flex:1;accent-color:var(--lime)}
+#hint>.solo-teclas,#hint>.solo-mando{display:contents}
+kbd[data-b]{display:inline-block;min-width:23px;height:23px;padding:0 5px;margin:0 1px;border:1.5px solid #fff;border-radius:12px;background:#e8edec;color:#131a1b;font:800 13px/20px Arial,sans-serif;letter-spacing:0;text-align:center;vertical-align:middle;flex:none}
+kbd[data-b]:after{content:attr(data-b)}
+kbd[data-b=A]{background:#2e7d32!important;color:#fff!important}kbd[data-b=B]{background:#c62828!important;color:#fff!important}
+kbd[data-b=X]{background:#1565c0!important;color:#fff!important}kbd[data-b=Y]{background:#f9c80e!important;color:#141414!important}
+kbd[data-b=L],kbd[data-b=R],kbd[data-b=L3],kbd[data-b=R3]{border-radius:50%;background:#2b3638;color:#fff;box-shadow:0 0 0 2px #0006}
+kbd[data-b="↑"],kbd[data-b="↓"],kbd[data-b="←"],kbd[data-b="→"],kbd[data-b="↕"]{border-radius:6px;background:#2b3638;color:#fff;font-size:15px}
+kbd[data-b=View]:after{content:'⧉';content:'⧉' / 'View'}kbd[data-b=Menu]:after{content:'≡';content:'≡' / 'Menu'}
+body.mando .foco-mando{outline:3px solid var(--lime)!important;outline-offset:3px}body.mando .opciones input.foco-mando+span{outline:3px solid var(--lime);outline-offset:1px}
+#leyenda{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;width:max-content;max-width:calc(100vw - 16px);padding:8px 16px;border-radius:22px;background:#0b1416f2;border:1px solid #fff3;font-size:14px;font-weight:600;pointer-events:none}
+body.mando #panel{max-height:calc(100dvh - 84px)}body.mando #help{padding-bottom:56px}
+body.mando #panel section.solo-mando{display:block}body.mando #close kbd{display:inline-block}
+#panel section.solo-mando h3{margin:12px 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+#accionesMando{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}#accionesMando button{flex:1 1 40%;padding:10px 12px;border-radius:22px;background:#33403e;font-weight:600;font-size:14px}
+body.mando #hint{display:flex;flex-wrap:wrap;justify-content:center;width:max-content;max-width:min(96vw,720px);white-space:normal;gap:6px 14px}
+body.mando #hint .par{display:inline-flex;align-items:center;gap:5px;margin:0;white-space:nowrap}
+@media(max-width:1250px){body.mando #hint .menos{display:none}}
+body.mando #action kbd.solo-mando{display:inline-block}
+#lectura{top:var(--top);left:50%;transform:translateX(-50%);padding:9px 15px;border:1px solid #fff2;color:#fff;border-radius:13px;font:600 12px/1.68 ui-monospace,Menlo,monospace;background:#0c1d1fe6;text-align:center;white-space:pre;pointer-events:none}
+@media(max-width:900px){#lectura{top:calc(var(--top) + 93px);font-size:11px}}
+@media(max-width:730px){
+ #place{max-width:calc(100vw - 178px)}
+ #road{font-size:20px;line-height:1.12;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #cota{font-size:10px;white-space:nowrap;letter-spacing:.01em}
+ #lectura{left:auto;right:var(--mx);top:calc(var(--top) + 66px);padding:7px 9px;font-size:clamp(9px,2.62vw,11px);transform:none}
+}
+@media(max-width:360px){
+ #mini{width:84px}
+ #lectura{font-size:9px;padding:6px}
+ #place .micro{font-size:8px;letter-spacing:.1em}
+}
+#lectura.prueba{top:var(--top);left:50%;right:auto;transform:translateX(-50%);padding:9px 15px;font:600 13px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#lectura.prueba::first-line{color:var(--lime)}
+#lectura.prueba.resultado{top:48%;transform:translate(-50%,-50%);padding:17px 24px;font-size:16px;background:#0c1d1ff2;box-shadow:0 8px 30px #0003;line-height:1.6;z-index:1}
+@media(max-width:730px){#lectura.prueba:not(.resultado){top:calc(var(--top) + 72px);left:auto;right:var(--mx);transform:none}}
+@media(max-width:370px){#lectura.prueba.resultado{font-size:13px;padding:12px}}
+@media(max-height:440px){#lectura.prueba.resultado{top:52%;padding:9px 14px;font-size:min(14px,3.8vh);line-height:1.45}}
+#speed #estadoAuto{display:block;color:#ffdd72;font-size:12px;letter-spacing:.03em;text-align:right}
+#estadoAuto:empty{display:none}
+#mira.acierto:after{content:"";position:absolute;width:20px;height:20px;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(90deg,transparent 45%,#ffdc6a 45% 55%,transparent 55%),linear-gradient(0deg,transparent 45%,#ffdc6a 45% 55%,transparent 55%);mask:radial-gradient(circle,transparent 38%,#000 43%);filter:drop-shadow(0 1px 2px #0009)}
+</style><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="accion.css"></head>
+<body>
+<canvas id="game" aria-label="Bogotown · Recorrido 3D por Bogotá"></canvas><div id="shade"></div>
+<div id="hud">
+<div id="lectura" hidden></div>
+<div id="place"><div class="micro">Bogotá &nbsp; / &nbsp; Chicó</div><div id="road">Carrera 16</div><div id="cota" hidden></div></div>
+<div id="tools">
+<button id="photo" class="round" aria-label="Ocultar controles" title="Vista limpia"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg></button>
+<button id="sound" class="round" aria-label="Activar sonido" title="Sonido"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V6L7 9Z"/><path id="wave" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button id="menu" class="round" aria-label="Pausa y controles" title="Pausa"><svg viewBox="0 0 24 24" style="stroke-width:3.6"><path d="M8 5v14m8-14v14"/></svg></button></div>
+<button id="mini" title="Explorar la ciudad (G) · Rueda para ajustar el zoom" aria-label="Explorar la ciudad">
+ <canvas id="map" width="440" height="440"></canvas>
+ <svg viewBox="0 0 440 440" aria-hidden="true">
+  <g id="norteMini" transform="translate(134 54)">
+   <circle r="22" fill="#141a1d"/><text y="9" text-anchor="middle">N</text>
+  </g>
+  <path d="M220 194 238 240 220 232 202 240Z" stroke="#1c282b" stroke-width="6" fill="#fff"/>
+ </svg>
+ <span>Mapa · G</span>
+</button>
+<div id="dock"><button id="action"><kbd class="solo-teclas">E</kbd><kbd class="solo-mando" data-b="Y"></kbd><span>Subir al carro</span></button><div id="hint"></div></div>
+<div id="speed" title="Cambiar cámara" hidden><span id="km">0</span><small>KM/H</small><small id="estadoAuto"></small></div>
+<div id="accion73">
+<button id="ojos" class="round" aria-label="Ver en primera persona" title="Cambiar cámara"><svg viewBox="0 0 24 24"><path d="M2 8V4h5m10 0h5v4M2 16v4h5m10 0h5v-4"/><circle cx="12" cy="9" r="3"/><path d="M6 19v-2q0-3 6-3t6 3v2"/></svg></button>
+<div id="equipo" role="group" aria-label="Equipo">
+<span id="nombreArma"></span>
+<kbd class="solo-mando" data-b="LB"></kbd>
+<button title="Puños · 1" aria-label="Puños"><svg viewBox="0 0 24 24"><path d="M6 9V5q2-3 4 0v4-6q2-2 4 0v6-5q2-2 4 1v5-3q3-2 3 2v5l-4 5v3H8v-3l-5-6V9q0-2 3 0l3 3 4-1q2 0 2 2l-4 3"/></svg><b class="solo-teclas">1</b></button>
+<button title="Compacta · 2" aria-label="Compacta"><svg viewBox="0 0 24 24"><path d="M3 6h18v5h-8v3H9l-1.5 5h-5L5 11H3zM9 11h4"/></svg><b class="solo-teclas">2</b></button>
+<button title="Larga · 3" aria-label="Larga"><svg viewBox="0 0 24 24"><path d="M2 11h4l2-2h10v4h-5l1 4-3 .7-1.5-4.7H8l-1.8 4H4l.8-4L2 14zM18 11h4M10 9V7h4v2"/></svg><b class="solo-teclas">3</b></button>
+</div>
+<div id="dedos" class="touch">
+<button id="saltar" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="m4 12 8-8 8 8M12 4v14M4 21h16"/></svg>Saltar</button>
+<button id="golpear" aria-label="Atacar"><svg viewBox="0 0 24 24"><path d="M8 2l2 5-6-1 3 5-5 3 6 1-1 6 5-4 4 5v-7l6 1-4-5 4-4-7 1-1-6-3 4Z"/><path d="M10 13l4-4"/></svg><span id="tocarAtaque">Golpear</span></button>
+</div>
+<div id="mira" hidden></div></div>
+<div id="toast" role="status"></div>
+<div class="touch" id="pad"><div id="stick"></div></div>
+<div class="touch" id="pedals" hidden><button id="back">Freno</button><button id="go">Gas</button></div>
+</div>
+<div id="barrio" role="dialog" aria-modal="true" aria-label="Explora Bogotá" hidden>
+<div id="atlas">
+<div id="columna"><div id="vistaMapa"><span id="aqui"></span></div><div class="pie"></div></div>
+<div id="itinerario"><div class="micro">Bogotown</div><h2>Elige tu destino</h2><div id="paradas"></div>
+<button id="luz">Ver al atardecer</button></div>
+<button class="round" id="cerrarMapa" aria-label="Cerrar mapa">×</button>
+</div></div>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="pausaTitulo" hidden><article id="panel">
+<div class="idiomas" role="group" aria-label="Idioma"><button data-idioma="es" lang="es" aria-pressed="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fcd116" d="M0 0h30v10H0z"/><path fill="#003893" d="M0 10h30v5H0z"/><path fill="#ce1126" d="M0 15h30v5H0z"/></svg>Español</button><button data-idioma="en" lang="en" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"/><path fill="#3c3b6e" d="M0 0h12.5v10.77H0z"/><path stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="0 2.6" d="M1.8 2h10M3.1 4.2h8M1.8 6.4h10M3.1 8.6h8"/></svg>English</button></div>
+<img crossorigin="anonymous" class="marca" src="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/logo.svg?v=1" alt="Bogotown">
+<h2 id="pausaTitulo">Pausa</h2>
+<div id="reloj">
+<label for="hora">Hora del día</label><output for="hora" id="horaTexto">4:00 p. m.</output>
+<input id="hora" type="range" min="0" max="23.5" step="0.5" value="16">
+<div aria-hidden="true"><span>12 a. m.</span><span>11:30 p. m.</span></div>
+</div>
+<button id="close" class="wide">Continuar <kbd class="solo-teclas">Esc</kbd><kbd class="solo-mando" data-b="B"></kbd></button>
+<p id="sinMando" role="alert" hidden>Se desconectó el mando</p>
+<div id="accionesMando" class="solo-mando"><button id="mapaMando">Mapa</button><button id="sonidoMando">Activar sonido</button><button id="salaMando">Jugar en línea</button><button id="chatMando" hidden>Chat</button><button id="cancelarMando" hidden>Cancelar la misión</button><label>Zoom del minimapa <input id="zoomMando" type="range" min="0.55" max="1.5" step="0.05" value="1"></label></div>
+<details name="pausa"><summary>Controles</summary>
+<section class="solo-teclas">Caminar o conducir <b>W A S D</b><br>Trotar <b>Mayús</b><br>Saltar o frenar <b>Espacio</b><br>Atacar <b>Clic o J</b><br>Apuntar <b>Clic derecho</b><br>Puños, compacta y larga <b>1 · 2 · 3 o Q</b><br>Hablar, comprar, subir o bajar <b>E</b><br>Camellar al volante <b>K</b><br>Pito o timbre <b>B</b><br>Sonido <b>M</b><br>Cambiar cámara <b>C</b><br>Vista panorámica <b>V</b><br>Mapa de Bogotá <b>G</b><br>Soltar el mouse <b>Esc</b></section>
+<p class="touch">Desliza sobre la calle para mirar. Lleva la palanca hasta el borde para trotar. Toca el personaje para cambiar de vista, o el velocímetro al conducir. Mantén Freno para ir en reversa.</p>
+<section class="solo-mando"><h3>A pie</h3>Moverse <b><kbd data-b="L"></kbd></b><br>Mirar <b><kbd data-b="R"></kbd></b><br>Trotar <b><kbd data-b="A"></kbd></b><br>Saltar <b><kbd data-b="X"></kbd></b><br>Atacar <b><kbd data-b="RT"></kbd><kbd data-b="B"></kbd></b><br>Apuntar <b><kbd data-b="LT"></kbd></b><br>Cambiar de arma <b><kbd data-b="LB"></kbd></b><br>Hablar, comprar, subir o bajar <b><kbd data-b="Y"></kbd><kbd data-b="→"></kbd></b><br><h3>Vehículo</h3>Acelerar <b><kbd data-b="RT"></kbd></b><br>Frenar y reversa <b><kbd data-b="LT"></kbd></b><br>Girar <b><kbd data-b="L"></kbd></b><br>Freno de mano <b><kbd data-b="RB"></kbd></b><br>Pito o timbre <b><kbd data-b="L3"></kbd></b><br>Bajarse <b><kbd data-b="Y"></kbd></b><br>Camellar al volante <b><kbd data-b="↓"></kbd></b><br><h3>Avioneta</h3>Potencia <b><kbd data-b="RT"></kbd><kbd data-b="LT"></kbd></b><br>Cabeceo y alabeo <b><kbd data-b="L"></kbd></b><br>Timón <b><kbd data-b="LB"></kbd><kbd data-b="RB"></kbd></b><br><h3>Siempre</h3>Cambiar cámara <b><kbd data-b="View"></kbd></b><br>Vista panorámica <b><kbd data-b="R3"></kbd></b><br>Mapa de Bogotá <b><kbd data-b="↑"></kbd></b><br>Ocultar controles <b><kbd data-b="←"></kbd></b><br>Pausa <b><kbd data-b="Menu"></kbd></b><br></section>
+</details>
+<details name="pausa" id="menuCiclovia"><summary>Ciclovía</summary>
+<fieldset class="opciones"><legend>Cuándo abre</legend><div><label><input type="radio" name="ciclovia" value="real"><span>Los domingos</span></label><label><input type="radio" name="ciclovia" value="siempre"><span>Siempre</span></label><label><input type="radio" name="ciclovia" value="no"><span>Nunca</span></label></div><small></small></fieldset>
+</details>
+<details name="pausa" id="graficos"><summary>Gráficos</summary>
+<fieldset class="opciones"><legend>Calidad</legend><div><label><input type="radio" name="calidad" value="auto"><span>Automática</span></label><label><input type="radio" name="calidad" value="fluida"><span>Fluida</span></label><label><input type="radio" name="calidad" value="equilibrada"><span>Equilibrada</span></label><label><input type="radio" name="calidad" value="alta"><span>Alta</span></label></div><small></small></fieldset>
+<fieldset class="opciones"><legend>Batería</legend><div><label><input type="radio" name="ahorro" value="auto"><span>Automático</span></label><label><input type="radio" name="ahorro" value="si"><span>Ahorrar</span></label><label><input type="radio" name="ahorro" value="no"><span>Sin límite</span></label></div><small></small></fieldset>
+</details>
+<div id="alPie"><button id="reset">Volver a empezar</button><a href="datos.html" target="_blank" rel="noopener">Créditos y datos</a></div>
+<p class="autor"><a href="https://x.com/JulianNunezB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span>Creado por Julián Núñez</span></a><a href="https://github.com/juliannunezbarrero/bogotown" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Contribuye en GitHub</span></a></p>
+</article></div>
+<div id="creditos" role="dialog" aria-modal="true" aria-label="Créditos y datos" hidden><div><button data-src="datos.html">Créditos y datos</button><button data-src="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/autos/creditos.html">Modelos 3D</button><button class="cerrar">Cerrar <kbd class="solo-mando" data-b="B"></kbd></button></div></div>
+<div id="tecladoMando" role="group" aria-label="Teclado en pantalla" hidden></div>
+<div id="leyenda" class="solo-mando" hidden></div>
+<div id="loading"><div id="portada"><img crossorigin="anonymous" class="ciudad" src="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/portada.webp?v=1" alt=""><h1 id="letrero"><picture><source media="(max-aspect-ratio:1/1)" srcset="logo-alto.svg?v=1"><img crossorigin="anonymous" src="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/logo.svg?v=1" alt="Bogotown"></picture></h1><img crossorigin="anonymous" class="torres" src="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/portada-torres.webp?v=1" alt=""></div>
+<div id="cargando"><div id="avance"><div id="status" role="status">Cargando Bogotown…</div><div id="track"><div id="bus"><svg viewBox="0 0 168 34" aria-hidden="true"><path fill="#7d0f17" d="M78 7h14v19H78z"/><path fill="#5c0b12" d="M80 7h2v19h-2zM84 7h2v19h-2zM88 7h2v19h-2z"/><path fill="#e2202c" d="M5 4h74v23H2V8q0-4 3-4zM91 4h66q6 0 8 7l1 7v9H91z"/><path fill="#ffd23c" d="M2 21h77v2H2zM91 21h75v2H91z"/><path fill="#17303f" d="M7 8h15v8H7zM25 8h15v8H25zM54 8h20v8H54zM95 8h15v8H95zM127 8h15v8h-15zM154 8h4q3 0 4 5l.6 4H154z"/><path fill="#cfe4ea" d="M43 7h8v19h-8zM113 7h11v19h-11zM145 7h7v19h-7z"/><path fill="#17303f" d="M44 8h2.5v16H44zM47.500 8H50v16h-2.5zM114 8h4v16h-4zM119 8h4v16h-4zM146 8h5v16h-5z"/><g fill="#10191f"><circle cx="17" cy="27" r="6"/><circle cx="64" cy="27" r="6"/><circle cx="102" cy="27" r="6"/><circle cx="137" cy="27" r="6"/></g><g fill="#b9c6cb"><circle cx="17" cy="27" r="2.5"/><circle cx="64" cy="27" r="2.5"/><circle cx="102" cy="27" r="2.5"/><circle cx="137" cy="27" r="2.5"/></g><path fill="#fff3b0" d="M163 19h3v3h-3z"/></svg></div></div></div><div class="idiomas" role="group" aria-label="Idioma"><button data-idioma="es" lang="es" aria-pressed="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fcd116" d="M0 0h30v10H0z"/><path fill="#003893" d="M0 10h30v5H0z"/><path fill="#ce1126" d="M0 15h30v5H0z"/></svg>Español</button><button data-idioma="en" lang="en" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h30M0 3.85h30M0 6.92h30M0 10h30M0 13.08h30M0 16.15h30M0 19.23h30"/><path fill="#3c3b6e" d="M0 0h12.5v10.77H0z"/><path stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="0 2.6" d="M1.8 2h10M3.1 4.2h8M1.8 6.4h10M3.1 8.6h8"/></svg>English</button></div>
+<p class="autor"><a href="https://x.com/JulianNunezB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span>Creado por Julián Núñez</span></a><a href="https://github.com/juliannunezbarrero/bogotown" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Contribuye en GitHub</span></a></p>
+<p id="fuentes">Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Catastro de Bogotá · Jardín Botánico · <a href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/autos/creditos.html" target="_blank" rel="noopener">Modelos 3D</a></p></div></div>
+<script type="module">
+import {insistir} from './turnos.js'
+import {abrirGraficos,movil,volver} from './graficos.js'
+import {traducirPagina,tr} from './idioma.js'
+import {mandoListo} from './leyendas.js'
+traducirPagina()
+mandoListo.then(m=>m.mandoCarga(document)).catch(e=>console.warn('Mando',e))
+const status=document.querySelector('#status'),otra=' <a href="./">'+tr('Volver a intentar')+'</a>'
+const conAviso=(sigue,fin)=>{
+ document.querySelector('#loading').hidden=false
+ status.innerHTML=sigue||fin+otra
+}
+const sinGraficos=sigue=>conAviso(sigue&&tr('Recuperando los gráficos…'),movil?tr('El celular cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.'):tr('El navegador cerró los gráficos del juego. Cierra otras pestañas y vuelve a intentar.'))
+const sinCarga=sigue=>conAviso(sigue&&tr('La carga se interrumpió. Intentando otra vez…'),navigator.onLine===false?tr('No hay conexión a internet.'):tr('No se pudo cargar la cuadra.'))
+// Safari anterior a 16.4 y otros de su época: los datos de la ciudad vienen comprimidos y no los pueden abrir.
+const viejo=typeof DecompressionStream==='undefined'
+const conGL=viejo?null:await abrirGraficos(document.querySelector('#game'),{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'},sinGraficos)
+// Medición (uso.js): va aparte para que el juego no la espere ni dependa de ella.
+const uso=import('./uso.js').then(m=>{m.uso.arrancar();return m.uso}).catch(()=>{})
+if(viejo){
+ status.textContent=tr('Este navegador es muy antiguo para el juego. Actualízalo y vuelve a abrir el enlace. En iPhone y iPad se actualiza con iOS.')
+ document.querySelector('#track').hidden=true
+}else if(!conGL){
+ status.innerHTML=tr('Este navegador no tiene WebGL 2 activo. Para jugar abre el enlace en Safari o Chrome con aceleración gráfica.')+'<br><a href="https://raw.githubusercontent.com/juliannunezbarrero/bogotown/5db5262805ffc58ef509a2025468c13917549fd1/dist/portada-og.jpg">'+tr('Ver la escena en grande')+'</a>'
+ document.querySelector('#track').hidden=true
+}else insistir(()=>import('./juego.js').catch(e=>{
+ // Sólo se insiste si no bajó un módulo («Failed to fetch dynamically imported module», «Importing a module script failed»):
+ // si el juego alcanzó a empezar, pedirlo de nuevo devuelve el mismo error.
+ if(/import/i.test(e?.message))throw e
+ return {error:e}
+}),[2000,5000]).then(r=>{if(r.error)throw r.error}).catch(e=>{
+ console.error(e)
+ // Al salir de la página el navegador corta las descargas y eso también llega aquí. Si se fue, no alcanza a contarse como falla.
+ setTimeout(()=>uso.then(u=>u?.fallo(e)),800)
+ if(conGL.isContextLost())return volver(sinGraficos)
+ // Recargar aprovecha lo que ya bajó, y si se cruzó con una publicación trae la versión completa. Una sola vez.
+ volver(sinCarga,4000,1)
+})
+</script>
+</body></html>

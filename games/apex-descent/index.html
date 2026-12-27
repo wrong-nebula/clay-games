@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#06101d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="APEX DESCENT" />
+    <title>APEX DESCENT — SSX-Inspired Alpine Freeride</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306101d'/%3E%3Cpath d='M10 46 32 12l22 34z' fill='%23ff6a1a'/%3E%3Cpath d='m22 46 10-18 10 18z' fill='%2316d6ff'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CqytGjo2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGcuoJ8W.css">
+  </head>
+  <body data-state="loading">
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="vignette"></div>
+      <div id="speedlines"></div>
+      <div id="flash"></div>
+
+      <!-- ================= HUD ================= -->
+      <div id="hud" aria-hidden="true">
+        <div class="hud-top">
+          <div class="hud-block hud-event">
+            <div class="hud-event-title" id="hud-event-title">APEX DESCENT <span class="slash">//</span> FREERIDE</div>
+            <div class="timer-row">
+              <div class="timer" id="timer">02:00.00</div>
+              <div class="timer-meta">
+                <span class="lbl">TIME LEFT</span>
+                <span class="sub" id="checkpoint-label">CP 0/7</span>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+              <div class="progress-marks" id="progress-marks"></div>
+              <div class="progress-rider" id="progress-rider"></div>
+            </div>
+          </div>
+
+          <div class="hud-block hud-combo" id="combo-panel">
+            <div class="combo-label">COMBO</div>
+            <div class="combo-score" id="combo-score">0</div>
+            <div class="combo-mult" id="combo-mult">x1</div>
+            <div class="combo-trick" id="combo-trick"></div>
+            <div class="combo-timer"><div class="combo-timer-fill" id="combo-timer-fill"></div></div>
+          </div>
+
+          <div class="hud-block hud-score">
+            <div class="score-label">SCORE</div>
+            <div class="score-value" id="score">0</div>
+            <div class="score-best">BEST <span id="best-score">0</span></div>
+            <div class="boost-wrap">
+              <div class="boost-head"><span>BOOST</span><span id="boost-pct">40%</span></div>
+              <div class="boost-track"><div class="boost-fill" id="boost-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-left">
+          <div class="speed-cluster">
+            <div class="speed-value"><span id="speed">0</span><small>KM/H</small></div>
+            <div class="speed-bar"><div class="speed-bar-fill" id="speed-fill"></div></div>
+            <div class="speed-state" id="speed-state">CRUISING</div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div id="air-meter" class="air-meter">
+            <div class="air-label">AIR</div>
+            <div class="air-bar"><div class="air-fill" id="air-fill"></div></div>
+          </div>
+          <div class="minimap-panel">
+            <div class="minimap-head"><span>COURSE</span><span>2,210 M</span></div>
+            <canvas id="minimap" width="168" height="228"></canvas>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="controls-strip">
+            <span><kbd>A</kbd><kbd>D</kbd> CARVE</span>
+            <span><kbd>W</kbd> TUCK</span>
+            <span><kbd>S</kbd> BRAKE</span>
+            <span><kbd>SPACE</kbd> OLLIE</span>
+            <span><kbd>SHIFT</kbd> BOOST</span>
+            <span class="air-hint"><kbd>Q</kbd><kbd>E</kbd> GRAB</span>
+            <span class="air-hint"><kbd>W</kbd><kbd>S</kbd> FLIP</span>
+            <span><kbd>P</kbd> PAUSE</span>
+            <span><kbd>M</kbd> MUTE</span>
+            <span><kbd>R</kbd> RESTART</span>
+          </div>
+        </div>
+
+        <div id="popups"></div>
+        <div id="trick-callout" class="trick-callout">
+          <div class="trick-name" id="trick-name"></div>
+          <div class="trick-points" id="trick-points"></div>
+        </div>
+        <div id="state-banner" class="state-banner"></div>
+      </div>
+
+      <!-- ================= TOUCH CONTROLS ================= -->
+      <div id="touch-controls" class="touch-controls" aria-label="Touch riding controls">
+        <div class="touch-steer" role="group" aria-label="Carve">
+          <button class="tbtn tbtn-steer" type="button" data-key="KeyA" aria-label="Carve left">
+            <span class="steer-chev" aria-hidden="true">‹</span>
+            <span class="tbtn-lbl">CARVE</span>
+          </button>
+          <button class="tbtn tbtn-steer" type="button" data-key="KeyD" aria-label="Carve right">
+            <span class="steer-chev" aria-hidden="true">›</span>
+            <span class="tbtn-lbl">CARVE</span>
+          </button>
+        </div>
+        <div class="touch-actions" role="group" aria-label="Speed and tricks">
+          <div class="touch-action-row">
+            <button class="tbtn tbtn-mod tbtn-tuck" type="button" data-key="KeyW" aria-label="Tuck, or flip front in the air">
+              <span class="tbtn-lbl">TUCK</span>
+              <span class="tbtn-sub" aria-hidden="true">▲ FLIP</span>
+            </button>
+            <button class="tbtn tbtn-mod tbtn-brake" type="button" data-key="KeyS" aria-label="Brake, or flip back in the air">
+              <span class="tbtn-lbl">BRAKE</span>
+              <span class="tbtn-sub" aria-hidden="true">▼ FLIP</span>
+            </button>
+            <button class="tbtn tbtn-mod tbtn-grab" type="button" data-key="KeyQ" aria-label="Grab the board">
+              <span class="tbtn-lbl">GRAB</span>
+              <span class="tbtn-sub" aria-hidden="true">AIR</span>
+            </button>
+          </div>
+          <div class="touch-action-row touch-action-main">
+            <button class="tbtn tbtn-boost" type="button" data-key="ShiftLeft" aria-label="Boost">
+              <span class="tbtn-lbl">BOOST</span>
+            </button>
+            <button class="tbtn tbtn-ollie" type="button" data-key="Space" aria-label="Ollie">
+              <span class="tbtn-lbl">OLLIE</span>
+              <span class="tbtn-sub" aria-hidden="true">JUMP</span>
+            </button>
+          </div>
+        </div>
+        <button id="touch-pause" class="tbtn tbtn-pause" type="button" aria-label="Pause run">
+          <span class="pause-bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+
+      <!-- ================= START / MENU ================= -->
+      <section id="menu" class="overlay menu-overlay">
+        <div class="menu-shade"></div>
+        <button id="menu-fs-btn" class="fs-btn fs-toggle" type="button" data-fs-toggle aria-label="Toggle fullscreen">
+          <svg class="fs-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+          <span class="fs-label">FULLSCREEN</span>
+        </button>
+        <div class="menu-content">
+          <div class="menu-left">
+            <div class="brand-kicker"><span class="dot"></span> <span id="menu-kicker">SSX-INSPIRED ALPINE FREERIDE</span></div>
+            <h1 class="brand">
+              <span class="brand-line1">APEX</span>
+              <span class="brand-line2"><em>DESCENT</em></span>
+            </h1>
+            <p class="tagline" id="menu-tagline">2.2 KILOMETRES OF PRISTINE POWDER. ONE LINE. NO MERCY.</p>
+            <div class="feature-row">
+              <div class="feature"><strong>2,210</strong><span>M COURSE</span></div>
+              <div class="feature"><strong id="menu-drop">250 M</strong><span>VERTICAL DROP</span></div>
+              <div class="feature expert-only"><strong>45%</strong><span>STEEP FACE</span></div>
+              <div class="feature"><strong>7</strong><span>BOOST GATES</span></div>
+              <div class="feature"><strong id="menu-obstacles">6+5</strong><span>KICKERS · RAILS</span></div>
+              <div class="feature"><strong>LIVE</strong><span>SKI LIFT</span></div>
+            </div>
+            <div class="course-select" role="group" aria-label="Select descent">
+              <a class="course-tab" data-course="1" href="?course=1">
+                <span class="course-num">LEVEL 01</span>
+                <strong>ALPINE FREERIDE</strong>
+                <small>2,210 M · FLOWING PISTE · GENTLE FINISH</small>
+              </a>
+              <a class="course-tab" data-course="2" href="?course=2">
+                <span class="course-num">LEVEL 02</span>
+                <strong>AVALANCHE FACE</strong>
+                <small>NARROW · TIGHTER TURNS · 45% FACE · NO KICKERS</small>
+              </a>
+            </div>
+            <div class="menu-actions">
+              <button id="start-btn" class="btn-primary" type="button">
+                <span class="btn-sub"><span class="key-only">PRESS ENTER</span><span class="touch-only">TAP TO START</span></span>
+                <span class="btn-main">DROP IN <i>→</i></span>
+              </button>
+              <div class="best-chip">PERSONAL BEST <strong id="menu-best">0</strong></div>
+            </div>
+            <div class="touch-menu-hint">LEFT THUMB: CARVE <span>·</span> RIGHT THUMB: OLLIE · BOOST · TUCK · BRAKE · GRAB</div>
+            <div class="fs-hint" id="fs-hint"></div>
+          </div>
+          <div class="menu-right">
+            <div class="control-card">
+              <div class="card-head"><span>RIDER CONTROLS</span><button id="controls-toggle" class="ctrl-toggle" type="button" aria-label="Toggle controls">HIDE</button></div>
+              <div class="control-grid">
+                <div class="ctrl"><div class="keys"><kbd>A</kbd><kbd>D</kbd></div><div><strong>CARVE</strong><span>Steer, spin in air</span></div></div>
+                <div class="ctrl"><div class="keys"><kbd>W</kbd><kbd>S</kbd></div><div><strong>TUCK / BRAKE</strong><span>Flip in air</span></div></div>
+                <div class="ctrl"><div class="keys"><kbd>SPACE</kbd></div><div><strong>OLLIE</strong><span>Launch off lips</span></div></div>
+                <div class="ctrl"><div class="keys"><kbd>Q</kbd><kbd>E</kbd></div><div><strong>GRAB</strong><span>Method / Indy</span></div></div>
+                <div class="ctrl"><div class="keys"><kbd>SHIFT</kbd></div><div><strong>BOOST</strong><span>Burn meter, fly</span></div></div>
+                <div class="ctrl"><div class="keys"><kbd>P</kbd><kbd>M</kbd><kbd>R</kbd></div><div><strong>PAUSE · MUTE · RESTART</strong><span>Quick keys</span></div></div>
+              </div>
+              <div class="card-foot">LAND CLEAN TO BANK COMBOS · HIT GATES FOR TIME + BOOST</div>
+            </div>
+          </div>
+        </div>
+        <div class="menu-footer">
+          <span id="menu-footer-left">ALPINE FREERIDE · SINGLE RUN · 120 SECONDS</span>
+          <span>CARVE HARD · BOOST OFTEN · STICK THE LANDING</span>
+        </div>
+      </section>
+
+      <!-- ================= COUNTDOWN ================= -->
+      <div id="countdown" class="countdown hidden">
+        <div class="countdown-ring"></div>
+        <div class="countdown-num" id="countdown-num">3</div>
+        <div class="countdown-sub" id="countdown-sub">GET READY</div>
+      </div>
+
+      <!-- ================= PAUSE ================= -->
+      <section id="pause" class="overlay pause-overlay hidden">
+        <div class="panel pause-panel">
+          <div class="panel-kicker">RUN PAUSED</div>
+          <h2>TAKE A BREATH</h2>
+          <p>The mountain isn't going anywhere.</p>
+          <div class="pause-actions">
+            <button id="resume-btn" class="btn-primary" type="button"><span class="btn-main">RESUME <i>→</i></span></button>
+            <button id="restart-btn" class="btn-ghost" type="button">RESTART RUN</button>
+            <button id="fullscreen-btn" class="btn-ghost fs-toggle" type="button" data-fs-toggle>FULLSCREEN</button>
+            <button id="mute-btn" class="btn-ghost" type="button">SOUND: ON</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESULTS ================= -->
+      <section id="results" class="overlay results-overlay hidden">
+        <div class="results-shade"></div>
+        <div class="results-content">
+          <div class="results-head">
+            <div class="panel-kicker" id="results-kicker">RUN COMPLETE</div>
+            <h2 id="results-title">APEX DESCENT</h2>
+            <div class="medal" id="results-medal">S</div>
+          </div>
+          <div class="results-grid">
+            <div class="result-card big">
+              <span>FINAL SCORE</span>
+              <strong id="results-score">0</strong>
+              <small id="results-best">PERSONAL BEST 0</small>
+            </div>
+            <div class="result-card"><span>RUN TIME</span><strong id="results-time">0:00.00</strong></div>
+            <div class="result-card"><span>TOP SPEED</span><strong id="results-speed">0 <small>KM/H</small></strong></div>
+            <div class="result-card"><span>BEST TRICK</span><strong id="results-trick">—</strong></div>
+            <div class="result-card"><span>GATES</span><strong id="results-gates">0 / 7</strong></div>
+            <div class="result-card"><span>BEST COMBO CHAIN</span><strong id="results-combo">0</strong><small class="chain-note">BEST MULTI-TRICK CHAIN</small></div>
+          </div>
+          <div class="results-legend" id="results-legend" aria-label="Medal criteria">
+            <span class="lg-title">MEDAL RANKS</span>
+            <span data-medal="S"><b>S</b> 9,000+</span>
+            <span data-medal="A"><b>A</b> 4,500+</span>
+            <span data-medal="B"><b>B</b> 1,800+</span>
+            <span data-medal="C"><b>C</b> UNDER 1,800</span>
+          </div>
+          <div class="results-actions">
+            <button id="again-btn" class="btn-primary" type="button"><span class="btn-sub"><span class="key-only">PRESS ENTER</span><span class="touch-only">TAP TO RIDE</span></span><span class="btn-main">RIDE AGAIN <i>→</i></span></button>
+            <button id="menu-btn" class="btn-ghost" type="button">BACK TO TITLE</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="rotate-hint" class="rotate-hint" role="status" aria-live="polite">
+        <div class="rotate-phone" aria-hidden="true"></div>
+        <div class="rotate-title">ROTATE TO LANDSCAPE</div>
+        <p>APEX DESCENT rides best with two thumbs and a wide view.</p>
+      </div>
+
+      <div id="loading-screen">
+        <div class="loading-inner">
+          <div class="loading-mark">A//D</div>
+          <div class="loading-text">CARVING THE MOUNTAIN<span class="dots">...</span></div>
+          <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

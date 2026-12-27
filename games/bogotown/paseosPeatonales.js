@@ -1,0 +1,1 @@
+import{paseosPeatonales as i}from"./paseosPeatonalesDatos.js";export const paseosDe=e=>i[e]?.map(([o,s,t,n,...r])=>{const p=[[o/10,s/10],[t/10,n/10]];return p.pisos=r.map((a,c)=>c%2?a/10:a/100),p});export function ponerPaseos(e,o){const s=paseosDe(e);s&&(o.paseos=(o.paseos??[]).concat(s))}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rimefall · Veyra Open</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+canvas{display:block}
+#readout{position:fixed;z-index:100;inset:0;display:grid;place-content:center;text-align:center;background:#071731;color:white;font:italic 900 6vw/1 system-ui;letter-spacing:-.06em;isolation:isolate}
+#readout .elevation{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#readout .wordmark{width:clamp(240px,min(43vw,72vh),620px);display:block;margin:auto}
+#readout:after{content:"";height:clamp(2px,.24vw,5px);background:#d6fa45;margin:.24em auto 0;width:98%;transform-origin:left;animation:approach 2.2s both}
+#readout div{width:min(88vw,540px);margin:24px auto 0;letter-spacing:0;font:550 clamp(14px,2.4vh,21px)/1.5 system-ui}
+#readout button{background:#d6fa45;color:#071731;font:800 16px system-ui;border:0;border-radius:5px;padding:12px 24px;margin:20px auto 0;cursor:pointer}
+#readout:has(button):after{display:none}
+@keyframes approach{from{transform:scaleX(.03)}to{transform:scaleX(.96)}}
+</style>
+</head>
+<body>
+<div id="readout" role="status">RIMEFALL</div>
+<script type="module" src="./rimefall.js"></script>
+</body>
+</html>

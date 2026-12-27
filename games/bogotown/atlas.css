@@ -1,0 +1,104 @@
+#atlas{
+ --lime:#76ead1;
+ background:#12232c;
+ display:grid;
+ grid-template-columns:minmax(0,1.55fr) minmax(325px,1fr);
+ grid-template-rows:auto 1fr;
+ gap:14px 28px;
+ width:min(1170px,100%);
+ padding:22px 26px 22px 22px;
+ overscroll-behavior:contain;
+ scrollbar-width:thin
+}
+#atlas [hidden]{display:none!important}
+#atlas :is(input,button):focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.escalas{grid-area:1/1;justify-self:center;display:flex;padding:3px;border-radius:30px;background:#091921}
+.escalas button{border-radius:22px;padding:8px 24px;font-size:14px;font-weight:650;background:none;color:#d1deda}
+:where(body:not(.mando)) .escalas button:hover{color:white;background:#2b4144}
+.escalas button[aria-pressed=true]{color:#11252a;background:var(--lime)}
+#columna{grid-area:2/1;padding:0;width:min(100%,max(325px,calc(94dvh - 171px)));margin:0 auto}
+#atlas[data-escala=chico] #columna{width:min(100%,max(285px,calc(78dvh - 145px)))}
+#vistaMapa{aspect-ratio:1;overflow:hidden;box-shadow:0 0 0 1px #fff2;background-color:#203234}
+#vistaMapa:before{pointer-events:none}
+#vistaMapa canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#vistaMapa canvas:active{cursor:grabbing}
+#atlas[data-escala=chico] #vistaMapa{aspect-ratio:256/308}
+#atlas[data-escala=chico] canvas{pointer-events:none}
+.puntosAtlas{position:absolute;inset:0;pointer-events:none}
+.puntosAtlas .pin{width:25px;height:25px;background:#78ebd3;color:#102a37;border:2px solid #15313d;padding:0;pointer-events:auto;scale:1}
+.puntosAtlas .pin.foco,:where(body:not(.mando)) .puntosAtlas .pin:hover{background:white;box-shadow:0 0 0 3px #75eece66,0 2px 10px #0008}
+#aqui{transform:translate(-50%,-50%) rotate(var(--rumbo,0rad));box-shadow:0 0 0 7px #378afa54,0 1px 7px #0009}
+#aqui:after{content:'';position:absolute;top:-12px;border:5px solid transparent;border-top:0;border-bottom:8px solid white}
+.estadoAtlas,.viaAtlas,.metrosAtlas,.norteAtlas{position:absolute;z-index:3;pointer-events:none;font-size:12px;font-weight:600;text-shadow:0 1px 3px #0009}
+.estadoAtlas,.viaAtlas{background:#0d1a1df2;border-radius:8px;padding:8px 11px}
+.estadoAtlas{left:50%;top:50%;transform:translate(-50%,-50%)}
+.viaAtlas{transform:translateX(-50%);max-width:187px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metrosAtlas{bottom:13px;left:12px;text-align:center;white-space:nowrap;border-bottom:2px solid white;line-height:18px;font-size:10px}
+.norteAtlas{top:12px;left:13px;padding:12px 5px 2px;transform:rotate(-27deg);background:#0b171a82;border-radius:14px;font-size:10px}
+.norteAtlas:before{content:'';position:absolute;left:50%;top:2px;transform:translateX(-50%);border:4px solid transparent;border-top:0;border-bottom:8px solid white}
+.barraMapa,.controlesAtlas,.accionesAtlas{display:flex;align-items:center;gap:6px}
+.barraMapa{justify-content:space-between;margin-top:10px;min-height:32px;font-size:13px;color:#dae5e1}
+.controlesAtlas button{width:33px;height:33px;border-radius:50%;background:#263d48;font-size:20px;line-height:1}
+:where(body:not(.mando)) .controlesAtlas button:hover,:where(body:not(.mando)) .accionesAtlas button:hover,:where(body:not(.mando)) #luz:hover{background:#375665}
+#columna .pie{margin-top:4px}
+#itinerario{grid-area:1/2/3/3;padding:6px 0 0;display:flex;flex-direction:column;min-height:0;min-width:0}
+#itinerario h2{margin:12px 0 16px}
+#buscarVia{display:block;width:100%;min-height:39px;border:1px solid #ffffff30;border-radius:11px;padding:8px 12px;user-select:text;-webkit-user-select:text;font:inherit;font-size:15px;background:#0b1b23;color:white}
+#buscarVia::placeholder{color:#9fb6b7}
+#paradas{height:0;flex:1 1 0;min-height:145px;overflow:auto;scrollbar-color:#526668 transparent;scrollbar-width:thin;overscroll-behavior:contain;margin:8px 0 14px}
+#paradas button{padding:9px 4px;min-height:47px;border-color:#aecdd31c;gap:9px;line-height:1.2}
+#paradas button.actual{color:var(--lime);border-radius:7px;background:#203943}
+#paradas span{color:#89c9cd;background:#233a45;border-radius:6px;font-variant-numeric:tabular-nums;flex-shrink:0;font-size:11px}
+#paradas button.actual span{background:#76ead1;color:#133136}
+#paradas b{font-weight:600}
+#paradas small{color:#a1b7c3;font-weight:450;max-width:44%;text-align:right}
+.sinParadas{font-size:14px;color:#bed0cc}
+.accionesAtlas{gap:9px}
+.accionesAtlas button,#luz{margin:0;flex:1;padding:10px 6px;min-height:39px;font-size:13px;font-weight:600;background:#263d48;border-radius:21px}
+@media(max-width:840px){#atlas{gap:12px 17px;padding:16px}#itinerario h2{font-size:25px}}
+@media(max-width:710px){
+ #barrio{padding:8px}
+ #atlas{display:block;max-height:96dvh;width:min(100%,475px);padding:13px 15px 17px}
+ .escalas{width:max-content;margin:0 auto 11px}
+ #cerrarMapa{top:13px;right:12px}
+ #columna,#atlas[data-escala=chico] #columna{width:min(100%,max(254px,43dvh))}
+ #atlas[data-escala=chico] #columna{width:min(100%,max(228px,36dvh))}
+ .barraMapa{font-size:12px;margin-top:7px}
+ #columna .pie{font-size:10px}
+ #itinerario{padding-top:15px}
+ #itinerario .micro{display:none}
+ #itinerario h2{margin:0 0 10px;font-size:22px}
+ #buscarVia{font-size:16px}
+ #paradas{height:auto;max-height:30dvh;min-height:120px;flex:none;overscroll-behavior:auto}
+ #paradas small{font-size:11px}
+ .escalas button{padding:8px 14px}
+}
+@media(max-width:350px){#atlas{padding:11px}#cerrarMapa{top:12px;right:7px}.escalas button{padding-inline:13px}.accionesAtlas button,#luz{font-size:12px}}
+
+#atlas[data-escala=ciudad] .pin{display:grid;width:22px;height:22px;background:transparent;box-shadow:none;border:0}
+#atlas[data-escala=ciudad] .pin:before{content:'';width:10px;height:10px;border-radius:50% 50% 50% 1px;transform:rotate(-45deg);border:3px solid #7debd4;background:#153c47;box-shadow:0 0 0 1.5px #10252e}
+#atlas[data-escala=ciudad] .pin.foco:before,:where(body:not(.mando)) #atlas[data-escala=ciudad] .pin:hover:before{border-color:white;background:#2abfa7}
+.fichaAtlas{display:flex;align-items:center;gap:6px;margin-top:10px;padding:11px;border:1px solid #74e9cf66;background:#183a40;border-radius:12px}
+.fichaAtlas div{flex:1;min-width:0}
+.fichaAtlas b,.fichaAtlas small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fichaAtlas b{white-space:normal;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.fichaAtlas small{color:#bbd7dc;font-size:11px}
+.fichaAtlas button,.verMarca{border-radius:8px;background:#30535a;padding:9px;font-size:13px;font-weight:650}
+.fichaAtlas button:nth-of-type(2){background:#76ead1;color:#0a292e}
+.fichaAtlas button:last-child{background:transparent;padding:4px;font-size:19px}
+:where(body:not(.mando)) .fichaAtlas button:hover,:where(body:not(.mando)) .verMarca:hover{filter:brightness(1.14)}
+.verMarca{max-width:100%;margin-top:7px;color:#76ead1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:where(body:not(.mando)) #mini:hover{border-color:#76ead1}
+@media(max-width:710px){
+ .fichaAtlas{padding:7px;gap:4px}
+ .fichaAtlas button{padding:8px}
+}
+.cursorAtlas{position:absolute;z-index:4;width:30px;height:30px;margin:-15px 0 0 -15px;border:3px solid #76ead1;border-radius:50%;box-shadow:0 0 0 2px #061417,inset 0 0 0 2px #061417;pointer-events:none}
+.cursorAtlas:before,.cursorAtlas:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 0 1px #061417}
+.cursorAtlas:before{width:44px;height:2px}.cursorAtlas:after{width:2px;height:44px}
+.cursorAtlas.inactivo{opacity:.35;border-style:dashed}
+body.mando .escalas{align-items:center;gap:4px}
+body.mando #paradas button.actual{outline:3px solid var(--lime);outline-offset:-3px}
+body.mando #barrio{padding-bottom:58px}
+body.mando #atlas{max-height:calc(100dvh - 72px)}
+body.mando #columna{width:min(100%,max(220px,calc(100dvh - 264px)))}

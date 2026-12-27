@@ -1,0 +1,37 @@
+#accion73{inset:0;--activo:#ffdd69;pointer-events:none}
+#equipo{position:absolute;right:var(--mx);bottom:var(--bot);display:flex;align-items:center;gap:6px;background:#0e1b20d9;border:1px solid #ffffff47;border-radius:16px;padding:6px;box-shadow:0 3px 11px #0002}
+#equipo button{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;color:#e8f0f1;border-radius:10px;height:44px;min-width:49px;background:#ffffff0c;padding:6px 10px}
+:where(body:not(.mando)) #equipo button:hover{background:#ffffff20}
+#equipo button[aria-pressed=true]{background:var(--activo);color:#142126}
+#equipo svg{width:25px;height:25px;stroke-width:1.6}
+#equipo b{font-size:12px;font-weight:600}
+#nombreArma{position:absolute;bottom:calc(100% + 5px);right:2px;font-size:14px;font-weight:650;text-shadow:0 1px 3px #000,0 0 8px #111}
+#mira{position:absolute;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:100%;background:white;box-shadow:0 0 3px 1px #1119}
+#mira:before{content:'';position:absolute;inset:-10px;border:1.5px solid var(--activo);filter:drop-shadow(0 0 2px #222);border-radius:50%;transition:inset .12s}
+#mira.foco:before{inset:-6px}#mira.emite:before{inset:-14px}
+#dedos{position:absolute;bottom:var(--bot);right:var(--mx);gap:9px;align-items:end}
+#dedos button{width:58px;height:58px;border:1px solid #fff6;border-radius:50%;background:#142224a8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:660;color:#fff;touch-action:none}
+#dedos #golpear{height:72px;width:72px;color:#102226;background:var(--activo);font-size:12px}
+#golpear svg{width:29px;height:29px}
+#ojos{position:absolute;right:var(--mx);top:calc(var(--top) + 54px);display:none}
+body.driving #accion73{display:none}
+@media(max-width:1150px){#hint{font-size:13px;gap:6px;padding:8px 12px}#hint span{margin-right:1px}#hint .ancho{display:none}#equipo button{min-width:42px;padding:6px}#equipo b{display:none}}
+@media(pointer:coarse),(max-width:730px){
+ #ojos{display:grid;top:calc(var(--top) + 48px)}
+ #equipo{right:var(--mx);bottom:calc(var(--bot) + 84px);padding:4px;gap:3px;border-radius:14px}
+ #equipo button{height:42px;min-width:44px;padding:7px}#equipo b,#nombreArma{display:none}
+ #equipo svg{width:23px;height:23px}
+ body:not(.driving) #dock{bottom:calc(var(--bot) + 147px);left:auto;right:var(--mx);transform:none}
+ #action{font-size:14px;padding:10px 15px}
+ #lectura:not(.prueba){max-width:64vw;white-space:pre-wrap;line-height:1.4;top:calc(var(--top) + 101px)}
+ #cota{font-size:10px}#place .micro{font-size:9px;letter-spacing:.14em}
+ #road{font-size:20px;max-width:54vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #ojos{right:calc(var(--mx) + 143px);top:var(--top)}
+ #dedos #golpear{width:60px;height:60px}#dedos button{width:54px;height:54px}
+ #equipo{bottom:calc(var(--bot) + 70px)}
+ body:not(.driving) #dock{bottom:var(--bot);right:calc(var(--mx) + 161px)}
+ #toast{top:20%}
+}
+@media(min-width:731px) and (max-width:900px) and (pointer:fine){#hint{display:none}#action kbd{display:inline-block}}
