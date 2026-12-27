@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
+<script>
+(function(){
+  var CDN = "https://zeshentian.github.io/freeblock/";
+  function mapUrl(u) {
+    if (typeof u !== "string") return u;
+    if (/^(\.\/)?(worlds|soul)\//.test(u)) return CDN + u.replace(/^\.\//, "");
+    var base = location.origin + location.pathname.replace(/[^/]*$/, "");
+    if (u.startsWith(base + "worlds/") || u.startsWith(base + "soul/")) return CDN + u.slice(base.length);
+    return u;
+  }
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    if (typeof input === "string") return origFetch(mapUrl(input), init);
+    if (input instanceof Request) {
+      var mapped = mapUrl(input.url);
+      if (mapped !== input.url) return origFetch(new Request(mapped, input), init);
+    }
+    return origFetch(input, init);
+  };
+  var origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(m, u) {
+    arguments[1] = mapUrl(u);
+    return origOpen.apply(this, arguments);
+  };
+})();
+</script>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Character Studio · FreeBlock</title>
