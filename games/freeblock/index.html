@@ -630,10 +630,10 @@
     if (new URLSearchParams(location.search).get('mode') === 'studio') {
       document.body.dataset.mode = 'studio';
       const query = new URLSearchParams(location.search);
-      if (query.get('soul') === '1') await import('./dist/soul.js');
-      else await import('./dist/studio.js');
+      if (query.get('soul') === '1') await import('./bundle/soul.js');
+      else await import('./bundle/studio.js');
     } else {
-      await import('./dist/app.js');
+      await import('./bundle/app.js');
     }
   </script>
 </body>
