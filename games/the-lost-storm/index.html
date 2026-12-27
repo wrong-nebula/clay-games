@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        var quiet = function () {};
+        var guard = function (event) {
+          var transition = event.viewTransition;
+          if (!transition) return;
+          ['ready', 'finished', 'updateCallbackDone'].forEach(function (key) {
+            var promise = transition[key];
+            if (promise && typeof promise.catch === 'function') promise.catch(quiet);
+          });
+          if (document.visibilityState === 'hidden' && typeof transition.skipTransition === 'function') transition.skipTransition();
+        };
+        window.addEventListener('pageswap', guard);
+        window.addEventListener('pagereveal', guard);
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          if (window.sessionStorage.getItem('the-lost-storm.lobby-resume') === '1') document.documentElement.classList.add('lobby-resume');
+        } catch (error) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#05070b" />
+    <meta name="color-scheme" content="dark" />
+    <style>html,body{background:#05070b}</style>
+    <meta name="description" content="Play The Lost Storm, a free hack-and-slash action RPG, right in your browser. Pick a hero, wake in a white mist and fight under a night storm. No download." />
+    <title>Play The Lost Storm · Free in your browser</title>
+    <link rel="canonical" href="https://theloststorm.com/play/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Lost Storm" />
+    <meta property="og:url" content="https://theloststorm.com/play/" />
+    <meta property="og:title" content="Play The Lost Storm · Free in your browser" />
+    <meta property="og:description" content="Play The Lost Storm, a free hack-and-slash action RPG, right in your browser. Pick a hero, wake in a white mist and fight under a night storm. No download." />
+    <meta property="og:image" content="https://theloststorm.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The hero stands with a sword in a shaft of pale light in the mist, beside the words The Lost Storm." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Play The Lost Storm · Free in your browser" />
+    <meta name="twitter:description" content="Play The Lost Storm, a free hack-and-slash action RPG, right in your browser. Pick a hero, wake in a white mist and fight under a night storm. No download." />
+    <meta name="twitter:image" content="https://theloststorm.com/og.jpg" />
+    <meta name="twitter:image:alt" content="The hero stands with a sword in a shaft of pale light in the mist, beside the words The Lost Storm." />
+    <script type="application/ld+json" data-ld="play" data-outside></script>
+    <script>
+      (function () {
+        var RETRY_KEY = 'the-lost-storm.retried';
+        function own(url) {
+          if (!url) return false;
+          try {
+            return new URL(url, window.location.href).origin === window.location.origin;
+          } catch (error) {
+            return false;
+          }
+        }
+        function retried() {
+          try {
+            if (window.sessionStorage.getItem(RETRY_KEY) !== null) return true;
+            window.sessionStorage.setItem(RETRY_KEY, '1');
+            return false;
+          } catch (error) {
+            return true;
+          }
+        }
+        function fail() {
+          var status = document.getElementById('title-status');
+          var enter = document.getElementById('title-enter');
+          var loader = document.getElementById('title-loader');
+          if (!status || !enter || !enter.disabled || status.classList.contains('failed')) return;
+          if (!retried()) {
+            window.location.reload();
+            return;
+          }
+          status.textContent = 'The storm could not finish loading. Reloading usually helps.';
+          status.classList.remove('quiet');
+          status.classList.add('failed');
+          if (loader) loader.classList.add('done');
+          enter.textContent = 'Reload';
+          enter.disabled = false;
+          enter.addEventListener('click', function () { window.location.reload(); });
+          var title = document.getElementById('title');
+          if (title) title.classList.add('stuck');
+        }
+        window.addEventListener('error', function (event) {
+          var target = event.target;
+          if (target instanceof HTMLScriptElement) {
+            if (own(target.src)) fail();
+            return;
+          }
+          if (target === window && document.documentElement.dataset.boot !== 'started' && own(event.filename)) fail();
+        }, true);
+      })();
+    </script>
+    <link rel="expect" href="#title-gate" blocking="render"><link rel="preload" as="style" crossorigin href="./assets/play-KkVbupCu.css"><link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/cinzel-latin-500-normal-B-2dbOfA.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/cinzel-latin-700-normal-Dkw14w9r.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/alegreya-sans-latin-400-normal-DtLlO8BS.woff2" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-aspect-ratio: 7/10)" href="https://cdn.jsdelivr.net/gh/marginsystems/the-lost-storm@8b9c2b249f865ae014f367e7c86b2d4d9fc1e5c6/src/title-gate/scene/tall.webp" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio: 7/10)" href="https://cdn.jsdelivr.net/gh/marginsystems/the-lost-storm@8b9c2b249f865ae014f367e7c86b2d4d9fc1e5c6/src/title-gate/scene/wide.webp" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <style>:root{--spring-snappy-ms:.26s;--spring-smooth:linear(0, .04, .13, .241, .355, .463, .559, .642, .713, .771, .819, .857, .888, .913, .932, .948, .96, .969, .976, .982, .986, .989, .992, .994, 1);--spring-smooth-ms:.52s}@view-transition{navigation:auto}::view-transition-old(root){animation:none}::view-transition-new(root){animation:none}@keyframes page-in{0%{opacity:0}}body{transition:opacity var(--spring-snappy-ms) var(--spring-smooth)}body.leaving{opacity:0}body{animation:page-in var(--spring-smooth-ms) var(--spring-smooth) backwards}#app{position:fixed;inset:0;overflow:hidden}#title{isolation:isolate;position:absolute;inset:0}.title-gate{z-index:-1;pointer-events:none;position:fixed;inset:0;overflow:hidden;container-type:size}@media (prefers-reduced-motion:no-preference){.title-gate{animation:gate-approach calc(var(--spring-smooth-ms) * 3) var(--spring-smooth) backwards;transform-origin:50% 56%}.title-gate:after{content:"";z-index:3;opacity:0;animation:storm-lift calc(var(--spring-smooth-ms) * 3) var(--spring-smooth) backwards;background:radial-gradient(at 50% 56%,#0000 6%,#091423 56%,#020710 86%);position:absolute;inset:0}@keyframes gate-approach{0%{transform:scale(1.045)}}@keyframes storm-lift{0%{opacity:.94;transform:scale(1)}to{opacity:0;transform:scale(1.65)}}}html.lobby-resume .title-gate{visibility:hidden}.gate-poster,.gate-poster img,.gate-live,.gate-shade{width:100%;height:100%;display:block;position:absolute;inset:0}.gate-poster{background:#0a111b 50%/cover no-repeat}.gate-poster img{object-fit:cover;object-position:50% 50%;opacity:0}.gate-poster:before{content:"";background:inherit;filter:blur(.8vmax);position:absolute;inset:0}@media (min-aspect-ratio:16/9){.title-gate{--poster-top:min(0px, 29.722cqh - 16.71cqw, 50cqh - 26.687cqw)}.gate-poster,.gate-poster img{background-position:50% var(--poster-top);object-position:50% var(--poster-top)}}@media (min-aspect-ratio:212/100),(min-aspect-ratio:195/100) and (max-height:840px){.title-gate{--poster-top:min(0px, 7cqh - 8.71cqw, 50cqh - 26.687cqw)}}.gate-shade{background:linear-gradient(#03050980,#0305093d 18%,#0000 34%),linear-gradient(#0000 68%,#0305096b 86%,#030509c7)}.gate-poster{background-image:url(data:image/webp;base64,UklGRrIDAABXRUJQVlA4IKYDAADQFQCdASpwAD8APqFAmkkmI6IhMTM86MAUCWMAtKQTjClJbzJ7rp7scnBBQ7L5Lg3UTchlQ8peLrrX5/m1oCA5PgntG/5I0PD+jxOLjACPsVwA3n7jEUtNnfAgT+PXx+7/hUOscy12JWpSiLYnHqiaEAwLkOhcWTYol2RM6g8WJ7+ugmLAlk8aSDcuOkefWmXPqdEKQOvdhouTm1yAtOL4bkqJ+y9n0Xef/kR05KAavJ8yRUVq1gAA/vnBAYSTMlZdzOPeijCxabT3qL0Vk1HOtonxa79rFro4g6Whrhu4EaTTqV4my8LoMSjjHv5JoJE9yztmzNKiylcU0/VddkUL0dR8GW2r4kJPaZw9tgr2y+Og83G5CRvad+N4JZde9uIZIK1d3ElPyaYShXkNfjUDVStbakwAJRL9dZw5vc0euP1+INw/Z7CUEX9JCqy5DeuKpqR1QtG7RpAOsRSVjfViJoqYiFMNYVy5HrgSRmRfVBcoOgt+tEjd2/Zc2VC4P141gtPyXx8k3exwUKxWL1o99YNQzj5SS1c416wt9Asq1QpzrDZPr8kNjImFuSo1pzmxNAHdrL83P6NGY1CWdY+fPPsG59fiJXiJoSzklBev1GJoT4z3tSn3y42wF+DKfxCzM8KWrYTIbtCsOC6gTXKLA+xUnfhsFheCLSm1AY7+EC68WTNgTYSYXAFxzLtilEcPbEdwv5IWkLEWzKNtjspH274Y/dGDb/yZEpiXrS+88lL0Rv5IvOA3lMyJNkzGNirvyyduY627012nB0hKGEmpHngHB/I8Zq2JT5nS8ipOipGZX+rDcZDhKJNGK1nQ538Oob/7hNotmhAcF8/TSxekTso64Wo2tD3SkUdj+ih//YD6lh7luoJt50L2a4kx4tc5hHpmFarQVeGQ4d7OyQHBn4AVTGWDdI8eMxao8qnUQSk7SFBUeuBr6phYZZW/r5GpwQIPSQjdclJ2zpe/biWH66YwlxWqINcrncWxR3hO2+uvDB+l4dcScL2Zi7G2OE3pm2RZ4FlP2/4xbtKzeayL4W0qsjcVbM3+Qt3SZawWYkeInYw+Ik9IVnYzsyV3nLuosRiC62rIYQXR5U7BTOY+mPr7npBojpIG9mY1dy7oWsWpWmp8Nyjf84Ckbbu8Z5THCJNGhcKWVAUo7X4lbDP8mezLFlN3GUn2S94QxIXSlRlEM62OFoFumUvnk/dJ6AT0b+0Uoti36+XgEwlS9hY2aQmnBgAA)}@media (max-aspect-ratio:7/10){.gate-poster{background-image:url(data:image/webp;base64,UklGRqIEAABXRUJQVlA4IJYEAACQGACdASpAAIoAPrVMnUqnJCKhrVZtUOAWiWNotlTkqx09lFhotqh7G8OVlxxUXFQoNhiDL0fDpXCo2grG7VlNFBJhL0zOej4QCSoTZLKxaQHJ6yqfl3HPuJywY2uTLVaukbGkWLA/O/ogsFtG1lZ9qoxba0RrT9SEou0K8Jbb8c2bfwhvIyZDAX7Beoz9EVikRp+ujk1f1JFgduBy3AMXQ4Mj7MpxAWxE13bv92gVy755NdOnB8TmkEQEc+bnuDOvKnL0dUg95KkxKVuAAP7wyppC0KrTulP07qWwnW/fGXtnw1TcRcNeqTWstjRN3NpbCeWoBelSDJImVlqjnb1k+72tosC6akkvlwSEg4Be+Z5DF3To6fptLAdWHoMksZ6utPzse7MbrFJmjeMiIEfgJJvAIwdvJm2+3EohT1/5cxfWyuC6bgQbsV+gZrQPpFMhiaYcNhHxbaEWD/YzVd3iGeexGEEEbW1Sti6QCV1Pg1Pumw8xiMq2i5bvBMceLun3w34mT5tm3pDCPlfMBUWUCdbgsrbkWhjZ9upmYQN8wMdTQn4dWkEQdS58lCX8xiVunM/1E+3zHfJMSdXhS4oMr3+QLv7h94tKEQWVX1WKf9alzd81Tnlq8EfRquTnhtfyUSFQpF2GHaQ2y7n7AH8U0pwj1ReT05G7tlRVIvPrgD2WmBsv7vECtXP8iAXzgF5NQywHOlo0APyx3u4jsv6CMT9lP7u8brSlgbg93QvK/lfn0R60/VBI/Ux9kGBrSlg4vLEeRsAMwJBzSYxHyh4MoZIlHGbjy23tWqHQQsOR6VskRhqLAMzDWOrz0Q6zMR8Ag+h4KJArlDZ9b3aU18eaMJ3t/s1D1zI5xhUiie+RJnvYabuxbFi7pymiwqqYouiRGsAaGQjFDZff76vPfKX/BWbEhDqH7j+PGVUDO5fPwz6tGX+7Zskuv6l84aDmMubJNlbFsJ63rbM0TxVlw/y4zgD+PQzEjY1kc9mKzzjiaalhUMznUhSfUfrq3qjRHGriYh5lHA8ij5xKbjpYGU4kuqdXjrZdaMt4WM+2c12rMJWHM+sd+hAqmN3NMQOyTWdK/HbjusOAKpIVOLFQKkm/WA3FUMXtDrdk8u5W8wAs28r6oLI+BXejm3c9eeM6yK86wdTrSW0z0MVkvlKDlgBoElz+IcE/vyhLm4dpY2z8dzJHA+BUic1IUO5Zh7OOdJkenL3V+Ck2yFUN3uMpVUfWSGRNzP8EDiizU7R6tE5yH51LPVJ8IQK+gX/vkwgJvA6lEJncwCOPRzMlE73bHq+6fty7l0sipnc030ljvJcUdiI9zI4KvqZdG05Wiv4SmGAMYmx0qtcqIWnWBxMsKPeyxB6AwF3V3PDQwG4oSkBdIK29IHreT4g/1vcW3W7nMYj8yCsnAPScdgfSL1yR0Lsb5vFW46MYmCstBikqX6wMw9TOc5RuS4HkdieOEAZArAZW85gh5NW0Bd1frS5UGQrKIkMMtFqUOVHDhp3wqMPJnibPDrTRNqZyUhlbAVgFi6BMdHFnNEwD4L27jRpWlKdbqoJDsQAA)}}</style>
+    
+    
+    
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var fonts = document.fonts;
+        if (!fonts || !fonts.load || !fonts.forEach) return;
+        root.classList.add('fonts-wait');
+        var release = function () {
+          root.classList.remove('fonts-wait');
+        };
+        var cap = setTimeout(release, 2500);
+        var settle = function () {
+          clearTimeout(cap);
+          release();
+        };
+        var declared = function () {
+          var found = false;
+          fonts.forEach(function (face) {
+            if (face.family.replace(/"/g, '') === 'Cinzel') found = true;
+          });
+          return found;
+        };
+        var wait = function () {
+          if (!root.classList.contains('fonts-wait')) return;
+          if (!declared()) {
+            setTimeout(wait, 20);
+            return;
+          }
+          Promise.all([fonts.load('500 1em Cinzel'), fonts.load('700 1em Cinzel'), fonts.load('400 1em "Alegreya Sans"')]).then(settle, settle);
+        };
+        wait();
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/play-CCG4cdp3.js"></script>
+  </head>
+  <body class="hud-away">
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="overlays"></div>
+      <div id="hud"></div>
+      <div id="fade"></div>
+      <div id="vignette"></div>
+      <div id="title" data-lobby="%VITE_SERVER_URL%">
+        <div class="title-gate" id="title-gate" aria-hidden="true">
+          <picture class="gate-poster">
+            <source media="(max-aspect-ratio: 7/10)" srcset="https://cdn.jsdelivr.net/gh/marginsystems/the-lost-storm@8b9c2b249f865ae014f367e7c86b2d4d9fc1e5c6/src/title-gate/scene/tall.webp" />
+            <img id="gate-poster" crossorigin="anonymous" src="https://cdn.jsdelivr.net/gh/marginsystems/the-lost-storm@8b9c2b249f865ae014f367e7c86b2d4d9fc1e5c6/src/title-gate/scene/wide.webp" alt="" fetchpriority="high" decoding="async" />
+          </picture>
+          <i class="gate-shade"></i>
+        </div>
+        <script>
+          (function () {
+            var gate = document.getElementById('title-gate');
+            var poster = document.getElementById('gate-poster');
+            var raise = function () {
+              if (poster.naturalWidth > 0) gate.classList.add('raised');
+            };
+            var lower = function () { gate.classList.remove('raised'); };
+            var reveal = function () {
+              if (poster.decode) poster.decode().then(raise, lower);
+              else raise();
+            };
+            poster.addEventListener('load', reveal);
+            poster.addEventListener('error', lower);
+            if (poster.complete) reveal();
+          })();
+        </script>
+        <style>.gate-poster{isolation:isolate}.gate-poster:before{z-index:-2}.gate-poster:after{content:"";z-index:-1;background:inherit;filter:blur(.2vmax);animation:gate-soft-in var(--spring-smooth-ms) var(--spring-smooth) backwards;background-image:url(data:image/webp;base64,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);position:absolute;inset:0}@media (max-aspect-ratio:7/10){.gate-poster:after{background-image:url(data:image/webp;base64,UklGRrwWAABXRUJQVlA4ILAWAAAQjwCdASrIALEBPx2Ct1UtKKu6qVOr+1AjiWNuBRlJ+6A99LSw56/jYeU3me85Dow9ZMqbdHkdEZwrjaN9FfA7rwc/f0IOYf2WVXnbfmQKrbJvMP18sbrmQJ6/9/XQxf/Id2//GyMftP/Hlpd35she9TRjhyZJA75ulDFucSsZSSvP4Y7EvXkDYWa25FaksdXvRTYUcW9M1Y8TDGZ+NnlSKa5T5zgg9mon6lqYhYjW+qvuGYIOmxOngLkbm8ipaRnwja0xj7ZC586NvY4rl3MIe4yz5ML41HAi982V/18Zi5YkMZqN/vvMSpcvc+CoT1jjGutZWYItNUKu3pYFyZUQ2jFqLx3RS0oGNoN5tVDGJVa8r+t2sUzPvIjkwjsm0kcRwxxjanUybGAkfZ5TlsmTi3iTRfbEFNsRAuvTSejQi8Yf7S7kCI9Z3TLs/EYF0wqlGWSNVM0EocaG/Fnj4o9W+PNBLt1bdfLNT5AjNGeoIxl4AtETR7Jd30G+RI+gSy8D7jHSprJxrnCpTLJ3nWtghbp4qSzV+Xny3amRIhUE53eCGbr0abF0DyeV7VlkBVV7iVpK9lFVvBbWMBZV9uFNSvmucMT2x6nTtkD5XrORzqZ245j8wGJj2s6ckKyoaIpojF0S3VXr09SGBLuEx1sMbdlfaBOLEimvh4zlzuRPiezRThD8X0G5vAL+wojpPnvNlw5KcjCHkDuiMsHWz7mSlM4bQ7p6ZilKsejunq1KpqwS+kssI/y/WYJLUUrkgwxCwjUK+/Yebb00DbZq4T2p3LqcQ8qR6/h95nSAsrWYiFa9VXK5lH2qMU0BfMpBt/8qNP4LWA5A44Ju6UlERwPUmw3dUcHmkniVzFq573BrYwdy8BU93GRx0A6dDvBoqm8gNA72D9rbuHZk0g056KVgC97zHa2M1ic2kCVIx24SqlvKh6g8s5wfVg68r4p/AdLUhHVWaN2Yk49dR0QrRg2MD4impsSjLo5heDc0gw25f/ew0NpZCVXXVpKpE/NVb2bJVhufY6V8ly0ClSX07XCVhFC7QIGpr42O9IJS8OEYxDwB+RNIGiFGG9sbLF3OmmQw0CoDqTc+ovyZ+QynTxG9+yTflp1XsA6w/kgKX5h/IEwzV/3FSrxe/tOWY+hKyelQUmaBEhliOf+HTrHMFsjhKTRnF/cT0qotOPOUazGKAV5A5aPDAgyiBoFg+gb7g12ttG7aa7gcT0Pe9XtpV1bDUygDc9S9fq+K92MPn/Qm9OJ0OfdoDbqOclWDR17h7DBaIbN72uf+w/xM8DJRZIN/EvFbjoERXiUvOI11TvTqUGOLd3DDzA9tYwTGaogUTTUdN7kJZOavf4t3dWZ7izKinkop1aMjnbPpDzsRYu2S4MM9oB60vQiIODcmZOD2UlDlo8pxCq9yrxK7eU3iQhDNbN/rLs6Y7ccPlrpGRUOEVo8nq7AS1OS2CwKc2lEtBMJ5Japr3Jd0zmJjkjtCiZma1u5Nv3Rn0KBvF4DNwW9oh8SxlR83O5uT5IpkMck+ynIAAP6iPC5C1AOPPV70qBFsIF9W5nadEnwO/iQiyDvFwplMu6kkK4VnW5bE+wZy34K7X3nwkvSHCTxuN4FVtCaPQHtKEsxKJnasouVfdl1fOAHNg3RpgyFugBQh1iTpHo/F6IWMml6mIneRk6GuMz0Zi0yKTo4gH/Ei+pJ76lBP7hWSMgvU//r2dYMEoZlpyC9ftKIAp9MF541svbe5c5ofcIDiU26rxPy3TOOmOv8rAlU6eDO3Ni3FPoTC9oWaUWHn6JBN8Ne+NSJaoPWBZA8JAKefKZWXeJZ/glfl0Hlcv4FPDtNcFrPy3qgw/XMocIaoilYrP8n3C0iiPd1kWz3imxcg7wnC44pURD2ng2G7wetB+aPhm5OqNMiFEYlxSVhfBIqSOUNWGfzvyBG0/77wmcU1rHEI73jpACqqj4PX0V2O6vG96Mho/BNvO90h/V0k+l5RgPxXr1OA+2ZEDagynv65rD2SAXEm9wjyR1MACVWO0+M7ttz/08AHdPe41UM/jeG00xpXfUu3RLnO+vl9WYFa/3/7iMQc9jENOLrFemxp35Y6DrelgEdGw7luJPeVP4Co5+B+CXhvwPBf8a3Ku4MF3H3QxCGHgQAA+Tsiy8mRYDRryYuIDIHxhtRKIKrJjKoUUVuHl4I9Ayl21O7HneFp1S6HoMcgB6EHZdOMX9WRN1OGgJS4FnB2GXIJiDe6SUhMHfZoDDmiwq+qOLG7to6oONeqm7FY7d4LX1gH0IclgDb40kNI27UbHFSoYhzFHiHEkRQaC8vKEc0O14zicLpxHWaMrEhIlOL+lYz9du7JkLcJ4Z1EVNR8A3VqtN6fIfsIZ/SWk+QQHUqn5qX01OJ8Zv+bEGbzI8vQ2BZCYmL8nNusO/mYTLGi3ZzaYimHSJqjbmu9Ku//HzwL6/69sclmwwIbWXEebrSC7Te5E71+r0hWWLCaJ6nUmEeC4ba2mM4A4nV0c/dnvSPA5Aeaih6l2uPnpxEnDbkXxSftAO3GXft+Yq4JixfWBy1jt75eHCpw4xI7fmp0Tf7ljJq6TWk4mhhY+NVpS+c38nEJ9dpyp4pA4baofg2Qkc/4PHNfiGxq4Wm9r5IGJ4X8kA6m6FbafsZJTFR8XRQLa/1ZMMbMRYFRexVFh8sLJWDj2x2H9g4/CMjMf4xr+5pU6PZNJBeqiO+hsJr+nJeYl0ev2paypRLQ+xHKdQAZJsmIyj+mBqiLxrCNxggN1Uc9Iy73XGpsxb3VyoI/nZseyFaUUouKrASOkN/AOtGHTDtd3BzwO2vQjkvy7Q2KEvgdLZWunHTWmtP5fWdFbUxqftCKI+CRf26hTKO5zD+oKNSSAyMechu5rem8/OoA5ymOAgy9CXS71a5VSDnsZ68QXC514XxC9W9e05oKQuXGrjr7tcj8mTkKJTRwVV2nijFbd+wWv/f2xuJ2vuqXsxa/3odj68nb+9zLF1V2ycX8bln+eCqA0I1phlXiuLUU2C+snSpKXbPvB7bkZgLejupH7RvR4t2oUloCW/hXtu5Ak7PwBpVnYYqJbRYjXl9TJ4c/Fs8F9ZfOByZHtW/IxWr8T91STMCTKuSbx4rJJCQWYAJM7yAXUzfJFau6KauvCzhPzX69Nq3CaZgGyT1x4Fm084cPXBXOssVgbNHfE5c1coCZxjEVUjJp6zlkZPeGvW+KPbSi27JyRMSgmekL3lsbjLL05IYu6ayk9Xq2GAFmCl+2RV0IV76qQzdCTU5q758SxZGd9P7KDWJRAcYpdNBNnM+NmfMVIAY+zzpLUDARHLDmB3rq63uvfkxmourGQ4+UDcewa4JKpesq/E+mS9OZElsWS2EyX8JCBtc5hcyEo1Ud2nsVJtMJIi8JVSULs0m4iWFOsJDx6MS3LFSLq+ep0+Te4V25+ueRD+TPxilMeMNzIcQWA1/TDb4xiptcIWUqd8lt3e3Bbo1Yy/UvlURToqeDmJ2Khr9FwIF25RyWUoPAXSWnddw2DttLF38IwJwFYGg042yTFrWBY3h3QONT7P3wpu4A3t8qLkX9I8XSohZcB1ek39sMDJEOBg6jwhF6fFFNRUEui5NQLJMWeZWSxv7hq/k0ttkB5eP9N/OeZegzz2nrZyc0LDiLi8EJyfAUI66OUrob4AXbQ2IUlTiOp4UyE6wy8sgYkVBpkmXzvciFQUP6ZG0jj/x4pcrrba0+9Pv+ZdMNbKEJzbjgZVg4jED2A3gXczvX/QQr7UqYpggdUIRDB4BIU3+SWt48vk3un54nNeLIc9DSFhLF9deW6kS/Sh/teiuaB/Mb19EXlV0V0w5oiQdZBLJMwo9jG/nlbY+wKamrIdNCCZVwO577gFgZ9g8zqejYDWxKDFstcla7TkKr7tR1xUFdtReMVJ5xvhyEUlbQg4UIavxt1sCZbYzWkVhOCJ9nREPFVlzUH26yrHbzn73O0pzTxZEGXeigmKbtxG6daM26wEb01bqYjx6MY/3rJUpyuEoT0ZUhb8zarVACkyzUsd3XORNjNlYi8nIs+F3M2O3nDRIIBhhrp5yIw6e8ZjGNMOet0CIxCtbPLfJTd/7rJvYRPDBfznfIM+3A1c2a7WVfmR+Tz5fwxZFBZfPvUoqXdkObqwLRPg1S989JYNAj8D5oWKetKG2WN5zCvIljDZ9K7rNZRqgeLD8Bx7w4cDr/52GwpbfGjubopWpqUIFKJcp5wHFyZdTAlDxBYdwLaAten+BqW3LkAnUuk69SoBreQbxkDlJr6g8MkE/XF9CvR99WtltAx0ohmrxYSIb6sBraQE8z/2nG6sV0rA2448lqOR1+nc+Hh2pZsCuU7Ts1v0nxWpZnCkPNT4wkqKzG78qlsEXO1PekwjwkHR7MbULgN3nZVO61XMeqXV67oYiwhDyhP8oh4Gf1Q+5N6epEigoNQe5/qg4lq/B82hQI/9iMsaLoQrprAiIsPHjI1jY5G6dAwEHWL2dzo9lZwWUCQVXVDskDgbO6Ljb0VzBjQpTZs75oN7yn6oa2GHpJnJMuf8AOT7Z4Lxc3tOFnuCtNfmEnJh+kiAVvbSYvzC3zX/NRkD3V9lNRjSVgOTLOYpLD8UxnaQlZNNxJezxUn2biuiDOia92kq7OZV09f1vhQ05UHLR0uoObPN2Fa66gn5gx8KGhc/vWnvx3AGpy8wYKoN7Fnjl0tdlZPE5a4mcOX+LfmOrk3x/ZoHk8dOTTaCyhRn8MNlIDMKWchwrnanmLGBKnmDs2vGoFtJclCLEWiKHhmcw4AEqtIGZAfrbRiePVzS0GJP7PoovKj56W8NUb4eXbz73gRO0higRejbHoCJ2+JYO7RmGECIX3osFFRZqWyBK1p1dW2mBuAEKU29wZFDg2GkW5ZQUc5L2KrJLJaUxFJcIPmW880faDKe8aa+UBHFQSpbEXOXjquK4cUh8v0pBFkJghk2WdY6q5lP4hflIwXb6bpKuCg+OkUpjZQB17lCSOm90iO766oNgC9Ptt7RNSb9NC5uDMpHQnsmeiEbptVw8H/6V7zMed73FLfTECZv+X8V4qzSz+d3GyVN0ZIFE6gTvW/f3j1LY1ufm6Q9Pf+9WLiPR4bt7AHgFMWdPH5ezuiqwA4jncxyUIcOicqiVGzfoTkizYzJfGV4AYfGeHEdcUfv6OXw3hkkeT3AUM4XonxGEfoRaueJJDmdieLCLudtr0QDqsXW4AN3c9s73IcETWsNNWfwRyN76jsF5IVwjIKBhqZM9dnJu2Vuu3Hm133D0feA4fPNV6O+6HaHBRwQ1HWrAdoN/HB4NwmVbLVrytXkzefUyRaD2EeCX2QaQGaEeBQmJVdzYPoK9HATesdJikinHp+j4BpWpGyt1R4xbyUHqUDwB9l+BiVKpOt5vKpKNv5HCK8BNKukWH42vAsY4A9TzrpNakq3keRGZbr5KYYYsgOl695v+xs9tbpr8HbzLUbe1/kEABH7bNVSsN3M8pzGWc+3NWXYlLU7/GIBGkJx4phNPbgvHq3+gb5M1eG19unOFAnaHkETC7tjR+4D2pX7kOoy04UXeLv7wh83H2C7x2LT1hJviLq8cj+xxV/7bCTaIfz0JyZBXztX4FdIG5cWsuG3B1bMQa7Ee4RCd/qxUFt5YFBfoMFKHWejIa2qW6JGkXBqs3gtrsqemyvP9SJgmnHj+zFwjo4FyqYHBdBedIzlQj/mYvBL+8S9APGB+Fs/JcwJRGqoDTCf4atOxv/LSPCo9jEmAPk0mHTuLEpa4Y/VnSCsbbEDfjjG8E+NyqV14DhUBb2s81rV+AZvCv3Y6PFR+rrDjH6aNpx+jT6Z5UYrQc64Q8vOywRf2BEbCJuMw8ZVpxDzAUtVSVhQzfltWpJiuYAyZUEh0UNLePAMUr8qCG1gJWGSm1IhnI4g0V221FEaYL7GuoB8mrg6z9tFCLIhPsAcdTTGPlZk1A47Zb+xqQlCD4u/x8oKBsULQPeqPuhwXiuY3NPpQ3OdtAnf3AhqksW4rknIsarBppuottG243IhUWutiYvaKo0b1S+v1bUadi4ztPPg3J4KJWY3G2pQd40mZKnEKxiEgFIXU8nun8ZM+lhnbyd4bpxTEsJCqhNTK+6XtQavEdNzA5RwVw5HuZsuMK9cJ/iUrOlw+hmWzIFX4i2ozz7LMBbaWgZiVI7FQOSi5ldkeetZN72DAcE9Jelt2JVBpAU/tpeMfhARArZgemvdiYz3ZFBinMpM4xoOyFPGFI/51Z6bp6TAyKwFo/xpS5jJrcpRSvcqNbrZQ9y7OilktYEkpO2j/Czl+xrSJO3uy3UoNCdKeHsZxAx7eOpcnYX3d4S9sbkguyRp3o0B2mPLtAntt6LyZ9Cj/WzfI8Vyr1CkwYmTk7P+N+iDhsPsdqr839z87HrW1+x5QjXcJ5PTXwykJxPTCJE14INZ/50iEQ2Rqw70LgodYw2ayv2Z2nPf2NCrvxwlHmaCc3eWVGh9MvHhdu/9CmpwGKznS7PEuxCpozkAt4ftrbi6uH2haKFErdsL73Khx9LLXjjZsEWaysIoPoK6o3XEvCwnRaccUwT9o4/+s47ZAUxgNKxL65454UkHx1IAaZe8//MvYM5LkBkhYdzdUTLnOWRjUIuBERhrbk6WM+CJpOV1zg0S88uPWmCU6D79LRyayuAkEaOwaoNooG6mb128vv/zWX3if+6A8CyArl7ZWWIpDeTTXdIm3kEACf7fxlIhkJ+CHh2oNEAqkmc++HDf6ksHmTw5NHZ6WAB02+5f/TMmBcuo59cyGyfPA4WHMUOrHdcI1BEkOfKKaAsGNNowmtikRbG66OZTXkltR+yZ77W/O+FNnt67JBIY+cjUEhm94v9+ZK8wLzb4wo38DldoPPtZmtqK+PjsF4a8GgfnNdkiaUzDmEuC79r1igxlYDEP8bs3eQ6URbGEUdOTYQrGBCEHGAdDuq0NLM10hlojRYknPk8ZTfmzUbE1frQoFCDLzDkwrOb2IXPgplISAWkyNMADurG9YKRhpdzYV5SHvYmAdUqbpfmCdq9aw+/3Qe0CakrZ0bvbMGpJETwE8prO8tCdkATLmGgPNWGAlnXyKtzNzZSsPeYMcosSdG3hAHzDqSFo9LjdiBUkgaj0oYEysx1qa0pZQWq1z/eeDlJtHeMZHzTed/miCvPnKKtL/fSF+7HTTWEYDSO/XaWJThJDV4EAaMe+iHLPhloS9+bwCCvH7LO1RSMXc2EwrlnRygS6cgFdn28ODFX0nDcXqE3dLohERxYQpHC21j2guMqB1CALr+G7BqPwbW9eAqxOnnZjxBK31Ze2hWXyzSqCJ2zNWj76ylNwe9RFwQaw1OfS151nEL7pnlrWzcKkgzZYYvEJWV+ss5CtlwDkUSVaZm6GwGK2Ups00IECE2tC3TZYJM6wFulx1BWA/CDOgvyFfW3g+/vTq3MEhbvvlPesd6dUcPzKSbgRXTWmV9BuibNc+FCZG/1NIwALQI/7WoXLk0A9nZAF3BsRE67ngoxh77XyvNSv7QjMRKYZPF8Cjf+NkrQClfk6Y0/eSqcSKlvUCTikkK1YOdM9lW2LnlDr+6m21FUVWnC4gQjlmLPKlNse0A2uV1jDzby9hdZmKWB/y6nGXYKGBW9vthouMNloLl5UsO8uy0WUWxPf3d6fVpCrcOG6pOcRlKcRbQv6OLJwPqjQMNzVIs4LFCghmx13O3QMBxIOI+UFzWy/AsRo2ivSCcGsAAAAA=)}}@keyframes gate-soft-in{0%{opacity:0}}</style><link rel="stylesheet" crossorigin href="./assets/play-KkVbupCu.css"><script> </script><div class="title-card">
+          <div class="title-head">
+            <h1 class="title-name"><span class="title-name-small">The</span> <span class="title-name-large">Lost Storm</span></h1>
+          </div>
+          <div class="title-loader" id="title-loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          <button id="title-enter" type="button" disabled>Enter</button>
+          <button id="title-reset" type="button" class="title-quiet" hidden>Start over</button>
+          <p class="title-status" id="title-status">Loading…</p>
+          <noscript><p class="title-status">The Lost Storm is a free 3D isometric action RPG in your browser with four voiced acts, random loot and a 1,293-place Skill Tree. Enable JavaScript and WebGL 2 to play.</p></noscript>
+          <div class="title-where">
+            <p class="title-sub" id="title-place"></p>
+            <p class="title-sync" id="title-sync" aria-live="polite"></p>
+          </div>
+          <div class="title-account" id="title-account" data-state="hidden" data-outside>
+            <div class="title-methods">
+              <button id="title-google" type="button" class="title-google title-signin" hidden><span class="title-signin-face"><img class="title-signin-mark title-google-mark" id="title-google-mark" alt="" width="18" height="18" /><span class="title-signin-text"><span class="title-signin-idle">Sign in with Google</span><span class="title-signin-busy" aria-hidden="true">Signing in…</span></span></span></button>
+              <button id="title-browser" type="button" class="title-browser title-signin" hidden><span class="title-signin-face"><svg class="title-signin-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M2.6 6.4h12.8" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M7 11.2h4.4M9.6 9.4l1.8 1.8-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="title-signin-text"><span class="title-signin-idle">Sign in with your browser</span><span class="title-signin-busy" aria-hidden="true">Cancel sign-in</span></span></span></button>
+              <button id="title-email-open" type="button" class="title-email-open title-signin" hidden><span class="title-signin-face"><svg class="title-signin-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M2.6 4.8 9 9.6l6.4-4.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /></svg><span class="title-signin-text">Sign in with email</span></span></button>
+            </div>
+            <form class="title-email" id="title-email" data-step="closed" novalidate>
+              <div class="title-email-row title-email-address">
+                <input id="title-email-input" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" placeholder="Email address" aria-label="Email address" />
+                <button id="title-email-send" type="submit" class="title-email-action">Send code</button>
+              </div>
+              <div class="title-email-row title-email-code" id="title-email-code" role="group" aria-label="Six-digit code from the email">
+                <span class="title-email-digits" id="title-email-digits">
+                  <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1" />
+                  <input type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Digit 2" />
+                  <input type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Digit 3" />
+                  <input type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Digit 4" />
+                  <input type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Digit 5" />
+                  <input type="text" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Digit 6" />
+                </span>
+                <button id="title-email-resend" type="button" class="title-email-action">Resend</button>
+              </div>
+              <button id="title-email-back" type="button" class="title-email-back" aria-label="Back">&#x2190;</button>
+            </form>
+            <p class="title-account-line" id="title-account-line" hidden><span class="title-account-method" id="title-account-method"></span><span id="title-account-name"></span><button id="title-signout" type="button" class="title-quiet">Sign out</button></p>
+            <button id="title-signout-everywhere" type="button" class="title-quiet title-everywhere" hidden>Sign out everywhere</button>
+            <p class="title-account-note" id="title-account-note" aria-live="polite" hidden></p>
+            <p class="title-email-note" id="title-email-note" aria-live="polite"></p>
+            <div class="title-turnstile" id="title-turnstile"><div id="title-turnstile-mount"></div></div>
+          </div>
+        </div>
+        <footer class="title-foot" id="title-foot">
+          <div class="title-foot-start">
+            <button id="title-controls-open" type="button" class="title-disclose" aria-controls="title-controls" aria-expanded="false">Controls</button><span aria-hidden="true">·</span><button id="title-credits-open" type="button" class="title-disclose" aria-controls="title-credits" aria-expanded="false">Credits</button>
+            <div class="title-fold" id="title-controls">
+              <div class="title-fold-inner title-controls">
+                <dl class="title-keys title-keys-desk"><div><dt>Left mouse</dt><dd>Move, attack, pick up</dd></div><div><dt>Shift + left mouse</dt><dd>Attack in place</dd></div><div><dt>1 · 2</dt><dd>Life Flask · Mana Flask</dd></div><div><dt>I · C · T</dt><dd>Inventory · Character · Skill Tree</dd></div><div><dt>U · M or Tab</dt><dd>Waypoint map · Zone map</dd></div><div><dt>Esc · F3 · Alt</dt><dd>Menu · Frame rate · Show item names</dd></div><div><dt>Mouse wheel</dt><dd>Zoom</dd></div></dl>
+                <dl class="title-keys title-keys-touch">
+                <div><dt>Left thumb</dt><dd>Move</dd></div>
+                <div><dt>Tap</dt><dd>Attack, talk, pick up, travel</dd></div>
+                <div><dt>Right buttons</dt><dd>Attack, skills, dodge, flasks</dd></div>
+                <div><dt>Top buttons</dt><dd>Inventory · Character · Skills · Map · Menu</dd></div>
+                <div><dt>Pinch</dt><dd>Zoom</dd></div>
+              </dl>
+              </div>
+            </div>
+            <div class="title-fold" id="title-credits">
+              <div class="title-fold-inner"><p class="title-credits">Korean translation: stimpackukto, from the STIMPACK-LostStorm community fork. Skeleton: "Free Pack - Human Skeleton" by PolyOne Studio, CC BY 4.0, modified. Wight skull: "Skull downloadable" by martinjario, CC BY 4.0, modified. Spin animation: "The 100STYLE Dataset" by Ian Mason, Sebastian Starke and Taku Komura, CC BY 4.0, modified. Rig and animations: Universal Animation Library by Quaternius, CC0. Characters, clothing and armour: Universal Base Characters and Modular Character Outfits - Fantasy by Quaternius, CC0. Helmets: "Medieval Helmet" by sanekcloff, "Norman Helmet" by Johnpaul.boyle, "Helmet - Archery" by Multipainkiller Studio, "Barbuta Helmet" by Multipainkiller Studio, "Visored Barbuta Helmet" by Multipainkiller Studio, "Great Helm" by guigodead, "Bascinet Hundsgugel" by Nuist, "Medieval Bascinet with Visor" by Pete.Panousis, "Gothic Bascinet asset" by Lessien, "Evil Helmet" by Pappak, "Rusty Iron Mask" by Adrien Munoz-Pascal, "Hel Crown" by Lucia Lunadottir, "Ornamented Great Helm" by Joan LP, all CC BY 4.0, modified. Weapons: "Medieval Crossbow" by Zbrojmistrz, "Medieval crossbow 01" by Chellew, "Medieval Crossbow (Game Model)" by Michael Makivic, "Medieval crossbow 02" by Chellew, "Crossbow" by Charlie Tinley, "Medieval crosbow" by Cyril43, "Heavy Crossbow (Free)" by wolfgar74, "Wooden staff" by Mikhail Antonov, "Snakehead Staff" by headfinger, "Crescent Moon Staff" by magiccc, "Dark Druid Staff" by hellotaia, "Fantasy Dark Magic Wand with Green Orb" by Aldraz, "Stylized Necromancer Staff" by RoyArcane, "Wizard Staff Model" by danepaulson, "sword" by Vanuartw, "Silver Bladed weapons - Fantasy weapon set" by Peter Nox, "Katana Messer" by Joan LP, "Chevalier Sword" by rubenve, "medieval sword" by LowSeb, "High Templar Fantasy Greatsword" by Joan LP, "Zweihander" by Siesta, "Damascus Longsword (game ready asset)" by Aparicio Silva 3D, all CC BY 4.0, modified; "Staff - Low Poly Medieval, CC0" by Avramania, CC0. World: models and textures from Poly Haven, CC0. CC BY 4.0: creativecommons.org/licenses/by/4.0.</p></div>
+            </div>
+          </div>
+          <div class="title-foot-middle">
+          <p class="title-alpha"><span class="alpha-tag" data-stage="beta" data-version="1.10">Beta 1.10</span></p>
+          <p class="title-foot-legal" data-outside><a href="https://theloststorm.com/guide/" target="_blank" rel="noopener">Guide</a><span aria-hidden="true">·</span><a href="https://theloststorm.com/privacy.html" target="_blank" rel="noopener">Privacy</a><span aria-hidden="true">·</span><a href="https://theloststorm.com/terms.html" target="_blank" rel="noopener">Terms</a></p>
+          </div>
+          <p class="title-foot-icons"><a class="title-icon-link" href="https://discord.gg/XTRePF4HJs" target="_blank" rel="noopener" aria-label="Discord"><svg class="title-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="title-icon-link" href="https://github.com/marginsystems/the-lost-storm" target="_blank" rel="noopener" aria-label="GitHub"><svg class="title-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></p>
+          <a class="title-maker" id="title-maker" href="https://mergestorm.ai/?utm_source=the-lost-storm&amp;utm_medium=game&amp;utm_campaign=built-by" target="_blank" rel="noopener" data-plain>Built by Mergestorm</a>
+        </footer>
+      </div>
+      <div id="lobby" class="lobby-screen" inert></div>
+      <div id="lobby-veil" class="lobby-veil"></div>
+    </div>
+  </body>
+</html>

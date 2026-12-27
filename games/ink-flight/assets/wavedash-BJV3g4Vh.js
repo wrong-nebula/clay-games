@@ -1,0 +1,1 @@
+var e=()=>window.Wavedash,t=!1,n={get active(){return!!e()},progress(t){try{e()?.updateLoadProgressZeroToOne(Math.min(1,Math.max(0,t)))}catch{}},ready(r=0){if(t)return;let i=e();if(!i)r<100&&setTimeout(()=>n.ready(r+1),100);else{t=!0;try{i.updateLoadProgressZeroToOne(1),i.init({debug:!1})}catch{}}}};export{n as t};

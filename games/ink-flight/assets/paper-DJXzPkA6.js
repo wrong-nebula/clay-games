@@ -1,0 +1,1 @@
+export{o as papers}from"./paper-BCLXXlr2.js";

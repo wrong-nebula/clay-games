@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Barev, Yerevan!</title>
+<meta name="description" content="Walk and drive around Yerevan in your browser. Free, with nothing to install.">
+<meta property="og:title" content="Barev, Yerevan!">
+<meta property="og:description" content="Walk and drive around Yerevan in your browser. Free, with nothing to install.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#162026">
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-BsfZNYIe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DrPuGj5p.css">
+</head>
+<body>
+<canvas id="game" aria-label="Barev, Yerevan! Use WASD to move and drag to turn."></canvas>
+<div id="hud">
+ <div id="buildingGuide" hidden></div>
+ <div id="mission">
+  <div class="pin" id="missionIcon"></div>
+  <div><small id="chapter">STORY &nbsp; / &nbsp; 01</small><strong id="title">Barev, Yerevan!</strong><div id="goal">Meet Ani by the fountain</div><div id="clock"></div></div>
+ </div>
+ <div id="status">
+  <div class="info"><button id="changeTime" title="Change time of day (Z)" aria-label="Change time of day"><span id="weather"></span><b id="time">18:42</b></button><i></i><b id="money">֏ 2,500</b></div>
+  <button id="changeSeason" type="button"></button>
+  <button id="missions" title="Missions (J)" aria-haspopup="dialog"><kbd>J</kbd> Missions</button>
+  <button id="travel" title="Map and fast travel"><kbd>M</kbd> Travel</button>
+  <button id="sound" title="Sound (V)" aria-label="Sound"></button>
+  <button id="pause" title="Pause and controls (Esc)" aria-label="Pause"></button>
+ </div>
+ <div id="marker"><div class="pin" id="markerIcon"></div><b id="distance"></b></div>
+ <div id="miniarea"><button id="radar" aria-label="District map" title="District map (M)"><canvas id="mini" width="420" height="420"></canvas></button>
+  <div id="location"><span id="place">Cascade</span><small id="area">YEREVAN &nbsp; • &nbsp; ԿԱՍԿԱԴ</small></div>
+ </div>
+ <div id="round" hidden></div><div id="speed"></div>
+ <div id="reticle" hidden><i></i><i></i><i></i><i></i></div>
+ <div id="contact" hidden></div>
+ <div id="charge" hidden>
+  <div><small id="chargeText">Vardavar</small><strong id="cells">12</strong><span> / 12</span></div>
+  <div id="cellBar"></div>
+  <div id="cellAction" hidden></div>
+ </div>
+ <div id="actions">
+  <button id="radio" data-code="KeyN" title="Next track or turn radio off (N)" hidden>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m4-10v14m5-16v18m5-15v12m4-8v4"/></svg>
+   <span><small>ԵՐԵՎԱՆ FM</small><b id="track">Վերվերի · Ververi</b></span><kbd>N</kbd>
+  </button>
+  <button id="aim" aria-pressed="false" data-code="KeyX" title="Hold right mouse or toggle with X"><kbd>X</kbd>Aim</button>
+  <button id="spray" title="Vardavar · Hold K or click to spray water"  data-code="KeyK"><kbd>K</kbd>Spray</button>
+ </div>
+ <div id="hints"></div>
+ <div id="toast"></div><div id="prompt" role="button" data-code="KeyE"></div><div id="dialog"></div>
+ <div id="touch"><div id="stick"><div></div></div><button data-code="ShiftLeft">Run</button><button data-code="Space">Jump</button><button data-code="KeyE">Use</button><button data-code="KeyQ">View</button></div>
+</div>
+<div id="lift" hidden></div><div id="snap"></div>
+<div id="panel" hidden></div>
+<div id="loading"><small>ԲԱՐԵՎ, ԵՐԵՎԱՆ &nbsp; / &nbsp; ARMENIA</small><strong>Barev,</strong> <em>Yerevan!</em><div id="bar"><div></div></div><p id="progress">Loading Yerevan…</p></div>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreeBlock — Play Town &amp; 3D Street Workbench</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-mode="play">
+  <canvas id="viewport" aria-label="FreeBlock 3D Viewport"></canvas>
+  <div id="ghost-fx-aura" class="ghost-fx-aura" aria-hidden="true"></div>
+  <div id="light-drag-reticle" class="light-drag-reticle" hidden aria-hidden="true"></div>
+
+  <div id="drop-overlay" class="drop-overlay" hidden aria-hidden="true">
+    <div class="drop-overlay-card">
+      <strong data-i18n="drop_title">Drop .glb to snap into selected slot</strong>
+      <p id="drop-target-label">Slot 1</p>
+    </div>
+  </div>
+
+  <!-- Minimal Unified Top-Left Bar -->
+  <header class="hud-top" data-hud>
+    <div class="topbar">
+      <strong class="brand-name">FreeBlock</strong>
+
+      <div class="mode-switcher" role="tablist" aria-label="Workspace Mode">
+        <button type="button" role="tab" data-mode-btn="play" aria-selected="true">Play Town</button>
+        <button id="mode-walk-btn" type="button" role="tab" data-mode-btn="walk" aria-selected="false" data-i18n="mode_walk">
+          Walk &amp; Play
+        </button>
+        <button id="mode-autonav-btn" type="button" role="tab" data-mode-btn="autonav" aria-selected="false" data-i18n="mode_autonav">
+          Auto-Nav
+        </button>
+        <button id="mode-lighting-btn" type="button" role="tab" data-mode-btn="lighting" aria-selected="false" data-i18n="mode_lighting">
+          Lighting
+        </button>
+        <button id="mode-slots-btn" type="button" role="tab" data-mode-btn="slots" aria-selected="false" data-i18n="mode_slots">
+          Slots
+        </button>
+        <button id="mode-inspector-btn" type="button" role="tab" data-mode-btn="inspector" aria-selected="false" data-i18n="mode_inspector">
+          Inspector
+        </button>
+      </div>
+
+      <a class="studio-link" href="?mode=studio">World Studio</a>
+      <a class="studio-link" id="character-link" href="./character.html" target="_blank" rel="noopener">Character Studio</a>
+      <button id="town-bench" type="button" class="ghost-btn">Workbench</button>
+
+      <button id="lang-btn" type="button" class="ghost-btn" aria-label="Switch language">
+        <span class="icon-box" aria-hidden="true">
+          <re-icon icon="globe" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+        </span>
+        <span id="lang-label">中文</span>
+      </button>
+    </div>
+
+    <div id="town-top-actions" class="town-top-actions">
+      <button id="town-weather" type="button" class="town-pill" aria-label="Change weather">
+        <span class="icon-box" aria-hidden="true"><re-icon icon="sun"></re-icon></span>
+        <span id="town-weather-label">Sunny</span>
+      </button>
+      <button id="town-view" type="button" class="town-pill" aria-pressed="false">
+        <span class="icon-box" aria-hidden="true"><re-icon icon="eye"></re-icon></span>
+        <span id="town-view-label">God View</span>
+      </button>
+      <button id="town-rush" type="button" class="town-pill" aria-pressed="false">
+        <span class="icon-box" aria-hidden="true"><re-icon icon="timer"></re-icon></span>
+        <span id="town-rush-label">30s Rush</span>
+      </button>
+      <button id="town-report" type="button" class="town-pill">
+        <span class="icon-box" aria-hidden="true"><re-icon icon="newspaper"></re-icon></span>
+        <span id="town-report-label">Tabloid</span>
+      </button>
+      <button id="town-reset" type="button" class="town-pill town-icon-pill" aria-label="Reset street" title="Reset street">
+        <span class="icon-box" aria-hidden="true"><re-icon icon="refresh"></re-icon></span>
+      </button>
+      <button id="town-sfx" type="button" class="town-pill town-icon-pill" aria-pressed="true" aria-label="Sound effects" title="Sound effects">
+        <span class="icon-box" aria-hidden="true"><re-icon icon="volume"></re-icon></span>
+      </button>
+    </div>
+
+    <!-- Reopen Workbench Pill (shown when current workbench is collapsed) -->
+    <button id="dock-reopen-btn" type="button" class="floating-pill" hidden aria-label="Open Workbench">
+      <span class="icon-box" aria-hidden="true">
+        <re-icon icon="sidebar" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+      </span>
+      <span data-i18n="mode_walk">Walk &amp; Play</span>
+    </button>
+  </header>
+
+  <section id="town-hud" data-hud aria-label="Town controls">
+    <div class="town-checklist">
+      <button id="town-challenges" type="button" class="town-checklist-toggle" aria-controls="town-challenge-list" aria-expanded="true">
+        <span id="town-score-line" class="town-score-line">Snatch 0 · Cars 0 · Crowd 0/10</span>
+        <span class="town-checklist-meta">
+          <span id="town-challenges-progress">0/3</span>
+          <span class="icon-box" aria-hidden="true"><re-icon icon="chevron-down"></re-icon></span>
+        </span>
+      </button>
+      <ul id="town-challenge-list">
+        <li data-town-challenge><span class="town-check" aria-hidden="true"></span><span>Chain 2+ coffee snatch relays</span></li>
+        <li data-town-challenge><span class="town-check" aria-hidden="true"></span><span>Scare or block traffic into braking</span></li>
+        <li data-town-challenge><span class="town-check" aria-hidden="true"></span><span>Pull 6+ locals into street chaos</span></li>
+      </ul>
+    </div>
+
+    <ul id="town-news" class="town-news" aria-live="polite" aria-label="Street news" hidden>
+      <li hidden></li>
+      <li hidden></li>
+    </ul>
+
+    <div id="town-bottom-dock" class="town-bottom-dock">
+      <div id="town-skillbar" class="town-skillbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Chaos skills" aria-controls="viewport">
+        <button type="button" class="town-skill-btn" data-town-skill="snatch_coffee" aria-pressed="true">
+          <span class="icon-box" aria-hidden="true"><re-icon icon="coffee"></re-icon></span>
+          <span data-skill-label>1 Snatch</span>
+        </button>
+        <button type="button" class="town-skill-btn" data-town-skill="shove_chaos" aria-pressed="false">
+          <span class="icon-box" aria-hidden="true"><re-icon icon="bolt"></re-icon></span>
+          <span data-skill-label>2 Shove</span>
+        </button>
+        <button type="button" class="town-skill-btn" data-town-skill="scare_crowd" aria-pressed="false">
+          <span class="icon-box" aria-hidden="true"><re-icon icon="alert"></re-icon></span>
+          <span data-skill-label>3 Scare</span>
+        </button>
+      </div>
+      <p id="town-hint" class="town-hint">
+        <span><kbd>1-3</kbd> Pick skill &amp; click citizen</span><span><kbd>V</kbd> God View</span><span><kbd>E</kbd> Board car</span>
+      </p>
+    </div>
+
+    <div id="town-tabloid" class="town-tabloid-backdrop" role="dialog" aria-modal="true" aria-labelledby="town-tabloid-headline" hidden>
+      <article class="town-tabloid-card">
+        <div class="town-tabloid-head">
+          <span id="town-tabloid-kicker" class="town-tabloid-kicker">FreeBlock Street Tabloid</span>
+          <span id="town-tabloid-grade" class="town-tabloid-grade">S</span>
+        </div>
+        <h2 id="town-tabloid-headline" class="town-tabloid-headline">EXTRA! ONE OAT LATTE SPARKS STAMPEDE</h2>
+        <p id="town-tabloid-summary" class="town-tabloid-summary"></p>
+        <dl class="town-tabloid-stats">
+          <div>
+            <dt id="town-stat-snatch-label">Snatches</dt>
+            <dd id="town-stat-snatch">0</dd>
+          </div>
+          <div>
+            <dt id="town-stat-cars-label">Cars Halted</dt>
+            <dd id="town-stat-cars">0</dd>
+          </div>
+          <div>
+            <dt id="town-stat-crowd-label">Locals Pulled</dt>
+            <dd id="town-stat-crowd">0/10</dd>
+          </div>
+        </dl>
+        <div class="town-tabloid-actions">
+          <button id="town-replay-btn" type="button" class="primary-btn">Play Again</button>
+          <button id="town-continue-btn" type="button" class="soft-btn">Keep Playing</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div id="loading-panel" class="loading-panel" data-hud>
+    <div class="loading-row">
+      <label id="loading-label" for="asset-progress">Loading 3D module…</label>
+      <span id="loading-pct">0%</span>
+    </div>
+    <progress id="asset-progress" max="100" value="0"></progress>
+  </div>
+
+  <!-- Day 5: Minimal Right Curb-Tolerant Rapier3D Walking & Ghost Mode Workbench -->
+  <aside id="walk-workbench" class="slots-dock walk-dock" aria-label="Walk & Play" data-hud hidden>
+    <div class="dock-header">
+      <div class="dock-title-group">
+        <h1 class="dock-heading" data-i18n="walk_title">Walk &amp; Play</h1>
+        <span id="walk-mode-badge" class="clock-readout">Walk</span>
+      </div>
+      <div class="dock-header-actions">
+        <button id="walk-reset-btn" type="button" class="icon-btn" title="Reset Spawn" aria-label="Reset Spawn">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="refresh" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+        <button id="walk-collapse-btn" type="button" class="icon-btn" title="Hide Panel" aria-label="Hide Panel">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="sidebar" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div hidden class="walk-meta-line" aria-label="Physics Telemetry">
+      <span id="walk-stat-floor">-0.14 m</span>
+      <span aria-hidden="true">·</span>
+      <span id="walk-stat-collision" data-state="clear">Clear</span>
+      <span aria-hidden="true">·</span>
+      <span id="walk-stat-speed">3.8 m/s</span>
+      <span id="walk-stat-mode" class="sr-only">Walk</span>
+    </div>
+
+    <button id="btn-toggle-drive" type="button" class="primary-btn" aria-pressed="false" data-i18n="drive_enter">Drive Coupe (E)</button>
+    <div id="walk-drive-actions" class="walk-tour-row" role="group" aria-label="Vehicle Controls" hidden>
+      <button id="btn-car-lights" type="button" class="soft-btn" aria-pressed="false" data-i18n="drive_lights">Headlights (L)</button>
+      <button id="btn-car-horn" type="button" class="soft-btn" data-i18n="drive_horn">Horn (H)</button>
+    </div>
+
+    <label for="fixture-select" data-i18n="fixtures">Street interactions (14)</label>
+    <select id="fixture-select"></select>
+    <button id="fixture-go" type="button" class="primary-btn" data-i18n="fixture_go">Visit &amp; interact</button>
+    <button id="btn-toggle-ghost" type="button" class="primary-btn" aria-pressed="false">
+      <span class="icon-box" aria-hidden="true">
+        <re-icon icon="sparkles" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+      </span>
+      <span data-i18n="walk_enter_ghost">Ghost Mode (G)</span>
+    </button>
+
+    <div id="walk-ghost-tiers" class="autonav-cam-row" role="group" aria-label="Ghost Speed Tiers" hidden>
+      <button type="button" class="soft-btn" data-ghost-tier="0" aria-pressed="false" data-i18n="ghost_tier_slow">Slow 3.5</button>
+      <button type="button" class="soft-btn" data-ghost-tier="1" aria-pressed="true" data-i18n="ghost_tier_cruise">Cruise 8.5</button>
+      <button type="button" class="soft-btn" data-ghost-tier="2" aria-pressed="false" data-i18n="ghost_tier_fast">Fast 18.0</button>
+    </div>
+
+    <div class="walk-tour-row" role="group" aria-label="One-Click Physics Tours">
+      <button type="button" class="soft-btn" data-walk-demo="curb_walk" aria-pressed="false" data-i18n="tour_curb_walk">Curb Walk</button>
+      <button type="button" class="soft-btn" data-walk-demo="ghost_fly" aria-pressed="false" data-i18n="tour_ghost_fly">Ghost Flight</button>
+    </div>
+    <button class="soft-btn" data-walk-demo="interact_tour" data-i18n="interact_tour">Interact Tour</button>
+  </aside>
+  <button id="fixture-prompt" class="fixture-pill" data-hud hidden></button>
+  <button id="car-prompt" class="fixture-pill" data-hud hidden></button>
+  <output id="fixture-receipt" class="fixture-pill" data-hud hidden></output>
+
+  <!-- Day 4: Minimal Right Auto-Nav Scanner & A* Pathfinding Workbench -->
+  <aside id="autonav-workbench" class="slots-dock" aria-label="Auto-Nav Scanner & A* Pathfinding Workbench" data-hud hidden>
+    <div class="dock-header">
+      <div class="dock-title-group">
+        <h1 class="dock-heading" data-i18n="autonav_title">Auto-Nav</h1>
+        <span id="autonav-status-badge" class="clock-readout">0.0 m</span>
+      </div>
+      <div class="dock-header-actions">
+        <button id="autonav-reset-cam-btn" type="button" class="icon-btn" title="Aerial View" aria-label="Aerial View">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="eye" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+        <button id="autonav-roam-btn" type="button" class="icon-btn" aria-pressed="false" title="Free Roam (WASD)" aria-label="Free Roam (WASD)">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="walk" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+        <button id="autonav-collapse-btn" type="button" class="icon-btn" title="Hide Panel" aria-label="Hide Panel">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="sidebar" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="dock-actions">
+      <button id="btn-rescan-scene" type="button" class="primary-btn">
+        <span class="icon-box" aria-hidden="true">
+          <re-icon icon="refresh" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+        </span>
+        <span data-i18n="rescan_scene">Rescan Scene</span>
+      </button>
+      <p class="autonav-hint" data-i18n="click_to_route_hint">Click any walkable floor to compute a live A* route</p>
+    </div>
+
+    <dl class="autonav-metrics" aria-label="Scan Telemetry">
+      <div><dt data-i18n="nav_floors">Floors</dt><dd id="nav-stat-floors">—</dd></div>
+      <div><dt data-i18n="nav_zones">Zones</dt><dd id="nav-stat-zones">—</dd></div>
+      <div><dt data-i18n="nav_cells">Walk Cells</dt><dd id="nav-stat-cells">—</dd></div>
+      <div><dt data-i18n="nav_waypoints">A* Waypoints</dt><dd id="nav-stat-waypoints">—</dd></div>
+      <div><dt data-i18n="nav_scan_ms">Scan ms</dt><dd id="nav-stat-ms">—</dd></div>
+    </dl>
+
+    <div class="preset-section">
+      <div class="section-caption" data-i18n="nav_guide_label">Guide Me</div>
+      <div class="preset-grid" role="group" aria-label="Guide Me Destinations">
+        <button type="button" class="soft-btn" data-nav-guide="store" aria-pressed="false" data-i18n="guide_store">24/7 Store</button>
+        <button type="button" class="soft-btn" data-nav-guide="bank" aria-pressed="false" data-i18n="guide_bank">Bank Lobby</button>
+        <button type="button" class="soft-btn" data-nav-guide="bar" aria-pressed="false" data-i18n="guide_bar">Afterglow Bar</button>
+        <button type="button" class="soft-btn" data-nav-guide="overpass" aria-pressed="false" data-i18n="guide_overpass">Overpass</button>
+      </div>
+      <button id="btn-follow-guide" type="button" class="soft-btn follow-guide-btn" aria-pressed="false">
+        <span class="icon-box" aria-hidden="true">
+          <re-icon icon="walk" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+        </span>
+        <span data-i18n="follow_guide">Follow Guide Cam</span>
+      </button>
+    </div>
+
+    <div class="preset-section">
+      <div class="section-caption" data-i18n="nav_routes_label">Demo A* Routes</div>
+      <div class="autonav-route-list" role="group" aria-label="Demo A* Routes">
+        <button type="button" class="soft-btn" data-nav-route="cross_street" aria-pressed="true" data-i18n="route_cross">Cross Street</button>
+        <button type="button" class="soft-btn" data-nav-route="store_to_bank" aria-pressed="false" data-i18n="route_bank">Store → Bank</button>
+        <button type="button" class="soft-btn" data-nav-route="overpass_run" aria-pressed="false" data-i18n="route_overpass">Overpass Run</button>
+      </div>
+    </div>
+
+    <div class="preset-section">
+      <div class="section-caption" data-i18n="nav_layers_label">Navigation Overlays</div>
+      <div class="preset-grid" role="group" aria-label="Navigation Overlays">
+        <button id="toggle-nav-grid" type="button" class="soft-btn" data-nav-layer="grid" aria-pressed="false" data-i18n="layer_grid">Walk Grid</button>
+        <button id="toggle-nav-zones" type="button" class="soft-btn" data-nav-layer="zones" aria-pressed="false" data-i18n="layer_zones">Zones &amp; Obstacles</button>
+        <button id="toggle-nav-path" type="button" class="soft-btn" data-nav-layer="path" aria-pressed="true" data-i18n="layer_path">A* Path</button>
+        <button id="toggle-nav-xray" type="button" class="soft-btn" data-nav-layer="xray" aria-pressed="false" data-i18n="layer_xray">X-Ray Dim</button>
+      </div>
+    </div>
+
+    <div class="preset-section">
+      <div class="section-caption" data-i18n="nav_cameras_label">Camera Angles</div>
+      <div class="autonav-cam-row" role="group" aria-label="Auto-Nav Camera Angles">
+        <button type="button" class="soft-btn" data-nav-cam="aerial" aria-pressed="true" data-i18n="cam_aerial">Aerial</button>
+        <button type="button" class="soft-btn" data-nav-cam="shops" aria-pressed="false" data-i18n="cam_shops">Shops</button>
+        <button type="button" class="soft-btn" data-nav-cam="street" aria-pressed="false" data-i18n="cam_street">Street</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Day 3: Minimal Right Focused 4-Axis Lighting & Weather Workbench -->
+  <aside id="lighting-workbench" class="slots-dock" aria-label="Real-Time Lighting & Weather Workbench" data-hud hidden>
+    <div class="dock-header">
+      <div class="dock-title-group">
+        <h1 class="dock-heading" data-i18n="lighting_title">Lighting</h1>
+        <span id="lighting-clock" class="clock-readout">Bright Sun</span>
+      </div>
+      <div class="dock-header-actions">
+        <button id="lighting-reset-cam-btn" type="button" class="icon-btn" title="Hero View" aria-label="Hero View">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="eye" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+        <button id="lighting-roam-btn" type="button" class="icon-btn" aria-pressed="false" title="Free Roam (WASD)" aria-label="Free Roam (WASD)">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="walk" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+        <button id="lighting-collapse-btn" type="button" class="icon-btn" title="Hide Panel" aria-label="Hide Panel">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="sidebar" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="dock-actions">
+      <button id="btn-drag-light-toggle" type="button" class="primary-btn" aria-pressed="true">
+        <span class="icon-box" aria-hidden="true">
+          <re-icon icon="sun" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+        </span>
+        <span data-i18n="drag_light_on">Drag Canvas to Adjust</span>
+      </button>
+
+      <div class="light-mode-pills" role="group" aria-label="Focused Control Axis">
+        <button type="button" class="soft-btn" data-light-mode="weather" aria-pressed="true" data-i18n="lmode_weather">Weather</button>
+        <button type="button" class="soft-btn" data-light-mode="night_lights" aria-pressed="false" data-i18n="lmode_lights">Lights</button>
+        <button type="button" class="soft-btn" data-light-mode="daylight" aria-pressed="false" data-i18n="lmode_day">Day</button>
+        <button type="button" class="soft-btn" data-light-mode="nightlight" aria-pressed="false" data-i18n="lmode_night">Night</button>
+      </div>
+    </div>
+
+    <div class="preset-section">
+      <div class="section-caption" data-i18n="presets_label">Atmosphere Presets</div>
+      <div class="preset-grid" role="group" aria-label="Atmosphere Presets">
+        <button type="button" class="soft-btn" data-atmo-preset="winter_snow" aria-pressed="false" data-i18n="preset_snow">Winter Snow</button>
+        <button type="button" class="soft-btn" data-atmo-preset="neon_blaze" aria-pressed="false" data-i18n="preset_neon">Neon Blaze</button>
+        <button type="button" class="soft-btn" data-atmo-preset="sunny_day" aria-pressed="false" data-i18n="preset_sunny">Sunny Day</button>
+        <button type="button" class="soft-btn" data-atmo-preset="full_moon" aria-pressed="false" data-i18n="preset_moon">Full Moon</button>
+        <button type="button" class="soft-btn preset-wide" data-atmo-preset="overcast_day" aria-pressed="false" data-i18n="preset_overcast">Overcast</button>
+      </div>
+    </div>
+
+    <div class="slider-list">
+      <label class="slider-row">
+        <span data-i18n="param_weather">Weather</span>
+        <input id="slider-weather" type="range" min="0" max="1" step="0.01" value="0.46" />
+        <output id="val-weather">46%</output>
+      </label>
+      <label class="slider-row">
+        <span data-i18n="param_lights">Lights</span>
+        <input id="slider-night-lights" type="range" min="0" max="1" step="0.01" value="0.62" />
+        <output id="val-night-lights">62%</output>
+      </label>
+      <label class="slider-row">
+        <span data-i18n="param_day">Daylight</span>
+        <input id="slider-daylight" type="range" min="0" max="1" step="0.01" value="0.96" />
+        <output id="val-daylight">96%</output>
+      </label>
+      <label class="slider-row">
+        <span data-i18n="param_night">Night Sky</span>
+        <input id="slider-nightlight" type="range" min="0" max="1" step="0.01" value="0.50" />
+        <output id="val-nightlight">50%</output>
+      </label>
+    </div>
+
+    <div class="dock-actions">
+      <div class="quick-actions-row">
+        <button id="btn-play-daycycle" type="button" class="soft-btn" aria-pressed="false">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="play" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="play_demo">Auto Sweep</span>
+        </button>
+        <button id="btn-share-look" type="button" class="soft-btn">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="link" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="share_look">Share URL</span>
+        </button>
+      </div>
+      <div class="quick-actions-row">
+        <button id="btn-export-recipe" type="button" class="soft-btn">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="download" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="export_recipe">Export JSON</span>
+        </button>
+        <button id="btn-import-recipe" type="button" class="soft-btn">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="upload" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="import_recipe">Import JSON</span>
+        </button>
+      </div>
+      <input id="recipe-file-input" type="file" accept=".json,application/json" hidden />
+    </div>
+  </aside>
+
+  <!-- Day 2: Minimal Right Workbench -->
+  <aside id="slots-workbench" class="slots-dock" aria-label="Street Slots Workbench" data-hud hidden>
+    <div class="dock-header">
+      <h1 class="dock-heading" data-i18n="workbench_title">Street Slots</h1>
+      <div class="dock-header-actions">
+        <button id="slots-overview-btn" type="button" class="icon-btn" title="Overview" aria-label="Overview">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="eye" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+        <button id="slots-roam-btn" type="button" class="icon-btn" aria-pressed="false" title="Free Roam (WASD)" aria-label="Free Roam (WASD)">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="walk" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+        <button id="dock-collapse-btn" type="button" class="icon-btn" title="Hide Panel" aria-label="Hide Panel">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="sidebar" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Core Street Actions -->
+    <div class="dock-actions">
+      <button id="btn-cube-assemble" type="button" class="primary-btn">
+        <span class="icon-box" aria-hidden="true">
+          <re-icon icon="three-d-cube" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+        </span>
+        <span data-i18n="cube_assemble">3D Cube Assemble</span>
+      </button>
+
+      <div class="quick-actions-row">
+        <button id="btn-snap-all" type="button" class="soft-btn" title="Snap All">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="box-tick" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="snap_all">Snap</span>
+        </button>
+        <button id="btn-shuffle" type="button" class="soft-btn" title="Shuffle">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="shuffle" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="shuffle">Shuffle</span>
+        </button>
+        <button id="btn-empty-all" type="button" class="soft-btn" title="Empty All">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="trash" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="empty_all">Empty</span>
+        </button>
+        <button id="btn-export-json" type="button" class="soft-btn" title="Export JSON">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="download" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="export_json">Export</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Flat Numbered Slot Rows (No Nested Boxes) -->
+    <div id="slot-cards" class="slot-list"></div>
+
+    <!-- Collapsible Slot Transform Drawer -->
+    <div id="slot-tweak-panel" class="drawer-block">
+      <button id="btn-toggle-adjust" type="button" class="drawer-toggle" aria-expanded="false">
+        <span class="drawer-toggle-left">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="slider" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span data-i18n="adjust_slot">Adjust</span>
+          <span id="tweak-slot-title" class="drawer-meta">Slot 1</span>
+        </span>
+        <span class="icon-box chevron-icon" aria-hidden="true">
+          <re-icon icon="chevron-down" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+        </span>
+      </button>
+
+      <div id="tweak-body" class="drawer-body" hidden>
+        <div class="tweak-quick">
+          <button id="btn-autofit" type="button" class="soft-btn">
+            <span class="icon-box" aria-hidden="true">
+              <re-icon icon="maximize" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+            </span>
+            <span data-i18n="auto_fit">Auto-Fit</span>
+          </button>
+          <button id="btn-rot90" type="button" class="soft-btn">
+            <span class="icon-box" aria-hidden="true">
+              <re-icon icon="refresh" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+            </span>
+            <span data-i18n="rotate_90">Rotate 90°</span>
+          </button>
+        </div>
+
+        <div class="slider-list">
+          <label class="slider-row">
+            <span data-i18n="tweak_rot">Angle</span>
+            <input id="slider-rot" type="range" min="0" max="355" step="5" value="0" />
+            <output id="val-rot">0°</output>
+          </label>
+          <label class="slider-row">
+            <span data-i18n="tweak_x">Offset X</span>
+            <input id="slider-x" type="range" min="-2.5" max="2.5" step="0.05" value="0" />
+            <output id="val-x">0.00m</output>
+          </label>
+          <label class="slider-row">
+            <span data-i18n="tweak_z">Offset Z</span>
+            <input id="slider-z" type="range" min="-2.5" max="2.5" step="0.05" value="0" />
+            <output id="val-z">0.00m</output>
+          </label>
+          <label class="slider-row">
+            <span data-i18n="tweak_scale">Scale</span>
+            <input id="slider-scale" type="range" min="0.4" max="1.6" step="0.02" value="1" />
+            <output id="val-scale">1.00×</output>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Scene Telemetry Footer -->
+    <div id="stats-footer" class="drawer-block">
+      <button id="btn-toggle-stats" type="button" class="drawer-toggle" aria-expanded="false">
+        <span class="drawer-toggle-left">
+          <span class="icon-box" aria-hidden="true">
+            <re-icon icon="information" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+          </span>
+          <span id="stat-file" class="drawer-meta">street-slots.json</span>
+        </span>
+        <span class="icon-box chevron-icon" aria-hidden="true">
+          <re-icon icon="chevron-down" weight="outline" size="18" stroke-width="1.5" decorative></re-icon>
+        </span>
+      </button>
+
+      <dl id="stats-drawer" class="stats-grid" hidden>
+        <div><dt data-i18n="size">Size</dt><dd id="stat-size">—</dd></div>
+        <div><dt data-i18n="triangles">Triangles</dt><dd id="stat-tris">—</dd></div>
+        <div><dt data-i18n="meshes">Meshes</dt><dd id="stat-meshes">—</dd></div>
+        <div><dt data-i18n="materials">Materials</dt><dd id="stat-mats">—</dd></div>
+      </dl>
+    </div>
+
+    <input id="glb-file-input" type="file" accept=".glb,.gltf" hidden />
+  </aside>
+
+  <!-- Day 1: Asset Inspector Light Minimal Bottom Toolbar -->
+  <div id="inspector-toolbar" class="hud-toolbar" role="toolbar" aria-label="3D Asset Inspector Controls" data-hud hidden>
+    <div role="group" aria-label="3D Modules" class="tool-group">
+      <button type="button" data-module="mod_base_street" aria-pressed="true" data-i18n="mod_street">Base Street</button>
+      <button type="button" data-module="mod_convenience_store" aria-pressed="false" data-i18n="mod_store">24/7 Store</button>
+      <button type="button" data-module="mod_bank_lobby" aria-pressed="false" data-i18n="mod_bank">Bank Lobby</button>
+      <button type="button" data-module="mod_afterglow_bar" aria-pressed="false" data-i18n="mod_bar">Afterglow Bar</button>
+      <button type="button" data-module="all_district" aria-pressed="false" data-i18n="mod_all">Full District</button>
+    </div>
+
+    <div role="group" aria-label="Shading Mode" class="tool-group">
+      <button type="button" data-shade="lit" aria-pressed="true" data-i18n="shade_lit">Textured</button>
+      <button type="button" data-shade="clay" aria-pressed="false" data-i18n="shade_clay">Clay</button>
+      <button type="button" data-shade="wireframe" aria-pressed="false" data-i18n="shade_wire">Wireframe</button>
+    </div>
+
+    <div role="group" aria-label="Navigation Controls" class="tool-group">
+      <button type="button" id="roam-btn" aria-pressed="false" data-i18n="roam">Roam</button>
+      <button type="button" id="turntable-btn" aria-pressed="false" data-i18n="turntable">Turntable</button>
+      <button type="button" id="reset-cam-btn" data-i18n="reset_cam">Reset</button>
+    </div>
+  </div>
+
+  <!-- Day 4: Natural NPC Dialogue Prompt Card (controlled by Auto-Nav state, works in both interactive & clean showcase) -->
+  <div id="npc-guide-prompt" class="npc-prompt-card" role="dialog" aria-label="Local Guide Offer" hidden>
+    <div class="npc-prompt-header">
+      <span class="npc-prompt-dot" aria-hidden="true"></span>
+      <span id="npc-prompt-speaker" class="npc-prompt-speaker" data-i18n="npc_speaker">Alex · Local Guide</span>
+    </div>
+    <p id="npc-prompt-text" class="npc-prompt-text" data-i18n="npc_offer_bank">
+      Heading to First Reserve Bank? I'll take you there.
+    </p>
+    <div id="npc-prompt-destinations" class="npc-prompt-destinations" hidden>
+      <button type="button" class="soft-btn" data-npc-dest="bank" data-i18n="guide_bank">Bank Lobby</button>
+      <button type="button" class="soft-btn" data-npc-dest="store" data-i18n="guide_store">24/7 Store</button>
+      <button type="button" class="soft-btn" data-npc-dest="bar" data-i18n="guide_bar">Afterglow Bar</button>
+      <button type="button" class="soft-btn" data-npc-dest="overpass" data-i18n="guide_overpass">Overpass</button>
+    </div>
+    <div id="npc-prompt-actions" class="npc-prompt-actions">
+      <button id="npc-prompt-yes" type="button" class="primary-btn npc-yes-btn" data-i18n="npc_yes">Yes, take me there</button>
+      <button id="npc-prompt-no" type="button" class="soft-btn npc-no-btn" data-i18n="npc_no">Not now</button>
+    </div>
+  </div>
+
+  <!-- Deterministic Demo Cursor (hidden in normal use; only activated during automated showcase recording) -->
+  <div id="demo-cursor" class="demo-cursor" hidden aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <path d="M5.5 3.2L18.8 11.4L12.6 12.8L9.6 18.6L5.5 3.2Z" fill="#181818" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+    </svg>
+    <span class="demo-cursor-ring"></span>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite" data-hud></div>
+  <p id="a11y-status" role="status" class="sr-only"></p>
+  <script type="module">
+    if (new URLSearchParams(location.search).get('mode') === 'studio') {
+      document.body.dataset.mode = 'studio';
+      const query = new URLSearchParams(location.search);
+      if (query.get('soul') === '1') await import('./dist/soul.js');
+      else await import('./dist/studio.js');
+    } else {
+      await import('./dist/app.js');
+    }
+  </script>
+</body>
+</html>
