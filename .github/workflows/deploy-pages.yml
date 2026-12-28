@@ -38,7 +38,7 @@ jobs:
 
       - name: Assemble Pages site
         run: |
-          mkdir -p _site/prison-break-roguelite _site/little-fin _site/lantern-shallows _site/hakoniwa-city _site/3d-maze-game _site/h3ll _site/glowing-shore _site/cenote _site/hai-no-michi _site/hang-glider _site/saishu-gekou _site/tailfin _site/tokyo-drive _site/ocean-fpv _site/papertrails _site/tropical-island _site/valley-ride _site/zombie-fps _site/tokyo-platform _site/rallybench _site/cdmx-eagle _site/neon-zenith _site/fjord-flight _site/spider-simulator _site/velia _site/skybreak-protocol _site/aeroflow _site/wagurai _site/karaage-yamamori _site/swingverse _site/storm-passage _site/low-sun _site/press-it-all _site/the-lost-storm _site/freeblock _site/ink-flight _site/somewhere-in-the-clouds _site/glimmerbrook _site/barev-yerevan _site/tanuki-rush _site/shiwasu _site/abyssal-garden _site/golden-line _site/bogotown _site/citadel-downhill _site/rimefall _site/apex-descent _site/friescraft _site/harvest-hollow _site/kvv-tram _site/neural-driver _site/sticker-bot _site/lommehopp _site/leonida _site/swash _site/voxel-musou _site/retroflightsim _site/spookyball _site/moon-rover _site/operation-ironhold _site/summer-cycle _site/kart-royale _site/kinema _site/turbo-kart-rally _site/volt-4wd _site/vackrooms _site/im-a-frog
+          mkdir -p _site/prison-break-roguelite _site/little-fin _site/lantern-shallows _site/hakoniwa-city _site/3d-maze-game _site/h3ll _site/glowing-shore _site/cenote _site/hai-no-michi _site/hang-glider _site/saishu-gekou _site/tailfin _site/tokyo-drive _site/ocean-fpv _site/papertrails _site/tropical-island _site/valley-ride _site/zombie-fps _site/tokyo-platform _site/rallybench _site/cdmx-eagle _site/neon-zenith _site/fjord-flight _site/spider-simulator _site/velia _site/skybreak-protocol _site/aeroflow _site/wagurai _site/karaage-yamamori _site/swingverse _site/storm-passage _site/low-sun _site/press-it-all _site/the-lost-storm _site/freeblock _site/ink-flight _site/somewhere-in-the-clouds _site/glimmerbrook _site/barev-yerevan _site/tanuki-rush _site/shiwasu _site/abyssal-garden _site/golden-line _site/bogotown _site/citadel-downhill _site/rimefall _site/apex-descent _site/friescraft _site/harvest-hollow _site/kvv-tram _site/neural-driver _site/sticker-bot _site/lommehopp _site/leonida _site/swash _site/voxel-musou _site/retroflightsim _site/spookyball _site/moon-rover _site/operation-ironhold _site/summer-cycle _site/kart-royale _site/kinema _site/turbo-kart-rally _site/volt-4wd _site/vackrooms _site/im-a-frog _site/komorebi _site/yarn-planet _site/fieldwork _site/snack-hole _site/apex-formula _site/emerald-bayou _site/dustline _site/tideline _site/highrinse _site/nova-lancer _site/under-stockholm _site/stardust-isles _site/noctis-gp _site/fayfa-rush
           cp index.html _site/index.html
           touch _site/.nojekyll
           cp -R games/prison-break-roguelite/dist/* _site/prison-break-roguelite/
@@ -109,6 +109,20 @@ jobs:
           cp -R games/volt-4wd/* _site/volt-4wd/
           cp -R games/vackrooms/* _site/vackrooms/
           cp -R games/im-a-frog/* _site/im-a-frog/
+          cp -R games/komorebi/* _site/komorebi/
+          cp -R games/yarn-planet/* _site/yarn-planet/
+          cp -R games/fieldwork/* _site/fieldwork/
+          cp -R games/snack-hole/* _site/snack-hole/
+          cp -R games/apex-formula/* _site/apex-formula/
+          cp -R games/emerald-bayou/* _site/emerald-bayou/
+          cp -R games/dustline/* _site/dustline/
+          cp -R games/tideline/* _site/tideline/
+          cp -R games/highrinse/* _site/highrinse/
+          cp -R games/nova-lancer/* _site/nova-lancer/
+          cp -R games/under-stockholm/* _site/under-stockholm/
+          cp -R games/stardust-isles/* _site/stardust-isles/
+          cp -R games/noctis-gp/* _site/noctis-gp/
+          cp -R games/fayfa-rush/* _site/fayfa-rush/
 
       - uses: actions/upload-pages-artifact@v3
         with:

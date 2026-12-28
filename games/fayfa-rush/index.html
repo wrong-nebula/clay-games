@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fayfa Rush — Mountain Hairpin Racing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#081e22" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="world"></canvas>
+    <div id="shade"></div>
+<div id="shell">
+ <div id="home" class="screen">
+  <header class="top">
+   <div id="country" class="flex"><i data-i="mark"></i><span data-l="location"></span><em></em><b lang="ar">فيفاء</b></div>
+   <nav class="flex">
+    <button class="glass square" data-a="library" hidden><i data-i="library"></i></button>
+    <button class="glass record" data-a="record" title="Record [O]" aria-label="Record" aria-pressed="false"><i></i><time>REC</time></button>
+    <button class="glass" id="previewBtn" data-a="preview" title="Watch flyover" aria-label="Watch flyover"><i data-i="film"></i><span data-l="preview"></span></button>
+    <button class="glass" data-a="lang" id="lang">العربية</button>
+    <button class="glass square" data-a="audio" title="Mute [M]" aria-label="Toggle sound"><i data-i="sound"></i></button>
+    <button class="glass square" data-a="guide" title="Controls [H]" aria-label="Controls"><i data-i="pad"></i></button>
+    <button class="glass square" data-a="full" title="Fullscreen [F]" aria-label="Fullscreen"><i data-i="full"></i></button>
+   </nav>
+  </header>
+  <section id="startPanel">
+   <h1 aria-label="سباق فيفاء"><span>سباق</span><span>فيفاء<span class="slashes"></span></span></h1>
+   <div id="raceSel" class="flex">
+    <button data-a="prev" aria-label="Previous race"><i data-i="left"></i></button>
+    <button id="raceLabel" data-a="next"><b id="event"></b><small id="stats"></small></button>
+    <button data-a="next" aria-label="Next race"><i data-i="right"></i></button>
+   </div>
+   <button id="play" data-a="play" class="action"><i data-i="flag"></i><span data-l="start"></span><i data-i="double"></i></button>
+   <div id="builtRow" class="flex">
+    <button data-a="garage" id="garageBtn"><i data-i="auto"></i><span data-l="garage"></span></button>
+    <button data-a="setup" id="setupBtn"><i data-i="tune"></i><span data-l="setup"></span></button>
+   </div>
+  </section>
+  <div id="paintwrap"><div class="flex"><button data-a="carBack" aria-label="Previous car"><i data-i="left"></i></button><button data-a="garage" id="homeModel"><strong id="modelname">SAQR GT</strong></button><button data-a="carNext" aria-label="Next car"><i data-i="right"></i></button><span></span><small id="colorname"></small></div><div id="swatches" class="flex"></div></div>
+  <div id="foot" class="flex">
+   <div class="flex" id="tips">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <b data-l="drive"></b></span>
+    <span><kbd>SPACE</kbd><b data-l="drift"></b></span><span><kbd>SHIFT</kbd><b data-l="boost"></b></span>
+    <span><kbd>C</kbd><b data-l="cam"></b></span>
+   </div>
+   <button id="weather" class="flex" data-a="conditions" title="Cycle conditions [T]"><i data-i="sun"></i><span id="conditions"></span><i data-i="right"></i></button>
+  </div>
+ </div>
+ <section id="garage" class="screen" hidden>
+   <div class="garageTop flex">
+    <button data-a="back" class="glass"><i data-i="left"></i><span data-l="back"></span></button>
+    <h2 data-l="garage"></h2>
+    <button class="action" data-a="play" id="garageGo"><i data-i="flag"></i><span data-l="raceNow"></span></button>
+    <div class="flex">
+      <button data-a="conditions" class="glass" id="garageSky"><i data-i="sun"></i><span id="garageWeather"></span></button>
+      <button data-a="rotate" id="turntable" class="glass square" aria-label="Rotate"><i data-i="rotate"></i></button>
+      <button data-a="angle" id="garageAngle" class="glass"><i data-i="cam"></i><span id="angleName"></span></button>
+      <button data-a="save" class="glass square" id="garagePhoto" aria-label="Save photo"><i data-i="save"></i></button>
+      <button class="glass record" data-a="record" title="Record [O]" aria-label="Record" aria-pressed="false"><i></i><time>REC</time></button>
+    </div>
+   </div>
+   <div id="carTip"><i data-i="rotate"></i><span data-l="orbitTip"></span></div>
+   <div id="carBar">
+    <div class="optionName">
+      <small id="carSeries"></small>
+      <div class="flex" id="carName">
+       <button data-a="carBack" aria-label="Previous car"><i data-i="left"></i></button>
+       <strong id="modelTitle"></strong>
+       <button data-a="carNext" aria-label="Next car"><i data-i="right"></i></button>
+      </div>
+    </div>
+    <div class="optionName" id="spray"><small id="garageColor"></small><div class="flex" id="palette"></div></div>
+    <div class="optionName">
+     <small data-l="kit"></small>
+     <button class="garageOpt" data-a="option" data-id="kit"><i class="backOpt" data-i="left"></i><b id="kitCode"></b><i data-i="right"></i></button>
+    </div>
+    <div class="optionName">
+     <small data-l="rims"></small>
+     <button class="garageOpt" data-a="option" data-id="rims"><i class="backOpt" data-i="left"></i><b id="rimType"></b><i data-i="right"></i></button>
+    </div>
+    <div class="optionName">
+     <small data-l="bars"></small>
+     <button class="garageOpt toggle" data-a="bars" id="bars" aria-pressed="false"><i></i></button>
+    </div>
+    <button class="action" data-a="play" id="driveFromGarage"><i data-i="flag"></i><span data-l="raceNow"></span></button>
+   </div>
+ </section>
+ <div id="hud" class="screen" hidden>
+  <div id="rank" class="corner"><small id="rankTitle"></small><div><b id="place">6</b><span id="total">/ 6</span></div></div>
+  <div id="topmid">
+   <div id="roadProgress" class="flex"><i data-i="mark"></i><div id="trackLine"><em></em></div><i data-i="flag"></i></div>
+   <div class="flex" id="remaining"><span id="area"></span><b id="left"></b></div>
+   <div id="navigator" class="flex"><i id="arrow"></i><div><small id="turnName"></small><b id="turnSpeed"></b></div></div>
+  </div>
+  <div id="clock" class="corner flex">
+   <div><small data-l="time"></small><strong id="timer">0:00.000</strong><span id="pb"></span></div>
+   <button class="glass record" data-a="record" title="Record [O]" aria-label="Record" aria-pressed="false"><i></i><time>REC</time></button>
+   <button class="glass square" data-a="wipe" id="wipeGlass" title="Wipers" aria-label="Wipers"><i data-i="wipe"></i></button>
+   <button class="glass square" id="changeLens" aria-label="Switch camera" data-a="lens"><i data-i="cam"></i></button>
+   <button class="glass square" aria-label="Pause" data-a="pause"><i data-i="pause"></i></button>
+  </div>
+  <div id="map"><canvas id="navmap" width="510" height="450"></canvas></div>
+  <div id="dials">
+   <div id="rev"><em></em></div>
+   <div id="speedrow" class="flex"><b id="speed">0</b><div><strong id="gear">1</strong><small data-l="speedUnit"></small></div></div>
+   <div id="nitro" class="flex"><i data-i="zap"></i><div id="bar"><em></em></div></div>
+  </div>
+  <div id="flash"></div><div id="ready"></div>
+  <div id="prompt" class="flex"></div>
+  <div id="pop"><b></b><small></small></div>
+  <div id="drift"></div>
+  <div id="touch" hidden>
+   <div class="drivekeys" id="steerPad">
+    <button data-key="KeyA" aria-label="Steer left"><i data-i="left"></i></button>
+    <button data-key="KeyD" aria-label="Steer right"><i data-i="right"></i></button>
+   </div>
+   <div class="drivekeys" id="thumbTools">
+    <button data-key="KeyQ" aria-label="Look behind"><i data-i="rear"></i></button>
+    <button data-a="autoGas" id="autoGas" aria-pressed="false"><i></i><span data-l="autoGas"></span></button>
+   </div>
+   <div class="drivekeys pedals" id="pedalPad">
+    <button data-key="Space"><i data-i="skid"></i><span data-l="drift"></span></button>
+    <button data-key="ShiftLeft" aria-label="Boost"><i data-i="zap"></i><span data-l="boost"></span></button>
+    <button data-key="KeyS"><i data-i="stop"></i><span data-l="brake"></span></button>
+    <button data-key="KeyW" aria-label="Accelerate"><i data-i="double"></i><span data-l="gasLabel"></span></button>
+   </div>
+  </div>
+ </div>
+ <div class="screen" id="dialog" hidden>
+  <div id="card" role="dialog" aria-modal="true" aria-labelledby="dialogtitle">
+   <div class="flex" id="cardtop"><strong>سباق <b>فيفاء</b></strong><button data-a="back" aria-label="Close" class="glass square"><i data-i="x"></i></button></div>
+   <h2 id="dialogtitle"></h2><div id="content"></div>
+  </div>
+ </div>
+ <div id="photoHud" hidden>
+  <div id="pictureTools" class="flex">
+   <button class="glass" data-a="picture" data-id="mode" id="picture-mode" title="Camera · C"></button>
+   <button class="glass" data-a="picture" data-id="lens" id="picture-lens" title="Depth of field · B"></button>
+   <button class="glass" data-a="picture" data-id="sky" id="picture-sky" title="Preview conditions · T"></button>
+   <button class="glass" data-a="picture" data-id="indirect" id="picture-indirect" title="Indirect light · I"></button>
+   <button class="glass" data-a="picture" data-id="resolution" id="picture-resolution" title="Photo resolution · K"></button>
+   <div class="glass flex" id="compensate">
+    <button data-a="picture" data-id="exp" data-n="-1" aria-label="Lower exposure">−</button>
+    <b id="picture-exp"></b>
+    <button data-a="picture" data-id="exp" data-n="1" aria-label="Raise exposure">+</button>
+   </div>
+  </div><button class="glass" data-a="back" data-l="back"></button><span data-l="photoTip"></span><button class="action" data-a="save"><i data-i="cam"></i><span data-l="capture"></span></button></div>
+ <div id="cinema" class="screen" hidden>
+   <div class="movieTop flex">
+    <b id="movieTitle"></b>
+    <button class="glass record" style="margin-inline-start:auto" data-a="record" title="Record [O]" aria-label="Record" aria-pressed="false"><i></i><time>REC</time></button>
+    <button class="glass" data-a="photo" title="Photo mode [V]" aria-label="Photo mode"><i data-i="tune"></i><span data-l="photo"></span></button>
+    <button class="glass" data-a="back"><i data-i="x"></i><span data-l="exit"></span></button>
+   </div>
+   <div class="movieBottom flex">
+    <button class="glass square" aria-label="Play or pause replay" data-a="toggle"><i id="filmPlay" data-i="pause"></i></button>
+    <time id="filmTime"></time><input id="scrub" type="range" aria-label="Seek" value="0" min="0" max="1000" step=".1">
+    <button class="glass" data-a="filmCam"><i data-i="cam"></i><span id="filmLens"></span></button>
+    <button class="glass square" aria-label="Save photo" data-a="save"><i data-i="save"></i></button>
+   </div>
+ </div>
+ <div id="notice" hidden></div>
+</div>
+<section id="clips" class="screen" role="dialog" aria-modal="true" aria-labelledby="clipTitle" hidden>
+  <div id="monitor">
+   <div class="flex"><strong id="clipTitle"></strong><small id="clipDetails"></small><button class="glass square" data-a="closeClip" aria-label="Close"><i data-i="x"></i></button></div>
+   <div id="clipview"><video id="playback" playsinline controls preload="auto"></video>
+    <button id="clipPrev" class="glass square" data-a="older" aria-label="Previous"><i data-i="left"></i></button>
+    <button id="clipNext" class="glass square" data-a="newer" aria-label="Next"><i data-i="right"></i></button>
+   </div>
+   <div class="flex"><p id="clipTip"></p><button id="shareClip" class="glass" data-a="shareClip" data-l="shareClip"></button><button id="saveClip" data-a="saveClip" class="action"><i data-i="save"></i><span data-l="saveClip"></span></button></div>
+  </div>
+</section>
+<div id="load" class="screen">
+ <div class="loader"><i data-i="mark"></i><strong>سباق <b>فيفاء</b></strong><span><em></em></span><small id="loading">جارٍ تجهيز الجبل</small></div>
+</div>
+
+  </div>
+  <script src="./assets/game.js"></script>
+</body>
+</html>
