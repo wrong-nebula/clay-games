@@ -1,0 +1,1 @@
+var e=class{listeners=new Map;on(e,t){let n=e,r=this.listeners.get(n);r||(r=new Set,this.listeners.set(n,r));let i=t;return r.add(i),()=>{r.delete(i)}}emit(e,t){let n=this.listeners.get(e);if(n)for(let r of[...n])try{r(t)}catch(t){console.error(`[EventBus] Listener threw on "${e}":`,t)}}clear(){this.listeners.clear()}};export{e as EventBus};

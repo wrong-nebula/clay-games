@@ -1,0 +1,1 @@
+function e(e){let t=e.requestPointerLock;return typeof t==`function`?t.bind(e):null}function t(e=document){let t=e.exitPointerLock;if(typeof t==`function`)try{t.call(e)}catch{}}export{e as n,t};

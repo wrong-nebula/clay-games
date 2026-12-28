@@ -1,0 +1,1 @@
+var e=e=>e<0?0:e>1?1:e,t=e=>1-(1-e)**3,n=e=>e*e*e,r=e=>e<.5?4*e*e*e:1-(-2*e+2)**3/2,i=e=>.5-Math.cos(Math.PI*e)/2;function a(e,t=1.70158){let n=e-1;return 1+(t+1)*n*n*n+t*n*n}function o(t,n,r){return e((t-n)/r)}function s(e,n=.3){return e<=0||e>=1?0:e<n?t(e/n):1-i((e-n)/(1-n))}export{s as a,t as i,r as n,o,a as r,n as t};

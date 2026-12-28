@@ -1,0 +1,194 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 王 Sir · Sean
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>电光四驱 · VOLT 4WD | 开始比赛</title>
+<meta name="description" content="电光四驱 VOLT 4WD 免费网页版。连漂抵时，飞跃触发凌空三旋，9 条赛道支持正反向。可用键盘、触屏或手机体感。">
+<link rel="canonical" href="https://xzhisan.github.io/volt-4wd/play/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="电光四驱 · VOLT 4WD">
+<meta property="og:description" content="全场最长连漂满三秒，再减五秒。试试你能漂多远。">
+<meta property="og:image" content="https://xzhisan.github.io/volt-4wd/assets/share.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xzhisan.github.io/volt-4wd/play/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./assets/ui.css">
+</head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 410 58">
+   <g fill="#ffda24"><path d="M0 11h12l14 24L46 0h25L39 54H22z"/><path d="M20 11h14l-6 11zm26 43 25-41h9L55 54z"/></g>
+   <g transform="translate(94 9) skewX(-16)" fill="currentColor">
+    <path d="M0 0h14l6 27L34 0h14L25 42H10z"/>
+    <path fill-rule="evenodd" d="M47 9 56 0h31l7 8v24L84 42H54l-7-8zm14 4v16l2 2h14l3-3V13l-2-2H63z"/>
+    <path d="M99 0h14v31h25v11H99zM132 0h45v11h-15v31h-14V11h-16z"/>
+    <g fill="#ffda24" transform="translate(183 0)">
+     <path fill-rule="evenodd" d="M0 22 18 0h15v22h5v10h-5v10H21V32H0zm12 0h9V10z"/>
+     <path d="M39 0h12l1 24L61 3h9l1 21L81 0h12L74 42H62l-1-18-8 18H42z"/>
+     <path fill-rule="evenodd" d="M95 0h30l7 7v25l-10 10H95zm12 11v20h10l3-3V13l-2-2z"/>
+    </g>
+   </g>
+ </symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 21V4l5-1c5-1 7 4 12 1v11c-5 3-8-2-12-1l-5 1"/><path d="M10 3v11m5-10v11M4 9q5-2 9 0t8 0"/></symbol>
+ <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M9 2h6m-3 0v4m9 0-2.5 2.5"/></symbol>
+ <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 6 6m-6 0 6-6"/></symbol>
+ <symbol id="i-config" viewBox="0 0 24 24"><path d="m10 2-.6 2.4-2.1 1.2L5 5 3 8.3 4.7 10v4L3 15.7 5 19l2.3-.6 2.1 1.2L10 22h4l.6-2.4 2.1-1.2 2.3.6 2-3.3-1.7-1.7v-4L21 8.3 19 5l-2.3.6-2.1-1.2L14 2z"/><circle cx="12" cy="12" r="3.25"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 2.2m0 3v.12"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m11 5V4h-5M4 15v5h5m11-5v5h-5"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M8 4v16m8-16v16"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+ <symbol id="i-view" viewBox="0 0 24 24"><path d="M20 9c1 .8 2 1.5 2 3 0 3-4 5-10 5S2 15 2 12c0-2 2-3 4-4m1 6 3 3-3 3M8 9V5l4-2 4 2v5l-4 2z"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 1 4 14h7l-1 9 10-13h-7z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M1 12h5l3-7 4 14 4-10 2 3h4"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M3 5q5 0 9-3 4 3 9 3v6q-1 7-9 11-8-4-9-11zM7 12l4 4 6-7"/></symbol>
+ <symbol id="i-speed" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3zm9-4 5-6M5 13h1m2-5 1 1m3-4v1"/><circle cx="12" cy="14" r="1"/></symbol>
+ <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 11q9-4 18 0M3 12q8 0 9 9 1-9 9-9M10 12h4"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path stroke-width="3" d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7"/></symbol>
+ <symbol id="i-drift" viewBox="0 0 24 24"><path d="m5 12 2-6 7-4 4 2 4 7-12 7zM8 6l4 6 8-5M4 14c3 4-5 4-1 8m5-5c3 1-3 3-1 5"/></symbol>
+ <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 6 8 10 12 3 16 10 21 6 19 17H5Z" fill="currentColor"/><path d="M6 21H18"/></symbol>
+ <symbol id="i-hairpin" viewBox="0 0 24 24"><path d="M5 21V9a6.5 6.5 0 0113 0v8m-4-4 4 5 4-5" stroke-width="3.2"/></symbol>
+ <symbol id="i-corner" viewBox="0 0 24 24"><path d="M5 21V12Q5 7 10 7H21M16 2l5 5-5 5" stroke-width="3.2"/></symbol>
+ <symbol id="i-gas" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M5 19l7-7 7 7" stroke-width="3"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 10 12 2l10 8M5 8v13h14V8m-10 13v-7h6v7"/></symbol>
+ <symbol id="i-fast" viewBox="0 0 24 24"><path d="m1 4 8 8-8 8h6l8-8-8-8zm10 0 8 8-8 8h6l8-8-8-8z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-road" viewBox="0 0 24 24"><path d="M3 21 8 3m13 18L16 3M12 3v3m0 4v3m0 4v4"/></symbol>
+ <symbol id="i-go" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
+</svg>
+<canvas id="game" aria-label="电光四驱 3D 比赛"></canvas>
+<main id="garage" hidden>
+ <div class="wash"></div>
+ <header class="top">
+  <div class="brand"><svg viewBox="0 0 410 58" aria-label="VOLT 4WD 电光四驱"><use href="#logo" width="405" height="58" preserveAspectRatio="none"/></svg><span class="author"><small>作者</small>王 Sir · Sean</span></div>
+  <div class="tools">
+   <button id="statsControl" data-act="statsInfo" aria-haspopup="dialog" hidden>匿名统计 <span data-stats-status>关</span></button>
+   <button class="tool" data-act="help" title="玩法说明" aria-label="玩法说明"><svg><use href="#i-help"/></svg></button>
+   <button class="tool" data-act="sound" title="声音" aria-label="开关声音"><svg><use id="soundSVG" href="#i-sound"/></svg></button>
+   <button class="tool" data-act="settings" title="设置" aria-label="设置"><svg><use href="#i-config"/></svg></button>
+   <button class="tool" data-act="full" id="full" title="全屏" aria-label="切换全屏"><svg><use href="#i-full"/></svg></button>
+  </div>
+ </header>
+ <section id="modelInfo">
+  <div class="catalog"><b id="number"></b><small id="total"></small><i></i><span id="familyName">逐日 03</span></div>
+  <h1 id="carName">极昼流星</h1>
+  <div id="carEN">SOLSTICE</div>
+  <div id="specs"></div>
+  <div id="signature"></div>
+  <div id="colors" aria-label="涂装"></div>
+  <div class="choose">
+    <button data-act="prev" aria-label="上一辆"><svg><use href="#i-left"/></svg></button>
+    <button data-act="cars"><svg><use href="#i-grid"/></svg>选择赛车</button>
+    <button data-act="next" aria-label="下一辆"><svg><use href="#i-right"/></svg></button>
+  </div>
+ </section>
+ <button id="turn" data-act="inspect" aria-label="自由观察车辆"><svg><use href="#i-view"/></svg>360°</button>
+ <footer id="dock">
+  <button id="roadChoice" data-act="tracks"><div class="sceneImg"></div><div class="choiceText"><small>赛道</small><strong id="courseName"></strong><span id="courseFacts"></span></div><svg><use href="#i-right"/></svg></button>
+  <button id="modeChoice" data-act="modes"><div class="choiceIcon"><svg><use id="modeSVG" href="#i-flag"/></svg></div><div class="choiceText"><small>模式</small><strong id="modeName"></strong><span id="modeFacts"></span></div><svg><use href="#i-right"/></svg></button>
+  <button id="start" class="hot" data-act="start"><span>开始比赛</span><svg><use href="#i-fast"/></svg></button>
+ </footer>
+</main>
+<section id="inspect" hidden>
+ <div class="inspectTop"><div><b id="inspectTitle"></b><small>拖动旋转 · 双指或滚轮缩放</small></div><button class="tool" data-act="home" aria-label="返回车库"><svg><use href="#i-close"/></svg></button></div>
+ <div class="choose"><button data-act="prev" aria-label="上一辆"><svg><use href="#i-left"/></svg></button><button id="turnCar" data-act="undertray" aria-pressed="false">看底盘</button><button data-act="resetView">视角复位</button><button data-act="next" aria-label="下一辆"><svg><use href="#i-right"/></svg></button></div>
+</section>
+<section id="hud" hidden>
+ <div id="haze"></div>
+ <div id="rankBox">
+  <div id="rank"><b id="position">4</b><span>/ 6</span></div>
+  <div id="lap"><small>圈数</small><div><b id="lapN">1</b><span> / 3</span></div></div>
+ </div>
+ <div id="roadPlace"></div>
+ <div class="chrono"><b id="timer">00:00.000</b><small id="fastest">最快圈　--:--.---</small></div>
+ <div id="progress"><i></i><i></i><b></b></div>
+ <canvas id="radar" width="480" height="320" aria-label="赛道位置"></canvas>
+ <button class="tool" id="stop" data-act="pause" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+ <div id="call"><b></b><span></span></div>
+ <div id="rivalMark" hidden><div><svg><use href="#i-crown"/></svg><span id="bestHolder"></span></div><b id="bestChain"></b></div>
+ <div id="moveCall" hidden><b></b><span></span></div>
+ <div id="flowHud" hidden>
+  <div id="flowStrip">
+   <div id="turnSign"><svg><use id="turnIcon" href="#i-corner"/></svg><span id="turnAngle"></span></div>
+   <b id="slideLabel"></b><strong id="slideTime"></strong><i id="slideTier"></i>
+   <div id="flowMeter"><em></em></div>
+  </div>
+ </div>
+ <div id="mini"></div>
+ <div id="warning"></div>
+ <div id="meter">
+  <div id="powerClock" hidden><b></b><i></i></div>
+  <div class="km"><b id="velocity">0</b><span>KM/H</span></div>
+  <div id="fuel"><svg><use href="#i-bolt"/></svg><div><i></i><em id="goldZone" hidden></em><s id="jetNeedle" hidden></s></div><b id="fuelN">47%</b></div>
+  <div id="charge"><i></i></div>
+ </div>
+ <div id="keys"></div>
+ <div id="steer" class="pad">
+  <button id="stick" data-hold="stick" aria-label="转向摇杆，左右推动">
+   <svg class="west"><use href="#i-left"/></svg><svg class="east"><use href="#i-right"/></svg><i id="knob"></i>
+  </button>
+  <button id="boostKey" data-hold="nitro" aria-label="氮气"><svg><use href="#i-bolt"/></svg><span id="boostAction">氮气</span></button>
+ </div>
+ <div id="pedals" class="pad">
+  <button data-hold="drift" id="slideKey" aria-label="漂移"><svg><use href="#i-drift"/></svg>漂移<span id="flickCue">↑ 氮气</span></button>
+  <button data-hold="gas"><svg><use href="#i-gas"/></svg>加速</button>
+ </div>
+ <div id="tiltHUD" class="wheelBar" aria-hidden="true" hidden><i></i></div>
+ <button id="toolItem" data-hold="item"><svg><use id="itemIcon" href="#i-cube"/></svg><span>道具</span></button>
+</section>
+<section id="afterRace" aria-label="赛后" hidden>
+ <div id="lineCall" role="status"><b>冲线</b><span></span></div>
+ <div id="boardView" hidden>
+  <section id="boardPanel" aria-label="比赛成绩"></section>
+  <div id="watchBar">
+   <button data-act="watch" id="watchReel"><svg><use href="#i-go"/></svg><strong>精彩集锦</strong><span></span><i></i></button>
+   <button data-act="skip" id="skipAuto">跳过</button>
+  </div>
+ </div>
+ <section id="filmView" aria-label="本场精彩集锦" hidden>
+  <header><span class="onAir">精彩集锦</span><b id="shotCount"></b>
+   <button data-act="skip" id="skipFilm">跳过集锦<svg><use href="#i-fast"/></svg></button>
+  </header>
+  <footer>
+   <div id="shotInfo"><small></small><div><strong></strong><em></em></div></div>
+   <div id="shotTrack" role="group" aria-label="跳转镜头"></div>
+  </footer>
+ </section>
+</section>
+<section id="dialog" role="dialog" aria-modal="true" hidden><div id="sheet"></div></section>
+<div id="boot"><div><svg viewBox="0 0 410 58"><use href="#logo" width="405" height="58" preserveAspectRatio="none"/></svg><div class="loading"></div><p>正在装配赛车</p></div></div>
+<noscript>请在支持 JavaScript 的 Safari 或 Chrome 中打开游戏。</noscript>
+<script src="./assets/game.js"></script>
+</body></html>

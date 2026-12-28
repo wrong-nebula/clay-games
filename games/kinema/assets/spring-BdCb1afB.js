@@ -1,0 +1,1 @@
+function e(e,t,n,r,i=0){let a=Math.min(Math.max(r,0),.25);for(;a>1e-6;){let r=Math.min(.008333333333333333,a);a-=r,e.velocity+=(i-t*e.value-n*e.velocity)*r,e.value+=e.velocity*r}}export{e as t};
