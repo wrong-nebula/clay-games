@@ -123,6 +123,21 @@ jobs:
           cp -R games/stardust-isles/* _site/stardust-isles/
           cp -R games/noctis-gp/* _site/noctis-gp/
           cp -R games/fayfa-rush/* _site/fayfa-rush/
+          mkdir -p _site/clay-safari _site/online-squishy _site/turbo-kart-rush _site/infinity-castle _site/webgl-tron _site/waldo-stripes _site/graveyard-shift _site/subway-hoverboard _site/synthwave-city _site/voxelcraft _site/cloudkeep _site/rcforge _site/wave-ride _site/rage-room
+          cp -R games/clay-safari/* _site/clay-safari/
+          cp -R games/online-squishy/* _site/online-squishy/
+          cp -R games/turbo-kart-rush/* _site/turbo-kart-rush/
+          cp -R games/infinity-castle/* _site/infinity-castle/
+          cp -R games/webgl-tron/* _site/webgl-tron/
+          cp -R games/waldo-stripes/* _site/waldo-stripes/
+          cp -R games/graveyard-shift/* _site/graveyard-shift/
+          cp -R games/subway-hoverboard/* _site/subway-hoverboard/
+          cp -R games/synthwave-city/* _site/synthwave-city/
+          cp -R games/voxelcraft/* _site/voxelcraft/
+          cp -R games/cloudkeep/* _site/cloudkeep/
+          cp -R games/rcforge/* _site/rcforge/
+          cp -R games/wave-ride/* _site/wave-ride/
+          cp -R games/rage-room/* _site/rage-room/
 
       - uses: actions/upload-pages-artifact@v3
         with:

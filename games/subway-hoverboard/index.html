@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Subway Hoverboard</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #09121b;
+        color: ivory;
+        font:
+          600 14px system-ui,
+          sans-serif;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas
+    ><style>
+      body {
+        overflow: hidden;
+        background: #061217;
+        letter-spacing: 0.025em;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #home,
+      #result {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 6vw 7vw;
+        isolation: isolate;
+        background:
+          linear-gradient(
+            88deg,
+            rgba(3, 12, 21, 0.98),
+            rgba(3, 12, 21, 0.7) 32%,
+            rgba(3, 12, 21, 0.06) 67%
+          ),
+          linear-gradient(0deg, rgba(3, 12, 21, 0.53), transparent 30%);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1 {
+        font:
+          1000 italic clamp(56px, min(9.6vw, 17vh), 185px) / 0.8 'Arial Black',
+          Helvetica,
+          system-ui;
+        letter-spacing: -0.095em;
+        margin: 0 0 4vh;
+        transform: skew(-3deg);
+        color: #fff7e4;
+      }
+      h1 span {
+        color: #ff551f;
+        margin-left: -0.06em;
+      }
+      small,
+      #hud,
+      label {
+        font:
+          800 12px/1.2 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.18em;
+        color: #84faff;
+        text-transform: uppercase;
+      }
+      small {
+        margin: 0 0 2vh;
+      }
+      small:before {
+        content: '';
+        display: inline-block;
+        transform: skew(-21deg);
+        width: 25px;
+        height: 0.8em;
+        background: linear-gradient(
+          90deg,
+          #ff551f 33%,
+          transparent 33%,
+          transparent 40%,
+          #ff551f 40%,
+          #ff551f 66%,
+          transparent 66%,
+          transparent 73%,
+          #ff551f 73%
+        );
+        margin-right: 12px;
+      }
+      p {
+        font-size: clamp(13px, 1.35vw, 21px);
+        font-weight: 520;
+        line-height: 1.45;
+        max-width: 27em;
+        color: #f5eee3;
+        margin: 0 0 3.5vh;
+      }
+      .row {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      button {
+        border: 1px solid #597079;
+        background: #081920d1;
+        color: white;
+        font: 850 13px/1 system-ui;
+        text-transform: uppercase;
+        padding: 17px 24px;
+        cursor: pointer;
+        letter-spacing: 0.08em;
+        transform: skew(-7deg);
+      }
+      button.hot {
+        background: #ff531c;
+        color: #140e0e;
+        border-color: #ff531c;
+      }
+      button:hover,
+      button:focus-visible {
+        background: #a3fbff;
+        color: #061217;
+        outline: none;
+      }
+      .keys {
+        margin-top: 4vh;
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 10px 24px;
+        font-size: 13px;
+        font-weight: 530;
+        color: #d8e1e4;
+      }
+      kbd {
+        font:
+          700 12px ui-monospace,
+          Menlo,
+          monospace;
+        border: 1px solid #9fbbc373;
+        background: #10242edf;
+        padding: 2px 5px;
+        border-radius: 4px;
+        letter-spacing: 0;
+        color: white;
+      }
+      .keys div {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      #result h1 {
+        font-size: clamp(52px, 7vw, 106px);
+        margin: 1vh 0 4vh;
+      }
+      #hud {
+        pointer-events: none;
+        position: absolute;
+        inset: 5vh 4vw auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        text-shadow:
+          0 1px 8px #03101c,
+          0 1px 2px black;
+      }
+      #meter {
+        font: 900 italic 29px/1 system-ui;
+        letter-spacing: -0.05em;
+        color: white;
+        display: block;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #cue {
+        text-align: center;
+        color: white;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+      }
+      .foot {
+        position: absolute;
+        bottom: 4vh;
+        right: 4vw;
+        color: #e3ebedb8;
+        font:
+          600 11px ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.15em;
+      }
+      @media (max-height: 530px) {
+        .keys {
+          gap: 4px 12px;
+        }
+        .foot {
+          display: none;
+        }
+        button {
+          padding: 9px 12px;
+        }
+        #home {
+          padding: 2vh 7vw;
+        }
+        h1 {
+          font-size: 58px;
+        }
+      }
+    </style>
+    <section id="home">
+      <small>Sun clock &nbsp; / &nbsp; time trial</small>
+      <h1>SUBWAY<br /><span>GAME</span></h1>
+      <p>Carve your line. Ride it back.<br />Hold D at launch to clear the first barrier.</p>
+      <div class="row">
+        <button class="hot" data-act="start">Ride &nbsp; ↵</button
+        ><button data-act="replay">Replay &nbsp; P</button
+        ><button data-act="knot">Practice knot &nbsp; K</button>
+      </div>
+      <div class="keys">
+        <div><kbd>A</kbd><kbd>D</kbd> Carve / grind side</div>
+        <div><kbd>W</kbd><kbd>S</kbd> Boost / brake</div>
+        <div><kbd>Space</kbd> Jump / release</div>
+        <div><kbd>F</kbd> Flip under / over</div>
+        <div><kbd>R</kbd> Retry</div>
+        <div><kbd>Esc</kbd> Home</div>
+      </div>
+      <div class="foot">02 LAPS &nbsp; / &nbsp; 01 LIFE</div>
+    </section>
+    <section id="hud" hidden>
+      <div id="lap"></div>
+      <div id="cue"></div>
+      <div>
+        <b id="meter"></b>
+        <div id="pace"></div>
+      </div>
+    </section>
+    <section id="result" hidden>
+      <small id="tag"></small>
+      <h1 id="title"></h1>
+      <p id="tip"></p>
+      <div class="row">
+        <button class="hot" data-act="retry">Retry &nbsp; R</button
+        ><button data-act="back">Retry sector &nbsp; B</button
+        ><button data-act="home">Home &nbsp; Esc</button>
+      </div>
+    </section>
+    <script src="./assets/bundle.js" defer></script>
+  </body>
+</html>

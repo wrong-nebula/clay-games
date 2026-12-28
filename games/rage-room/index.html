@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' https://linuskon.github.io blob: data:; media-src 'self' https://linuskon.github.io blob:; connect-src 'self' https://linuskon.github.io wss://clay.now ws://127.0.0.1:* ws://localhost:* blob: data:; worker-src 'self' blob:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <link rel="canonical" href="https://linuskon.github.io/rage-room/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://linuskon.github.io/rage-room/" />
+    <meta property="og:title" content="Rage Room" />
+    <meta
+      property="og:description"
+      content="Shatter the windows, tear up the floorboards and rewind the damage. Play free in your browser."
+    />
+    <meta property="og:site_name" content="Rage Room" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image" content="https://linuskon.github.io/rage-room/share.jpg?v=glass" />
+    <meta
+      property="og:image:alt"
+      content="Play Rage Room. Glass letters divide a spray-painted living room on the left from flying bricks and debris on the right."
+    />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rage Room" />
+    <meta
+      name="twitter:description"
+      content="Shatter the windows, tear up the floorboards and rewind the damage. Play free in your browser."
+    />
+    <meta name="twitter:image" content="https://linuskon.github.io/rage-room/share.jpg?v=glass" />
+    <meta
+      name="twitter:image:alt"
+      content="Play Rage Room. Glass letters divide a spray-painted living room on the left from flying bricks and debris on the right."
+    />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Shatter the windows, tear up the floorboards and rewind the damage. Play free in your browser."
+    />
+    <title>Rage Room</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-NDhtaGmo.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-Ct5FWWRu.js">
+    <link rel="modulepreload" crossorigin href="./assets/three.module-BUb8lZ8Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/apartment-load-C6Mb66QX.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-MoIXgJXK.css">
+  </head>
+  <body class="in-lobby">
+    <main id="game" class="game" hidden aria-label="Rage Room game">
+      <figure>
+        <canvas
+          width="1"
+          height="1"
+          tabindex="0"
+          aria-label="Playable room. Press Escape to pause."
+          aria-describedby="pause-keys"
+        ></canvas>
+      </figure>
+      <p id="start" role="status"></p>
+      <div id="move-pad" role="group" aria-label="Drag to move"><span></span></div>
+      <button
+        id="pause"
+        type="button"
+        class="glass"
+        aria-label="Pause"
+        aria-haspopup="dialog"
+        aria-controls="pause-menu"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" /></svg>
+      </button>
+      <dialog id="pause-menu" class="pause" closedby="none" aria-labelledby="pause-title">
+        <p id="world-name" class="pause-room">Room</p>
+        <h2 id="pause-title" tabindex="-1" aria-live="polite">Paused</h2>
+        <p id="graphics-progress"></p>
+        <p id="pause-msg" class="pause-msg" role="alert" hidden></p>
+        <div class="pause-actions">
+          <button id="resume" type="button" class="primary">Resume</button>
+          <button id="pause-fullscreen" type="button" data-fullscreen hidden>Enter fullscreen</button>
+          <button id="undo" type="button" disabled title="Rewind the last action, up to 16">Undo</button>
+          <button id="clear" type="button" title="Rebuild the room and return to the start">Restart</button>
+          <button id="sound" type="button" aria-pressed="true">Sound on</button>
+          <button id="menu" type="button" title="Return to the start screen">Exit</button>
+        </div>
+        <div id="pause-keys" class="pause-keys">
+          <dl data-input="keys">
+            <dt>Move</dt>
+            <dd>W A S D</dd>
+            <dt>Run</dt>
+            <dd>Hold Shift</dd>
+            <dt>Jump</dt>
+            <dd>Space</dd>
+            <dt>Look</dt>
+            <dd>Mouse or arrow keys</dd>
+            <dt>Hit</dt>
+            <dd>Click or Enter</dd>
+            <dt>Pause</dt>
+            <dd>Esc</dd>
+            <dt data-fullscreen hidden>Fullscreen (optional)</dt>
+            <dd data-fullscreen hidden>F while playing</dd>
+          </dl>
+          <dl data-input="touch">
+            <dt>Move</dt>
+            <dd>Drag the left stick</dd>
+            <dt>Look</dt>
+            <dd>Drag the room</dd>
+            <dt>Hit</dt>
+            <dd>Tap the room</dd>
+            <dt>Pause</dt>
+            <dd>Top right</dd>
+          </dl>
+          <p data-input="keys">
+            Click to capture the mouse.<span id="tool-help" hidden>
+              Hold Q, aim and release, or press 1–6. Hold click to saw, drill or spray.
+              Hold E with the can for colors and caps. Press R for the next track.</span
+            ><span id="cloth-help" hidden> With other tools, press E at the front door or hold E to pull fabric.</span>
+          </p>
+          <p data-input="touch">
+            Aim with the dot.<span id="touch-tool-help" hidden>
+              Tap the tool icon to switch. Tap the swatch for colors and caps. Hold to saw, drill or spray.</span
+            >
+          </p>
+        </div>
+        <p class="winter-help">Knock on 5B with E. Face Santa on the sofa and press B to box or E to let him go. Face the attacker and hold B or right-click to block. Sidestep the boot. On a touchscreen, tap Door or Knock. Face Santa and tap Box or Let go. Hold Block to defend.</p><p class="pause-credits normal-help">Music: MiniMax Music 3 and Suno v6.</p>
+      </dialog>
+    </main>
+
+    <div id="lobby" class="lobby apartment poster-only" role="main">
+      <div id="stage" aria-hidden="true">
+        <img alt="" crossorigin="anonymous" fetchpriority="high" />
+        <video hidden muted playsinline loop preload="none" crossorigin="anonymous" disablepictureinpicture></video>
+        <div class="veil"></div>
+      </div>
+      <header class="top">
+        <button
+          id="menu-sound"
+          class="glass round"
+          type="button"
+          aria-label="Sound"
+          aria-pressed="false"
+          title="Enable sound"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 5.5 9H2v6h3.5l5.5 4V5Z" />
+            <path class="waves" d="M15.2 8.4a5 5 0 0 1 0 7.2M18 5a9.3 9.3 0 0 1 0 14" />
+            <path class="muted" d="m15.5 9 6 6m-6 0 6-6" />
+          </svg>
+        </button>
+        <button
+          id="how-to"
+          class="glass round"
+          type="button"
+          aria-label="How to play and credits"
+          title="How to play"
+          aria-haspopup="dialog"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.15 9a2.88 2.88 0 1 1 4.07 2.64c-.94.48-1.22.95-1.22 1.79M12 16.6v.04" />
+          </svg>
+        </button>
+      </header>
+      <section class="title-block" aria-labelledby="room-name">
+        <h1 id="room-name"><span class="sr-only">Rage Room</span><img alt="" fetchpriority="high" /></h1>
+        <fieldset id="editions">
+  <legend class="sr-only">Game edition</legend>
+  <label><input type="radio" name="edition" value="normal" checked><span>Normal</span></label>
+  <label><input type="radio" name="edition" value="christmas"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9 4l3 3 3-3M9 20l3-3 3 3M3.54 10.6l4.1-1.1-1.1-4.1M17.46 18.6l-1.1-4.1 4.1-1.1M3.54 13.4l4.1 1.1-1.1 4.1M17.46 5.4l-1.1 4.1 4.1 1.1"/></svg>Christmas Edition</span></label>
+</fieldset>
+<button id="quick-play" disabled type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M5.9 4.9c0-1.5 1.2-2.1 2.5-1.4l12 7.1c1.1.7 1.1 2.1 0 2.8l-12 7c-1.3.8-2.5.2-2.5-1.4Z"
+            />
+          </svg>
+          <span>Play</span>
+        </button>
+      </section>
+      <dialog id="graphics-error" aria-labelledby="graphics-title" aria-describedby="graphics-message">
+        <div class="section-head">
+          <h2 id="graphics-title">Can’t start Rage Room</h2>
+          <button class="glass round close" type="button" aria-label="Close">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+          </button>
+        </div>
+        <p id="graphics-message"></p>
+      </dialog>
+      <dialog id="help" aria-labelledby="help-title">
+        <div class="section-head">
+          <h2 id="help-title">How to play</h2>
+          <button class="glass round close" type="button" aria-label="Close">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+          </button>
+        </div>
+        <p class="winter-help">Tip a candle by the tree with the candy cane (1). If the room catches fire, press E at the green front door and climb the stairs. Knock on 5B with E and smash the side of the hot tub to put the fire out. Hold B or right-click to block. On a touchscreen, tap Door or Knock. Face Santa and tap Box or Let go. Hold Block to defend.</p><dl class="keys">
+          <dt>Move</dt>
+          <dd>W A S D</dd>
+          <dt>Run</dt>
+          <dd>Hold Shift</dd>
+          <dt>Jump</dt>
+          <dd>Space</dd>
+          <dt>Look</dt>
+          <dd>Mouse or arrow keys</dd>
+          <dt>Tools</dt>
+          <dd>Hold Q or press 1–6</dd>
+          <dt>Use tool</dt>
+          <dd>Click or Enter</dd>
+          <dt>Color and cap</dt>
+          <dd>Hold E with the can</dd>
+          <dt>Next track</dt>
+          <dd>R</dd>
+          <dt>Open or close front door</dt>
+          <dd>E with another tool</dd>
+          <dt>Pull fabric</dt>
+          <dd>Hold E with another tool</dd>
+          <dt>Pause</dt>
+          <dd>Esc</dd>
+          <dt data-fullscreen hidden>Fullscreen (optional)</dt>
+          <dd data-fullscreen hidden>F while playing</dd>
+        </dl>
+        <p>
+          Click inside the room to capture the mouse. Press Esc to release it and pause.
+          Hold Q, move the mouse toward a tool and release Q. Hold click to cut, drill or spray.
+          With the can, hold E. Move a little for a cap or farther for a color, then release E.
+          Hold still for drips. Pause to undo up to 16 actions.
+        </p>
+        <p class="winter-help">Press R to switch between Jingle Bells and Deck the Halls. In a fight, Sleigh Bell Brawl takes over until the round ends or you leave 5B.</p><p class="normal-help">The spray can switches the radio to West Coast hip-hop. Put it away to resume your drill track.</p>
+        <p>
+          On a touchscreen, use the left stick to move. Tap the tool icon to switch or the
+          swatch to choose paint. Tap to hit or hold to use a continuous tool.
+        </p>
+        <p>
+          <a id="game-credits" href="./assets/licenses.txt" target="_blank" rel="noopener noreferrer"
+            >Audio credits and software licenses</a
+          >
+        </p>
+      </dialog>
+    </div>
+  </body>
+</html>
